@@ -1,6 +1,6 @@
 # Microsprint 2
 
-# 1. Selected problems and asignees
+# 1. Selected problems and assignees
 
 As a team we decided to move forward with the following problems and assign them to each individual member as follows:
 
