@@ -31,7 +31,25 @@ Once these questions are asked we can proceed by asking the questions in the fol
 | How would you feel if you could manage and find out about possible plans to make with your friends through an app in your phone ?| This helps us understand how the interviewee feels about being a user to a possible solution to the problem.|
 | What characteristics would you see in application that you would use to solve this problem (follow up) | This is a question that deepens the interviewee's expectations of a possible solution. |
 
+## 2.2 Real-Time Parking App
 
+## 2.3 Content Centralization App
+In order to build rapport with the interviewee and explain to them our intentions with the interview we will always ask these two questions first:
 
+|Question|
+|--------|
+| Do you consent to participate in this interview?|
+| Do you consent to your voice being recorded for further analysis of this interview?|
+
+After asking these questions, we can proceed with the following questions. These have a line of reasoning intended to explore the current state of the user's habits regarding their content and find the issues that they face.
+
+1. What kinds of content do you usually save from social media?
+2. How do you currently save and organize it?
+3. Tell me about the last time you tried to find something you had saved. How did you try to find it? How long did it take you to find it?
+4. What was difficult or frustrating about that experience?
+5. Have you ever saved something intending to use it later but never actually used it? Why?
+6. How do you currently turn things you save into ideas, projects, or actions?
+7. What information do you wish you had when revisiting something you saved?
+8. If you could change one thing about how saved content works today, what would it be?
 
 
