@@ -43,13 +43,16 @@ In order to build rapport with the interviewee and explain to them our intention
 
 After asking these questions, we can proceed with the following questions. These have a line of reasoning intended to explore the current state of the user's habits regarding their content and find the issues that they face.
 
-1. What kinds of content do you usually save from social media?
-2. How do you currently save and organize it?
-3. Tell me about the last time you tried to find something you had saved. How did you try to find it? How long did it take you to find it?
-4. What was difficult or frustrating about that experience?
-5. Have you ever saved something intending to use it later but never actually used it? Why?
-6. How do you currently turn things you save into ideas, projects, or actions?
-7. What information do you wish you had when revisiting something you saved?
-8. If you could change one thing about how saved content works today, what would it be?
+| Question | Reasoning |
+| -------- | --------- |
+| What kinds of content do you usually save from social media? | This question helps us understand what kind of content users find most valuable. It also allows us to identify the main types of content the app would need to handle. |
+| How do you currently save and organize it? | Allows for us to understand the user's current "workflow" and tools. It gives us insight into what products we are replacing or would be useful to integrate.  |
+| Tell me about the last time you tried to find something you had saved. How did you try to find it? How long did it take you to find it? | Through this question we get a real example of the user's behavior, instead of a hypothetical situation. We want to understand the user's strategy and measure the cost of the problem.  |
+| What was difficult or frustrating about that experience? | We identify the user's pain points. It might reveal issues that we hadn't thought of beforehand. |
+| Have you ever saved something intending to use it later but never actually used it? Why? | This question allows us to explore the gap between saving content and actually using it / getting value from it. |
+| How do you currently turn things you save into ideas, projects, or actions? | We want to understand what happens after saving. |
+| What information do you wish you had when revisiting something you saved? | This questions lets us identify unmet needs regarding saved content. |
+| If you could change one thing about how saved content works today, what would it be? | We let the user define the ideal solution themselves. It helps us prioritize different issues. |
+
 
 
