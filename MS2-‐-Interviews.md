@@ -45,14 +45,16 @@ After asking these questions, we can proceed with the following questions. These
 
 | Question | Reasoning |
 | -------- | --------- |
-| What kinds of content do you usually save from social media? | This question helps us understand what kind of content users find most valuable. It also allows us to identify the main types of content the app would need to handle. |
+| Do you usually save content that you see on social media (i.e. Instagram, TikTok, Pinterest)? What kinds of content do you usually save from social media? | This question helps us understand what kind of content users find most valuable. It also allows us to identify the main types of content the app would need to handle. |
+| What are the apps where you save the most content from? | This question would be helpful to understand what are the different platforms that users consume content from and it would let us know where they find the most useful/interesting posts without asking this question directly to them. |
 | How do you currently save and organize it? | Allows for us to understand the user's current "workflow" and tools. It gives us insight into what products we are replacing or would be useful to integrate.  |
 | Tell me about the last time you tried to find something you had saved. How did you try to find it? How long did it take you to find it? | Through this question we get a real example of the user's behavior, instead of a hypothetical situation. We want to understand the user's strategy and measure the cost of the problem.  |
 | What was difficult or frustrating about that experience? | We identify the user's pain points. It might reveal issues that we hadn't thought of beforehand. |
 | Have you ever saved something intending to use it later but never actually used it? Why? | This question allows us to explore the gap between saving content and actually using it / getting value from it. |
 | How do you currently turn things you save into ideas, projects, or actions? | We want to understand what happens after saving. |
 | What information do you wish you had when revisiting something you saved? | This questions lets us identify unmet needs regarding saved content. |
-| If you could change one thing about how saved content works today, what would it be? | We let the user define the ideal solution themselves. It helps us prioritize different issues. |
+| If you could change one thing about how saved content works today, what would it be?| We let the user define the ideal solution themselves. It helps us prioritize different issues.|
+| On average, how many saved posts do you have on your social media accounts (i.e. pins on Pinterest, saved videos on TikTok, saved reels on Instagram)? Would you be willing to show us how many posts you have saved on the app of your choosing?| We would be able to gather data on how many posts each user saves from social media and assess whether this selected problem presents an actual need to our intended audience.|
 
 
 
