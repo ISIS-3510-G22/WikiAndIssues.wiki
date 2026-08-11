@@ -32,6 +32,12 @@ Once these questions are asked we can proceed by asking the questions in the fol
 | What characteristics would you see in application that you would use to solve this problem (follow up) | This is a question that deepens the interviewee's expectations of a possible solution. |
 
 ## 2.2 Real-Time Parking App
+In order to build rapport with the interviewee and explain to them our intentions with the interview we will always ask these two questions first:
+
+|Question|
+|--------|
+| Do you consent to participate in this interview?|
+| Do you consent to your voice being recorded for further analysis of this interview?|
 
 ## 2.3 Content Centralization App
 In order to build rapport with the interviewee and explain to them our intentions with the interview we will always ask these two questions first:
