@@ -9,7 +9,26 @@ As a team we decided to move forward with the following problems and assign them
 
 # 2. Interview Structures
 
-## 2.1 Activity planning with friends app
+## 2.1 Activity planning with friends app 
+
+In order to build rapport with the interviewee and explain to them our intentions with the interview we will always ask these two questions first:
+
+1. Do you consent to participate in this interview?
+2. Do you consent to your voice being recorded for further analysis of this interview?
+3. What is your name, status at the university
+
+Once these questions are asked we can proceed by asking the questions in the following pool of questions in no particular order. The questions do have a particular order as all of them will help us get insights into our problem and possible solutions.
+
+| Question | Reasoning |
+| -------- | --------- |
+| Have you ever done a plan with your friends that involve plannification in advance? | This question although simple can immediately lead the conversation and the interviewee into the scenario we want to focus on.|
+| When going out with your friends to a plan. What are the methods that you use to arrange everything ? | This question can help us understand what are the alternatives that exists nowadays to solve our same problem as well as opening the door to some follow up questions |
+| Do you feel that the methods that you use to plan those outings are useful? Why? | This question can further explain how the interviewee feels about the current solutions to the problem.|
+| What are some of the problems that you encounter when going out to plans with friends, if any?| This question can help us define possible solutions that our application will have to try to solve as well as an indication to the journey map if this is te problem we end up tackling. |
+| Do you feel that the plans you make with your friends tend to become repetitive ?| This question can help us prove that there is a possible aggregated value to the possibility of creating unique plans and publishing them in the app.|
+| How would you feel if you could manage and find out about possible plans to make with your friends through an app in your phone ?| This helps us understand how the interviewee feels about being a user to a possible solution to the problem.|
+|What characteristics would you see in application that you would use to solve this problem (follow up) | This is a question that deepens the interviewee's expectations of a possible solution. |
+
 
 
 
