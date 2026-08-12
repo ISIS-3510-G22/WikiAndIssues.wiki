@@ -112,7 +112,7 @@ In order to build rapport with the interviewee and explain to them our intention
 | -------- | --------- |
 | How do you usually commute to the university? | Build rapport and filter whether they're a relevant user |
 | How often do you use the university's parking lot? | Segment the interviewee by usage frequency |
-| "Can you walk me through what happened the last time you tried to park at the university, from when you arrived until you found a spot? | Understand the problem via an unbiased narrative |
+| Can you walk me through what happened the last time you tried to park at the university, from when you arrived until you found a spot? | Understand the problem via an unbiased narrative |
 | Have you ever changed your plans — not driven, looked for parking elsewhere, or arrived earlier/later — because of how uncertain it is to find a spot? | Understand the problem and possible costs associated with it |
 | If there were an app showing real-time availability, or letting you reserve a spot in advance, would you use it? Which of those two would matter more to you? | Validate interest in the proposed solution |
 | What information would you want to see? Full/not full, the exact number of open spots, estimated wait time, something else? |Get direct input for feature prioritization |
