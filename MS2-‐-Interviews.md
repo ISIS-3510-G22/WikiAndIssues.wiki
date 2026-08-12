@@ -159,6 +159,11 @@ After asking these questions, we can proceed with the following questions. These
 * **María's summary (5 min approx, in Spanish, as original):** [SharePoint link](https://uniandes-my.sharepoint.com/:u:/g/personal/m_calle1_uniandes_edu_co/IQDWLsKOoXe_QYATn7Yldp7tAetbUb2sZlSdzaPg3oyUT8Q?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=R7MbjM_)
 * **María's full transcript (translated to English):** [SharePoint link](https://uniandes-my.sharepoint.com/:b:/g/personal/m_calle1_uniandes_edu_co/IQB5kvXIWObxRKVjBJW98NQ3AaA5jaunkck-8j4Lhyx0yaE?e=QTQNAz_)
 
+### 3.1.3 Real-Time Parking - Andrea
+
+### 3.1.4 Content Centralization - Anaís
+* **Anaís's summary (5 min approx):** [Link](https://1drv.ms/v/c/181ec4728e27b0cd/IQDUHCuKjeHBTZubZBvZ__etAQs8tIU14TjwEzEFm8ACdVU?e=ZvpcdM)
+* **Anaís's full transcript:** [Link](https://uniandes-my.sharepoint.com/:w:/g/personal/am_castro23_uniandes_edu_co/IQA7-HsjUk1jTIkdWc009E67AUfrbS9EBVNhOWOZXTnaBqM?e=eTpBbo)
 ---
 
 ## 4. Situation identification using "What–How–Why" methodology
@@ -181,3 +186,9 @@ After asking these questions, we can proceed with the following questions. These
 | 3 | Someone shows up to a planned outing visibly annoyed. | They arrive late and mention under their breath that "no one confirmed the final plan." | The final time and location changed at the last minute over chat, but not everyone saw the updated message in time. | A more casual member of the friend group who isn't glued to their phone and relies on others to relay key info. |
 | 4 | Two friends are quietly discussing money to the side after a group trip. | They're speaking in low voices, looking a bit awkward, one is checking a banking app on their phone. | One friend still hasn't paid back their share from weeks ago, and the other doesn't want to bring it up publicly to avoid embarrassing them. | Two members of a long-term friend group; one tends to forget financial commitments, the other avoids confrontation. |
 | 5 | A person is scrolling through several different apps (chat, calendar, banking app) trying to piece together plan details. | They're switching between apps, screenshotting messages, and manually adding an event to their calendar. | There's no single tool that consolidates the conversation, the schedule, and the payment tracking, so they have to do it manually across platforms. | A moderately organized friend who wants to stay on top of plans but is frustrated by fragmented tools. |
+
+### 4.1.3 Real-Time Parking - Andrea
+
+### 4.1.4 Content Centralization - Anaís
+| Situation | What? | How? | Why? | Who? |
+|---|---|---|---|---|
