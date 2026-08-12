@@ -120,7 +120,7 @@ In order to build rapport with the interviewee and explain to them our intention
 | Follow-up: Which of those two would matter more to you? | Validate interest in the proposed solutions |
 | What information would you want to see? Full/not full, the exact number of open spots, estimated wait time, something else? | Get direct input for feature prioritization |
 
-
+---
 
 ### 2.3 Content Centralization App
 
