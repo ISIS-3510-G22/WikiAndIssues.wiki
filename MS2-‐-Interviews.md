@@ -150,7 +150,11 @@ After asking these questions, we can proceed with the following questions. These
 
 ## 3. Interview summaries and evidence
 
-### 3.1 Activity planning with friends - María
+### 3.1.1 Activity planning with friends - Tomás
+
+[Full transcript](https://drive.google.com/file/d/16LjEtB0Q9k6eBFil6GK4n5wcPoKxy8rg/view?usp=sharing)
+
+### 3.1.2 Activity planning with friends - María
 
 * **María's summary (5 min approx, in Spanish, as original):** [SharePoint link](https://uniandes-my.sharepoint.com/:u:/g/personal/m_calle1_uniandes_edu_co/IQDWLsKOoXe_QYATn7Yldp7tAetbUb2sZlSdzaPg3oyUT8Q?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=R7MbjM_)
 * **María's full transcript (translated to English):** [SharePoint link](https://uniandes-my.sharepoint.com/:b:/g/personal/m_calle1_uniandes_edu_co/IQB5kvXIWObxRKVjBJW98NQ3AaA5jaunkck-8j4Lhyx0yaE?e=QTQNAz_)
