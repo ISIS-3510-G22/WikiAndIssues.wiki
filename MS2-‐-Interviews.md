@@ -1,51 +1,120 @@
 # Microsprint 2
-# 1. Selected problems and assignees
+
+## 1. Selected problems and assignees
+
 As a team we decided to move forward with the following problems and assign them to each individual member as follows:
+
 | Problem | Brief description | Team member(s) involved |
 | ------- | ----------------- | ----------------------- |
-| Activity planning with friends |  We have identified that for friends who want to hang out making a plan work tends to be complicated on its own. Some of the problems that can come up during this process include: friends having different schedules and availability, friends not having a car to get around the city, and even when they do, there might not be affordable parking near the agreed location; and finally, getting a group of people to agree on a single activity (or a couple of activities) can be difficult to begin with. For this reason, there should be an app that allows an individual to create and share plans that other friends (or other users of the app) can access. The individual could post a plan detailing specific information such as: a timeline for the activities, nearby parking or public transport options, and cost estimates for the whole plan. These details could in turn help groups of friends spend less time and effort planning activities, and more time actually doing them. | Tomas Sierra and Maria Calle |
+| Activity planning with friends | We have identified that for friends who want to hang out making a plan work tends to be complicated on its own. Some of the problems that can come up during this process include: friends having different schedules and availability, friends not having a car to get around the city, and even when they do, there might not be affordable parking near the agreed location; and finally, getting a group of people to agree on a single activity (or a couple of activities) can be difficult to begin with. For this reason, there should be an app that allows an individual to create and share plans that other friends (or other users of the app) can access. The individual could post a plan detailing specific information such as: a timeline for the activities, nearby parking or public transport options, and cost estimates for the whole plan. These details could in turn help groups of friends spend less time and effort planning activities, and more time actually doing them. | Tomas Sierra and Maria Calle |
 | Real-time parking | It's well known that Los Andes University's parking lots are limited, and all potential users (specially students) have to make long lines and wait to be able to park inside the only parking lot the institution has. One of the biggest problems is not knowing when a parking lot is free, if it's full, or what's the approximate waiting time. By giving potential users real-time information about parking lot status, statistics, and even reservations, an app could solve many of the problems related to it. | Andrea Dávila |
-| Content centralization | We save valuable content across different social media platforms. Over time, content gets lost among folders, likes, screenshots and different apps. Finding something specific becomes tedious, or even impossible, when we can't remember where we saved it. This app seeks to centralize all of that content and turn it into structured, organized, easy to find information. The goal is that the ideas that we save can actually be put to use, with the addition of personal notes, tags, and video/audio transcription.| Anaís Castro and Valentina Rueda |
+| Content centralization | We save valuable content across different social media platforms. Over time, content gets lost among folders, likes, screenshots and different apps. Finding something specific becomes tedious, or even impossible, when we can't remember where we saved it. This app seeks to centralize all of that content and turn it into structured, organized, easy to find information. The goal is that the ideas that we save can actually be put to use, with the addition of personal notes, tags, and video/audio transcription. | Anaís Castro and Valentina Rueda |
 
-# 2. Interview Structures
+## 2. Interview Structures
 
-## 2.1 Activity planning with friends
+### 2.1 Activity planning with friends - Tomás
 
 In order to build rapport with the interviewee and explain to them our intentions with the interview we will always ask these two questions first:
 
-|Question|
-|--------|
-| Do you consent to participate in this interview?|
-| Do you consent to your voice being recorded for further analysis of this interview?|
-| What is your name and status at the university|
+| Question |
+| -------- |
+| Do you consent to participate in this interview? |
+| Do you consent to your voice being recorded for further analysis of this interview? |
+| What is your name and status at the university |
 
 Once these questions are asked we can proceed by asking the questions in the following pool of questions in no particular order. The questions do have a particular order as all of them will help us get insights into our problem and possible solutions.
 
 | Question | Reasoning |
 | -------- | --------- |
-| Have you ever done a plan with your friends that involve plannification in advance? | This question although simple can immediately lead the conversation and the interviewee into the scenario we want to focus on.|
-| When going out with your friends to a plan. What are the methods that you use to arrange everything ? | This question can help us understand what are the alternatives that exists nowadays to solve our same problem as well as opening the door to some follow up questions |
-| Do you feel that the methods that you use to plan those outings are useful? Why? | This question can further explain how the interviewee feels about the current solutions to the problem.|
-| What are some of the problems that you encounter when going out to plans with friends, if any?| This question can help us define possible solutions that our application will have to try to solve as well as an indication to the journey map if this is te problem we end up tackling. |
-| Do you feel that the plans you make with your friends tend to become repetitive ?| This question can help us prove that there is a possible aggregated value to the possibility of creating unique plans and publishing them in the app.|
-| How would you feel if you could manage and find out about possible plans to make with your friends through an app in your phone ?| This helps us understand how the interviewee feels about being a user to a possible solution to the problem.|
+| Have you ever done a plan with your friends that involve plannification in advance? | This question although simple can immediately lead the conversation and the interviewee into the scenario we want to focus on. |
+| When going out with your friends to a plan. What are the methods that you use to arrange everything? | This question can help us understand what are the alternatives that exists nowadays to solve our same problem as well as opening the door to some follow up questions |
+| Do you feel that the methods that you use to plan those outings are useful? Why? | This question can further explain how the interviewee feels about the current solutions to the problem. |
+| What are some of the problems that you encounter when going out to plans with friends, if any? | This question can help us define possible solutions that our application will have to try to solve as well as an indication to the journey map if this is te problem we end up tackling. |
+| Do you feel that the plans you make with your friends tend to become repetitive? | This question can help us prove that there is a possible aggregated value to the possibility of creating unique plans and publishing them in the app. |
+| How would you feel if you could manage and find out about possible plans to make with your friends through an app in your phone? | This helps us understand how the interviewee feels about being a user to a possible solution to the problem. |
 | What characteristics would you see in application that you would use to solve this problem (follow up) | This is a question that deepens the interviewee's expectations of a possible solution. |
 
-## 2.2 Real-Time Parking
+---
+
+### 2.1 Activity planning with friends - María
+
+**Introduction:** We briefly explain the purpose of the interview (understanding how people organize activities with friends), and reassure the interviewee there are no right or wrong answers — we want their honest experience.
+
+**Background**
+
+| Question | Reasoning |
+| -------- | --------- |
+| Could you tell me a bit about how often you organize outings or get-togethers with friends? | To get to know the interviewee and establish context (frequency of the behavior we're studying). |
+| Who do you usually do these activities with — a close group, different groups depending on the occasion, etc.? | To get to know the interviewee and understand the social context they operate in. |
+
+**Organizing Process**
+
+| Question | Reasoning |
+| -------- | --------- |
+| When you want to arrange an outing or event with a group of friends, how does this process usually work? Walk me through it step by step, from the idea to the actual meetup happening. | To better understand the problem — surface the actual workflow/steps involved, which reveals where friction points might occur. |
+| Do you use any tools or apps to organize this (chats, calls, apps, etc.)? | To clarify specific aspects of their experience — identify existing tools/competitors and gaps they leave. |
+| Can you tell me about a recent time you tried to organize an activity with a group? What happened? | To better understand the problem through a concrete, recent example rather than a generalized description (reduces recall bias). |
+
+**Organizing Experience**
+
+| Question | Reasoning |
+| -------- | --------- |
+| How would you describe the experience of trying to get all your friends on board for the same event? | To better understand the problem — capture the emotional/subjective experience, not just the mechanics. |
+| What parts of that process feel easy, and what parts feel more difficult? | To clarify specific aspects of their experience — pinpoint exactly where pain points live versus what already works well. |
+| Has there ever been a moment where an outing didn't work out as expected? What happened, and why do you think that was? | To better understand the problem — surface failure cases and their root causes. |
+| If you could change one thing about how you currently organize get-togethers with friends, what would it be? | To better understand the problem — invite the interviewee to prioritize, hinting at the most valuable opportunity area. |
+
+**Bill-Splitting Process**
+
+| Question | Reasoning |
+| -------- | --------- |
+| When you go out with friends to a place involving shared costs (restaurant, bar, trip, etc.), how do you usually handle paying? Walk me through how that typically happens. | To better understand the problem — map the second core workflow (payment) step by step. |
+| What method do you currently use to split or track who owes what? | To clarify specific aspects of their experience — identify current tools/methods and possible substitutes. |
+| Can you describe a recent example of splitting a bill during an outing with friends? How did it go? | To better understand the problem through a concrete, recent example (reduces recall bias, same logic as above). |
+
+**Bill-Splitting Experience**
+
+| Question | Reasoning |
+| -------- | --------- |
+| How would you describe the overall experience of splitting bills during these events? | To better understand the problem — capture the emotional/subjective side of the payment process. |
+| What, if anything, makes this process complicated or uncomfortable? | To clarify specific aspects of their experience — isolate specific pain points (social discomfort, math, tracking, etc.). |
+| What do you think would make this experience easier or smoother? | To better understand the problem — invite the interviewee to suggest solutions, hinting at desired features. |
+
+**People Involved**
+
+| Question | Reasoning |
+| -------- | --------- |
+| Within your friend group, is there usually someone who takes the lead organizing meetups or handling payments? What's that like for them, from what you've seen? | To clarify specific aspects of their experience — understand group roles/dynamics, especially the "organizer burden." |
+| Do different people in your group have different attitudes toward organizing events or splitting costs? Can you give an example? | To clarify specific aspects of their experience — surface diversity of user types within a single friend group (useful for personas). |
+
+**Closing**
+
+| Question | Reasoning |
+| -------- | --------- |
+| Is there anything else about organizing activities or handling shared expenses with friends that we haven't talked about, but you think is important? | To better understand the problem — catch-all question to surface anything the structured questions missed. |
+| Thank the participant, ask if they have any questions for us. | To get to know the interviewee and close the conversation respectfully, leaving the door open for follow-up. |
+
+---
+
+### 2.2 Real-Time Parking
+
 In order to build rapport with the interviewee and explain to them our intentions with the interview we will always ask these two questions first:
 
-|Question|
-|--------|
-| Do you consent to participate in this interview?|
-| Do you consent to your voice being recorded for further analysis of this interview?|
+| Question |
+| -------- |
+| Do you consent to participate in this interview? |
+| Do you consent to your voice being recorded for further analysis of this interview? |
 
-## 2.3 Content Centralization App
+---
+
+### 2.3 Content Centralization App
+
 In order to build rapport with the interviewee and explain to them our intentions with the interview we will always ask these two questions first:
 
-|Question|
-|--------|
-| Do you consent to participate in this interview?|
-| Do you consent to your voice being recorded for further analysis of this interview?|
+| Question |
+| -------- |
+| Do you consent to participate in this interview? |
+| Do you consent to your voice being recorded for further analysis of this interview? |
 
 After asking these questions, we can proceed with the following questions. These have a line of reasoning intended to explore the current state of the user's habits regarding their content and find the issues that they face.
 
@@ -53,14 +122,34 @@ After asking these questions, we can proceed with the following questions. These
 | -------- | --------- |
 | Do you usually save content that you see on social media (i.e. Instagram, TikTok, Pinterest)? What kinds of content do you usually save from social media? | This question helps us understand what kind of content users find most valuable. It also allows us to identify the main types of content the app would need to handle. |
 | What are the apps where you save the most content from? | This question would be helpful to understand what are the different platforms that users consume content from and it would let us know where they find the most useful/interesting posts without asking this question directly to them. |
-| How do you currently save and organize it? | Allows for us to understand the user's current "workflow" and tools. It gives us insight into what products we are replacing or would be useful to integrate.  |
-| Tell me about the last time you tried to find something you had saved. How did you try to find it? How long did it take you to find it? | Through this question we get a real example of the user's behavior, instead of a hypothetical situation. We want to understand the user's strategy and measure the cost of the problem.  |
+| How do you currently save and organize it? | Allows for us to understand the user's current "workflow" and tools. It gives us insight into what products we are replacing or would be useful to integrate. |
+| Tell me about the last time you tried to find something you had saved. How did you try to find it? How long did it take you to find it? | Through this question we get a real example of the user's behavior, instead of a hypothetical situation. We want to understand the user's strategy and measure the cost of the problem. |
 | What was difficult or frustrating about that experience? | We identify the user's pain points. It might reveal issues that we hadn't thought of beforehand. |
 | Have you ever saved something intending to use it later but never actually used it? Why? | This question allows us to explore the gap between saving content and actually using it / getting value from it. |
 | How do you currently turn things you save into ideas, projects, or actions? | We want to understand what happens after saving. |
 | What information do you wish you had when revisiting something you saved? | This questions lets us identify unmet needs regarding saved content. |
-| If you could change one thing about how saved content works today, what would it be?| We let the user define the ideal solution themselves. It helps us prioritize different issues.|
-| On average, how many saved posts do you have on your social media accounts (i.e. pins on Pinterest, saved videos on TikTok, saved reels on Instagram)? Would you be willing to show us how many posts you have saved on the app of your choosing?| We would be able to gather data on how many posts each user saves from social media and assess whether this selected problem presents an actual need to our intended audience.|
+| If you could change one thing about how saved content works today, what would it be? | We let the user define the ideal solution themselves. It helps us prioritize different issues. |
+| On average, how many saved posts do you have on your social media accounts (i.e. pins on Pinterest, saved videos on TikTok, saved reels on Instagram)? Would you be willing to show us how many posts you have saved on the app of your choosing? | We would be able to gather data on how many posts each user saves from social media and assess whether this selected problem presents an actual need to our intended audience. |
 
+---
 
+## 3. Interview summaries and evidence
 
+### 3.1 Activity planning with friends - María
+
+* **María's summary (5 min approx, in Spanish, as original):** [SharePoint link](https://uniandes-my.sharepoint.com/:u:/g/personal/m_calle1_uniandes_edu_co/IQDWLsKOoXe_QYATn7Yldp7tAetbUb2sZlSdzaPg3oyUT8Q?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=R7MbjM_)
+* **María's full transcript (translated to English):** [SharePoint link](https://uniandes-my.sharepoint.com/:b:/g/personal/m_calle1_uniandes_edu_co/IQB5kvXIWObxRKVjBJW98NQ3AaA5jaunkck-8j4Lhyx0yaE?e=QTQNAz_)
+
+---
+
+## 4. Situation identification using "What–How–Why" methodology
+
+### 4.1 Activity planning with friends - María
+
+| Situation | What? | How? | Why? | Who? |
+|---|---|---|---|---|
+| 1 | A group chat is buzzing with messages trying to pick a date for a dinner outing. | People are replying slowly, some ignore the poll, others suggest conflicting dates; the thread drags on for days. | Everyone has different schedules and nobody wants to be the one who "forces" a decision; there's no single source of truth for availability. | A mixed group of close friends, mostly working professionals with busy, unpredictable schedules. |
+| 2 | A friend is manually typing out a list of names and amounts on a notes app after a dinner. | She's cross-checking a photo of the receipt, dividing shared items, and messaging each person individually to ask for a transfer. | The bill included shared appetizers and drinks that weren't evenly ordered, so a flat split feels unfair; she wants to avoid conflict by being precise. | The "organizer" of the group — a young woman who is naturally detail-oriented and often ends up handling logistics for others. |
+| 3 | Someone shows up to a planned outing visibly annoyed. | They arrive late and mention under their breath that "no one confirmed the final plan." | The final time and location changed at the last minute over chat, but not everyone saw the updated message in time. | A more casual member of the friend group who isn't glued to their phone and relies on others to relay key info. |
+| 4 | Two friends are quietly discussing money to the side after a group trip. | They're speaking in low voices, looking a bit awkward, one is checking a banking app on their phone. | One friend still hasn't paid back their share from weeks ago, and the other doesn't want to bring it up publicly to avoid embarrassing them. | Two members of a long-term friend group; one tends to forget financial commitments, the other avoids confrontation. |
+| 5 | A person is scrolling through several different apps (chat, calendar, banking app) trying to piece together plan details. | They're switching between apps, screenshotting messages, and manually adding an event to their calendar. | There's no single tool that consolidates the conversation, the schedule, and the payment tracking, so they have to do it manually across platforms. | A moderately organized friend who wants to stay on top of plans but is frustrated by fragmented tools. |
