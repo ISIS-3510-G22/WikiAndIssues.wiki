@@ -12,7 +12,7 @@ As a team we decided to move forward with the following problems and assign them
 
 ## 2. Interview Structures
 
-### 2.1 Activity planning with friends - Tomás
+### 2.1.1 Activity planning with friends - Tomás
 
 In order to build rapport with the interviewee and explain to them our intentions with the interview we will always ask these two questions first:
 
@@ -36,7 +36,7 @@ Once these questions are asked we can proceed by asking the questions in the fol
 
 ---
 
-### 2.1 Activity planning with friends - María
+### 2.1.2 Activity planning with friends - María
 
 **Introduction:** We briefly explain the purpose of the interview (understanding how people organize activities with friends), and reassure the interviewee there are no right or wrong answers — we want their honest experience.
 
@@ -144,7 +144,16 @@ After asking these questions, we can proceed with the following questions. These
 
 ## 4. Situation identification using "What–How–Why" methodology
 
-### 4.1 Activity planning with friends - María
+### 4.1.1 Activity planning with friends - Tomás
+
+| Situation | What? | How? | Why? | Who? |
+|---|---|---|---|---|
+| 1 | Someone is speaking in the group chat about a possible outing to watch a movie | He is stressed because the seats are selling fast and he needs his friends to choose a cinema quickly.| His friends are occupied with other stuff thus not seeing or answering his messages, also there are diverging opinions as for the place to go watch the movie.| The person who is trying to organize the plan and his or her friends who are not replying.|
+| 2 | A group of friends is waiting in line for a restaurant and the wating time is at least 1 hour. | They are annoyed and hungry and they would like to enter the restaurant as soon as possible. | They didn't plan in advanced and didn't know that they needed a reservation to enter the restaurant. | Young and older adults who want to relax, hang out and eat at a good restaurant. |
+| 3 | A group of friends meeting at a bowling alley which they frequent | Happy alebit a bit tired as it is the 3rd time this month that they have come to this exact bowling alley. | The friend group didn't know any possible alternatives to make a plan thus choose the most recent thing that they made. | young adults who like to explore and do similar yet diverse plans. |
+| 4 | A friend asking their friends to lend them some money | They are afraid and a bit ashamed to ask however adammant as it is the only way  | They were not expecting the place they choose to hang out in to be so expensive, moreover they didn't account for the extra cost of moving to and from the planned location. | A young adult who has a tight budget yet want to hang out with their friends from time to time.|
+
+### 4.1.2 Activity planning with friends - María
 
 | Situation | What? | How? | Why? | Who? |
 |---|---|---|---|---|
