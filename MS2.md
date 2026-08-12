@@ -152,7 +152,8 @@ After asking these questions, we can proceed with the following questions. These
 
 ### 3.1.1 Activity planning with friends - Tomás
 
-[Full transcript](https://drive.google.com/file/d/16LjEtB0Q9k6eBFil6GK4n5wcPoKxy8rg/view?usp=sharing)
+Full transcript: [Drive link](https://drive.google.com/file/d/16LjEtB0Q9k6eBFil6GK4n5wcPoKxy8rg/view?usp=sharing)
+Insights summary: [Drive link](https://drive.google.com/file/d/1xWD4hKwfAbd-MkXshfZaPPwIUYjAH5VQ/view?usp=sharing)
 
 ### 3.1.2 Activity planning with friends - María
 
