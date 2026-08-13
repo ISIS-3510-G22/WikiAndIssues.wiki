@@ -163,8 +163,8 @@ Insights summary: [Drive link](https://drive.google.com/file/d/1xWD4hKwfAbd-MkXs
 ### 3.1.3 Real-Time Parking - Andrea
 
 ### 3.1.4 Content Centralization - Anaís
-* **Anaís's summary (5 min approx):** [Link](https://1drv.ms/v/c/181ec4728e27b0cd/IQDUHCuKjeHBTZubZBvZ__etAQs8tIU14TjwEzEFm8ACdVU?e=ZvpcdM)
-* **Anaís's full transcript:** [Link](https://uniandes-my.sharepoint.com/:w:/g/personal/am_castro23_uniandes_edu_co/IQA7-HsjUk1jTIkdWc009E67AUfrbS9EBVNhOWOZXTnaBqM?e=eTpBbo)
+* **Summary (5 min approx):** [Link](https://1drv.ms/v/c/181ec4728e27b0cd/IQDUHCuKjeHBTZubZBvZ__etAQs8tIU14TjwEzEFm8ACdVU?e=ZvpcdM)
+* **Full transcript:** [Link](https://uniandes-my.sharepoint.com/:w:/g/personal/am_castro23_uniandes_edu_co/IQA7-HsjUk1jTIkdWc009E67AUfrbS9EBVNhOWOZXTnaBqM?e=eTpBbo)
 ---
 
 ## 4. Situation identification using "What–How–Why" methodology
