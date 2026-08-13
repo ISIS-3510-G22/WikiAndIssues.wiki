@@ -201,8 +201,8 @@ Insights summary: [Drive link](https://drive.google.com/file/d/1xWD4hKwfAbd-MkXs
 * **Summary (5 min approx):** [Link](https://uniandes-my.sharepoint.com/:u:/g/personal/v_ruedac_uniandes_edu_co/IQDODb0fI2INT5C4hEF2nzDhAUcrqSIJJGEehUC-pQGHzAs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=qqmc17)
 
 ### 3.1.6 Making quick donations - Amelia
-* **Full recording:** 
-* **Full Transcript:** 
+* **Full recording:** [Link] (https://uniandes-my.sharepoint.com/:u:/g/personal/a_serranoa2_uniandes_edu_co/IQCnLqkJiugaSo-clwg-R7QLAWe3CUNzUcE4-H37Hl6_jPE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=SL9gRX)
+* **Summary:** [Link] (https://uniandes-my.sharepoint.com/:u:/g/personal/a_serranoa2_uniandes_edu_co/IQBvmYUdwA9IS4Nv4VymY_xDASO106LZ6M7zdtBFH5MT13I?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=8qKxd2)
 
 ---
 
