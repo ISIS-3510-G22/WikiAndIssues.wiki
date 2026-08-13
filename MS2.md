@@ -229,6 +229,15 @@ Insights summary: [Drive link](https://drive.google.com/file/d/1xWD4hKwfAbd-MkXs
 | 5 | A person is scrolling through several different apps (chat, calendar, banking app) trying to piece together plan details. | They're switching between apps, screenshotting messages, and manually adding an event to their calendar. | There's no single tool that consolidates the conversation, the schedule, and the payment tracking, so they have to do it manually across platforms. | A moderately organized friend who wants to stay on top of plans but is frustrated by fragmented tools. |
 
 ### 4.1.3 Real-Time Parking - Andrea
+| Situation | What? | How? | Why? | Who? |
+|---|---|---|---|---|
+| 1 | The user arrives at university and circles the parking areas repeatedly looking for a parking spot. |
+The user is anxious and impatient. For them, the search is frustrating and generates stress. | The user has no control over the outcome and cannot predict how long the search will take; The search could make them get late to class. | A university student, car owner, commuting during peak morning hours. | 
+| 2 | The user avoids driving on high-stake days such as when they have a midterm. They end up taking an Uber, Wheels or public transportation despite owning a car.  | The user feels frustrated and reluctant. Because of the sense of urgency, they behave cautiously. The situation affects them negatively since it represents something not ideal for them. | They feel they have to sacrifice their money and comfort in order to be sure they get there on time. The user feels predictability and being 'safe' outweighs the cost of their action. | A university student, car owner, trying to get to the university on time. |
+| 3 | No university parking is available and the user resorts to informal parking alternatives and leaves their car keys in the parking booth. | The user feels resigned since this was his last resort. The user is worried about their car's safety. | The user feels they have no better option, even though they value keeping their car secure. Not finding any available and safe parking spots creates a conflict between their need to keep their car safe and getting on time to class. | A university student, car owner that commutes by car and who values keeping their car parked in safe spots. |
+| 4 | The user reconsiders whether its really worth bringing car to school because of parking problems even though they greatly value the benefits it gives them. | The user feels hesitant and start to weigh both sides of the scale. The situation negatively affects them. | They have accumulated sufficient negative experiences related to parking at the university that they start to question the decision of bringing their car or not.  | A university student, car owner, that depends on their car for commuting most days. |
+
+
 
 ### 4.1.4 Content Centralization - Anaís
 | Situation | What? | How? | Why? | Who? |
