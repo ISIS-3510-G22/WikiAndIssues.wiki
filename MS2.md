@@ -245,3 +245,5 @@ Insights summary: [Drive link](https://drive.google.com/file/d/1xWD4hKwfAbd-MkXs
 Juan Diego is a university student who want to hang out with his friends. This is his journey:
 
 <img alt="Juan Diego's journey" src="https://github.com/user-attachments/assets/d6d87518-aa62-4cdd-9f8c-70ae1499f742" />
+
+[Image Link](https://drive.google.com/file/d/1V2uVsh9t_LZWOoozimO1WzMQO8e_q2jo/view?usp=sharing)
