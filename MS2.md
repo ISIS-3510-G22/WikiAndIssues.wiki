@@ -150,6 +150,29 @@ After asking these questions, we can proceed with the following questions. These
 ---
 ### 2.1.5 Making quick donations App - Amelia
 
+In order to build rapport with the interviewee and explain to them our intentions with the interview we will always ask these three questions first:
+
+| Question |
+| -------- |
+| Do you consent to participate in this interview? |
+| Do you consent to your voice being recorded for further analysis of this interview? |
+| What is your name and status at the university |
+
+Once these questions are asked we can proceed by asking the questions in the following pool of questions in no particular order. The questions do have a particular order as all of them will help us get insights into our problem and possible solutions.
+
+| Question | Reasoning |
+| -------- | --------- |
+| Have you ever wanted to give money to someone asking for it on the street? | This grounds the interviewee in the exact scenario we want to explore and confirms they have relevant experience to draw from. |
+| When that happens, what do you usually do? | An open question that reveals current behavior without leading the answer, opening the door to follow-up questions on methods and alternatives. |
+| What methods or apps do you currently use, if any, when you decide to give money on the street? | This helps us map the existing solutions and alternatives to our problem, giving us a benchmark to compare against. |
+| Do you feel those methods are convenient? Why or why not? | This lets the interviewee express how they feel about current solutions, surfacing pain points in their own words. |
+| Can you walk me through the last time you tried to give money to someone, step by step? | A probing question that digs into a specific instance, helping us build a journey map of the real experience rather than a general impression. |
+| Have there been times you wanted to give but decided not to? What stopped you? | This surfaces abandoned donation attempts, validating the cost of the problem and revealing the specific barriers our solution must remove. |
+| So, if I understand correctly, the main obstacle for you is [X], is that right? | A checking question used to confirm what we heard and avoid misunderstandings before moving into solution-focused territory. |
+| How would you feel about setting aside a fixed amount of money in advance, specifically for these kinds of donations? | This tests the interviewee's reaction to our core hypothesis (a pre-set donation budget) before describing the full solution. |
+| If donating only took one tap or scanning a QR code, do you think you would do it more often? Why? | A confrontational curiosity question connected directly to our hypothesis, checking whether reducing friction actually changes behavior. |
+| What characteristics would you want in an app that let you donate this way?  | This deepens the interviewee's expectations of a possible solution and can surface features or concerns we hadn't considered. |
+
 
 ---
 
@@ -173,6 +196,11 @@ Insights summary: [Drive link](https://drive.google.com/file/d/1xWD4hKwfAbd-MkXs
 
 ### 3.1.5 Content Centralization - Valentina
 * **Full recording (originally in Spanish):** [Link](https://uniandes-my.sharepoint.com/:u:/g/personal/v_ruedac_uniandes_edu_co/IQAw2isjENsDTKvJjJvvpApuAWbSK7gnq2Cmb0-RG5yJapo?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=S7U5Kr)
+
+### 3.1.6 Making quick donations - Amelia
+* **Full recording:** 
+* **Full Transcript:** 
+
 ---
 
 ## 4. Situation identification using "What–How–Why" methodology
