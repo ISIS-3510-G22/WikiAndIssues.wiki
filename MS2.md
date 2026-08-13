@@ -96,7 +96,7 @@ Once these questions are asked we can proceed by asking the questions in the fol
 
 ---
 
-### 2.2 Real-Time Parking
+### 2.1.3 Real-Time Parking
 
 In order to build rapport with the interviewee and explain to them our intentions with the interview we will always ask these two questions first:
 
@@ -122,7 +122,7 @@ In order to build rapport with the interviewee and explain to them our intention
 
 ---
 
-### 2.3 Content Centralization App
+### 2.1.4 Content Centralization App
 
 In order to build rapport with the interviewee and explain to them our intentions with the interview we will always ask these two questions first:
 
@@ -194,3 +194,7 @@ Insights summary: [Drive link](https://drive.google.com/file/d/1xWD4hKwfAbd-MkXs
 ### 4.1.4 Content Centralization - Anaís
 | Situation | What? | How? | Why? | Who? |
 |---|---|---|---|---|
+| 1 | User is saving a large amount of content throughout different social media platforms. When they later want to retrieve a specific post, they search through their saved content, but often cannot find it. | User is saving content regularly and almost impulsively, without consistently organizing it into folders. Their behavior is mostly passive after saving, since they doesn’t usually browse the saved content. When they needs something specific, they becomes frustrated because the content is difficult to find. | User might be avoiding organizing the content because it is a tedious task that requires additional effort, compared to just pressing ‘save’. They rely heavily on their memory to be able to find the content after it was saved, since thay also doesn’t usually browse that content. | The user is a young social media user who frequently consumes and saves content across multiple platforms. They have different interests, which means that some of the saved content has practical value beyond entertainment. |
+| 2 | User saves content with the intention of using it later, but most of it remains unused. | User saves content frequently but rarely returns to review it. This content accumulates over time, creating a large saved collection that they don’t actively manage. They don't feel motivated to use it because it’s disorganized and not always so easily accessible. | Saving appears to work in a “I might use this later” instead of an actual commitment to use the content in the future. The user may save things because they are interesting/useful in the moment, but there is no mechanism that brings them back to her attention at the right time. This suggests that the problem may not actually be storage, but also activation. | The user is a social media consumer that does not have a consistent system for revisiting saved content. |
+| 3 | When the user saves something, they have a specific intention behind it, like saving a crochet pattern to recreate it or a clothing item to buy it, but that intention is not saved along with the content. | The user saves the content, but relies on their memory to remember why. When revisiting the content, they would like to know what they intended to do with it. They also wish to categorize different types of content, rather than keeping everything together. | The meaning of a saved post can become disconnected from the actual post over time. Something’s use, which might’ve been obvious in the moment, can become difficult to decipher weeks or months later. The user may need better context, rather than just more organized storage. Personal notes could be as valuable as the content itself. | The user saves content for different reasons: personal consumption, future purchases, recipes and inspiration. Because the content serves different purposes, a single saved tab doesn’t fulfill their needs. |
+| 4 | The user saves similar content across different platforms. | The user thinks about content in terms of what it is and why they saved it, not where they found it. They prefer having related content combined into one category, instead of navigating separately through different platforms. | The user’s goal when retrieving content is usually to accomplish something, not to find something specifically from a single platform. Therefore, the platform is useful as a source, but it isn’t the best way to organize the content. This suggests that a centralized system could be more useful if it organized content according to user intent, topic, or type. | The user is a multi-platform social media user who regularly moves between TikTok, Instagram, and Pinterest. They have reason to retrieve content regardless of the platform where they originally found it. |
