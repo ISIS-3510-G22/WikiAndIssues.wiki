@@ -196,6 +196,7 @@ Insights summary: [Drive link](https://drive.google.com/file/d/1xWD4hKwfAbd-MkXs
 
 ### 3.1.5 Content Centralization - Valentina
 * **Full recording (originally in Spanish):** [Link](https://uniandes-my.sharepoint.com/:u:/g/personal/v_ruedac_uniandes_edu_co/IQAw2isjENsDTKvJjJvvpApuAWbSK7gnq2Cmb0-RG5yJapo?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=S7U5Kr)
+* **Summary (5 min approx):** [Link](https://uniandes-my.sharepoint.com/:u:/g/personal/v_ruedac_uniandes_edu_co/IQDODb0fI2INT5C4hEF2nzDhAUcrqSIJJGEehUC-pQGHzAs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=qqmc17)
 
 ### 3.1.6 Making quick donations - Amelia
 * **Full recording:** 
