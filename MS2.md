@@ -165,6 +165,9 @@ Insights summary: [Drive link](https://drive.google.com/file/d/1xWD4hKwfAbd-MkXs
 ### 3.1.4 Content Centralization - Anaís
 * **Summary (5 min approx):** [Link](https://1drv.ms/v/c/181ec4728e27b0cd/IQDUHCuKjeHBTZubZBvZ__etAQs8tIU14TjwEzEFm8ACdVU?e=ZvpcdM)
 * **Full transcript:** [Link](https://uniandes-my.sharepoint.com/:w:/g/personal/am_castro23_uniandes_edu_co/IQA7-HsjUk1jTIkdWc009E67AUfrbS9EBVNhOWOZXTnaBqM?e=eTpBbo)
+
+### 3.1.5 Content Centralization - Valentina
+* **Full recording (originally in Spanish):** [Link](https://uniandes-my.sharepoint.com/:u:/g/personal/v_ruedac_uniandes_edu_co/IQAw2isjENsDTKvJjJvvpApuAWbSK7gnq2Cmb0-RG5yJapo?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=S7U5Kr)
 ---
 
 ## 4. Situation identification using "What–How–Why" methodology
