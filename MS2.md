@@ -189,7 +189,7 @@ Insights summary: [Drive link](https://drive.google.com/file/d/1xWD4hKwfAbd-MkXs
 * **María's full transcript (translated to English):** [SharePoint link](https://uniandes-my.sharepoint.com/:b:/g/personal/m_calle1_uniandes_edu_co/IQB5kvXIWObxRKVjBJW98NQ3AaA5jaunkck-8j4Lhyx0yaE?e=QTQNAz_)
 
 ### 3.1.3 Real-Time Parking - Andrea
-* **Summary (5 min approx):**
+* **Summary (5 min approx):** [Link](https://uniandes-my.sharepoint.com/:u:/g/personal/a_davilab2_uniandes_edu_co/IQA2171RB4fCQLuGmdLvSUXVASquV12Vqib3uGjiXWE0vJs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=0DBcHE)
 * **Full transcript:** [Link](https://uniandes-my.sharepoint.com/:w:/g/personal/a_davilab2_uniandes_edu_co/IQDhl6YqKZVmTY5YdKJXa5DMAd6WaGETDimc5BidO9WkaeA?e=3R0hgv)
 
 ### 3.1.4 Content Centralization - Anaís
