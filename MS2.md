@@ -275,7 +275,7 @@ Juan Diego is a university student who want to hang out with his friends. This i
 ### 5.2 Journey Map 2. Alejandra
 
 Alejandra is an adult 25-year old woman who's bored and wants to spend some time with her friends over the weekend. 
-<img width="1500" height="600" alt="Customer Journey Map-2" src="https://github.com/user-attachments/assets/4bf16841-b691-43d7-b81d-28c77c097599" />
+<img width="1400" alt="Customer Journey Map-2" src="https://github.com/user-attachments/assets/4bf16841-b691-43d7-b81d-28c77c097599" />
 
 
 [Image Link](https://drive.google.com/file/d/1SRH8w9AahAXJ-40xKfrxmiRg3hrzQyUP/view?usp=sharing)
