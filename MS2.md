@@ -97,7 +97,7 @@ Once these questions are asked we can proceed by asking the questions in the fol
 
 ---
 
-### 2.1.3 Real-Time Parking
+### 2.1.3 Real-Time Parking - Andrea
 
 In order to build rapport with the interviewee and explain to them our intentions with the interview we will always ask these two questions first:
 
@@ -123,7 +123,7 @@ In order to build rapport with the interviewee and explain to them our intention
 
 ---
 
-### 2.1.4 Content Centralization App
+### 2.1.4 Content Centralization App - Anaís and Valentina
 
 In order to build rapport with the interviewee and explain to them our intentions with the interview we will always ask these two questions first:
 
@@ -180,7 +180,7 @@ Once these questions are asked we can proceed by asking the questions in the fol
 
 ### 3.1.1 Activity planning with friends - Tomás
 
-* **Full transcript:** [Drive link](https://drive.google.com/file/d/16LjEtB0Q9k6eBFil6GK4n5wcPoKxy8rg/view?usp=sharing)
+* **Full interview:** [Drive link](https://drive.google.com/file/d/16LjEtB0Q9k6eBFil6GK4n5wcPoKxy8rg/view?usp=sharing)
 * **Insights summary:** [Drive link](https://drive.google.com/file/d/1xWD4hKwfAbd-MkXshfZaPPwIUYjAH5VQ/view?usp=sharing)
 
 ### 3.1.2 Activity planning with friends - María
