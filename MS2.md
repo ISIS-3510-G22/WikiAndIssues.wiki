@@ -180,8 +180,8 @@ Once these questions are asked we can proceed by asking the questions in the fol
 
 ### 3.1.1 Activity planning with friends - Tomás
 
-Full transcript: [Drive link](https://drive.google.com/file/d/16LjEtB0Q9k6eBFil6GK4n5wcPoKxy8rg/view?usp=sharing)
-Insights summary: [Drive link](https://drive.google.com/file/d/1xWD4hKwfAbd-MkXshfZaPPwIUYjAH5VQ/view?usp=sharing)
+* **Full transcript:** [Drive link](https://drive.google.com/file/d/16LjEtB0Q9k6eBFil6GK4n5wcPoKxy8rg/view?usp=sharing)
+* **Insights summary:** [Drive link](https://drive.google.com/file/d/1xWD4hKwfAbd-MkXshfZaPPwIUYjAH5VQ/view?usp=sharing)
 
 ### 3.1.2 Activity planning with friends - María
 
@@ -204,6 +204,9 @@ Insights summary: [Drive link](https://drive.google.com/file/d/1xWD4hKwfAbd-MkXs
 * **Full recording:** [Link](https://uniandes-my.sharepoint.com/:u:/g/personal/a_serranoa2_uniandes_edu_co/IQCnLqkJiugaSo-clwg-R7QLAWe3CUNzUcE4-H37Hl6_jPE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=SL9gRX)
 * **Summary:** [Link](https://uniandes-my.sharepoint.com/:u:/g/personal/a_serranoa2_uniandes_edu_co/IQBvmYUdwA9IS4Nv4VymY_xDASO106LZ6M7zdtBFH5MT13I?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=8qKxd2)
 
+### 3.1.7 Interview Global Summary 
+
+* **Summary: **[Link](https://drive.google.com/file/d/1E5ILS-FIWEvYgwQntRwXoJoAxJtdP_TJ/view?usp=sharing)
 ---
 
 ## 4. Situation identification using "What–How–Why" methodology
@@ -279,4 +282,18 @@ Alejandra is an adult 25-year old woman who's bored and wants to spend some time
 
 
 [Image Link](https://drive.google.com/file/d/1SRH8w9AahAXJ-40xKfrxmiRg3hrzQyUP/view?usp=sharing)
+
+## 6. Brainstorming process
+
+The brainstorming process was made in two steps:
+
+1. Define the solution we were going to move along with: After finishing the interviews, we all got together and showed our findings to each other. After that we all spoke a bit about what the pros and cons would be of going forward with proposing a solution to each problem which by the end resulted in us choosing the **Activity planning with friends** problem.
+2. Brainstorm possible solutions: During the C3 of MS2 we brainstormed many different ways we could tackle solving the now chosen problem. For this we made a whiteboard in which we first let our ideas [Diverge](https://drive.google.com/file/d/1K-DW4xSgmlrwW5pFnQ6orK6u-f7KlXNM/view?usp=sharing) to them filter and [Converge](https://drive.google.com/file/d/1CfjKzalmo30q4sKUP9YFeSNpbjdYcSq2/view?usp=sharing) them into something organized.
+
+This allowed us to move along to the wireframe and think more precisely what it is we are going to propose moving forward.
+
+## 7. Prototype
+
+* [Figma Link](https://www.figma.com/proto/ArXbrvlNxi8ei4QJ4g4hA8/Protoyype?node-id=2-819&t=n5a5VZ9HnrzkJmIw-1&starting-point-node-id=2%3A819&content-scaling=responsive)
+* []
 
