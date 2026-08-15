@@ -4,4 +4,4 @@ Please navigate the wiki using the table of contents in the sidebar on the right
 
 # Sprint 1
 
-## [MS2](../wiki//MS2)
+## [MS2](../wiki/MS2)
