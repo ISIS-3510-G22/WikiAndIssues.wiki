@@ -206,7 +206,7 @@ Once these questions are asked we can proceed by asking the questions in the fol
 
 ### 3.1.7 Interview Global Summary 
 
-* **Summary: **[Link](https://drive.google.com/file/d/1E5ILS-FIWEvYgwQntRwXoJoAxJtdP_TJ/view?usp=sharing)
+* **Summary:** [Link](https://drive.google.com/file/d/1E5ILS-FIWEvYgwQntRwXoJoAxJtdP_TJ/view?usp=sharing)
 ---
 
 ## 4. Situation identification using "What–How–Why" methodology
@@ -295,5 +295,5 @@ This allowed us to move along to the wireframe and think more precisely what it 
 ## 7. Prototype
 
 * [Figma Link](https://www.figma.com/proto/ArXbrvlNxi8ei4QJ4g4hA8/Protoyype?node-id=2-819&t=n5a5VZ9HnrzkJmIw-1&starting-point-node-id=2%3A819&content-scaling=responsive)
-* []
+* [Video](https://uniandes-my.sharepoint.com/:v:/g/personal/a_davilab2_uniandes_edu_co/IQASztzps0LHSJwvvhfFxWgaAcNCGglb4WqRs7FmFrChO_0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=xaAqRz)
 
