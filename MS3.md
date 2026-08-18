@@ -57,4 +57,8 @@
 
 *What other thoughts and feelings might motivate their behavior?* Camila cares about maintaining close friendships and doesn't want the logistics of planning to become a source of resentment, either for herself or for the friends she has to chase down for money or answers.
 
+<img width="1227" height="626" alt="Screenshot 2026-08-18 at 12 37 25 PM" src="https://github.com/user-attachments/assets/80fd773d-c8fc-4bda-852f-06312fb17cf3" />
+
+[Link al Mural](https://app.mural.co/t/grupocinedsw1557/m/grupocinedsw1557/1787074391979/9efd8ae488242ac958e04cdc2bc75a7ffecd062e?sender=u5ea0cdefda5fe7100a439465)
+
 ---
