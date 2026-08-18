@@ -71,7 +71,7 @@
 
 **1. WHO are we empathizing with?**
 - Sofia is a 28-year-old woman who struggles making plans with friends because of busy schedules.
-- Her friends group struggles to get together because they can never coordinate a day/time/location.
+- Her friend group struggles to get together because they can never coordinate a day, time, or location.
 - She wants to be able to see all of her friends more frequently without anyone having to miss out on plans because of availability issues.
 
 <img width="695" height="579" alt="Screenshot 2026-08-18 at 3 50 10 PM" src="https://github.com/user-attachments/assets/dfc11520-184a-4eb5-a101-cb8afa17eda6" />
