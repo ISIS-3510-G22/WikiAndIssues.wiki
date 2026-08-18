@@ -62,3 +62,18 @@
 [Link al Mural](https://app.mural.co/t/grupocinedsw1557/m/grupocinedsw1557/1787074391979/9efd8ae488242ac958e04cdc2bc75a7ffecd062e?sender=u5ea0cdefda5fe7100a439465)
 
 ---
+
+### Anaís:
+
+#### Empathy Map — Sofia Gomez
+
+---
+
+**1. WHO are we empathizing with?**
+- Sofia is a 28-year-old woman who struggles making plans with friends because of busy schedules.
+- Her friends group struggles to get together because they can never coordinate a day/time/location.
+- She wants to be able to see all of her friends more frequently without anyone having to miss out on plans because of availability issues.
+
+![alt](https://drive.google.com/file/d/1ogbMe5ArEx3q1MbHVa2n6BRnHTd7xrnk/view?usp=sharing)
+
+[Link al Mural](https://app.mural.co/t/amc7595/m/amc7595/1787084474505/f0dbbc8ef5a9e962decd466cd91e2b0c889a92ae?sender=uf2a51563fabc42f23a3c7942!)
