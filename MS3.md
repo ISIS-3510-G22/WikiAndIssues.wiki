@@ -57,7 +57,7 @@
 
 *What other thoughts and feelings might motivate their behavior?* Camila cares about maintaining close friendships and doesn't want the logistics of planning to become a source of resentment, either for herself or for the friends she has to chase down for money or answers.
 
-<img width="1227" height="626" alt="Screenshot 2026-08-18 at 12 37 25 PM" src="https://github.com/user-attachments/assets/80fd773d-c8fc-4bda-852f-06312fb17cf3" />
+<img alt="Screenshot 2026-08-18 at 12 37 25 PM" src="https://github.com/user-attachments/assets/80fd773d-c8fc-4bda-852f-06312fb17cf3" />
 
 [Link al Mural](https://app.mural.co/t/grupocinedsw1557/m/grupocinedsw1557/1787074391979/9efd8ae488242ac958e04cdc2bc75a7ffecd062e?sender=u5ea0cdefda5fe7100a439465)
 
@@ -74,7 +74,7 @@
 - Her friend group struggles to get together because they can never coordinate a day, time, or location.
 - She wants to be able to see all of her friends more frequently without anyone having to miss out on plans because of availability issues.
 
-<img width="695" height="579" alt="Screenshot 2026-08-18 at 3 50 10 PM" src="https://github.com/user-attachments/assets/dfc11520-184a-4eb5-a101-cb8afa17eda6" />
+<img alt="Screenshot 2026-08-18 at 3 50 10 PM" src="https://github.com/user-attachments/assets/dfc11520-184a-4eb5-a101-cb8afa17eda6" />
 
 [Link al Mural](https://app.mural.co/t/amc7595/m/amc7595/1787084474505/f0dbbc8ef5a9e962decd466cd91e2b0c889a92ae?sender=uf2a51563fabc42f23a3c7942!)
 
@@ -91,5 +91,6 @@
 - Since he is not from Bogota he doesn't know many possible places to hang out at, or if they are any good in the first place.
 
 <img alt="empathy map" src="https://github.com/user-attachments/assets/ebfbd192-9c1a-4bfd-9d98-02de93dd229f" />
+
 [Link al Mural](https://app.mural.co/t/tomasworkspace6469/m/tomasworkspace6469/1787085701275/bd9d099807f538e74ba417b78299f42917b9571c?sender=ub8bd9d7ef124d0e3d87b0953)
 
