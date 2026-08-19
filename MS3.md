@@ -1,8 +1,8 @@
 # Microsprint 3
 
-## 1. Empathy Maps
+## 3. Empathy Maps
 
-### 1.1 Maria - Empathy Map — Camila Torres:
+### 3.1 Maria - Empathy Map — Camila Torres:
 
 ---
 
@@ -59,7 +59,7 @@
 
 [Link al Mural](https://app.mural.co/t/grupocinedsw1557/m/grupocinedsw1557/1787074391979/9efd8ae488242ac958e04cdc2bc75a7ffecd062e?sender=u5ea0cdefda5fe7100a439465)
 
-### 1.2 Anaís - Empathy Map — Sofia Gomez:
+### 3.2 Anaís - Empathy Map — Sofia Gomez:
 
 ---
 
@@ -72,7 +72,7 @@
 
 [Link al Mural](https://app.mural.co/t/amc7595/m/amc7595/1787084474505/f0dbbc8ef5a9e962decd466cd91e2b0c889a92ae?sender=uf2a51563fabc42f23a3c7942!)
 
-### 1.3 Tomas - Empathy Map - Isaac Amin:
+### 3.3 Tomas - Empathy Map - Isaac Amin:
 
 ---
 
@@ -86,7 +86,7 @@
 
 [Link al Mural](https://app.mural.co/t/tomasworkspace6469/m/tomasworkspace6469/1787085701275/bd9d099807f538e74ba417b78299f42917b9571c?sender=ub8bd9d7ef124d0e3d87b0953)
 
-### 1.4 Valentina - Empathy Map - Vivian Perez:
+### 3.4 Valentina - Empathy Map - Vivian Perez:
 
 ---
 
@@ -101,9 +101,9 @@
 
 [Mural Link](https://app.mural.co/t/moviles3504/m/moviles3504/1787097048566/79c7e8987d0d617bfc170f60cf49fd12554c9e2b?sender=ue9b6638e83477fa0a9f30696)
 
-## 2. Personas
+## 4. Personas
 
-### 2.1 Pedro Bustamante
+### 4.1 Pedro Bustamante
 
 <img alt="Persona 3" src="https://github.com/user-attachments/assets/3d8fc99e-8ae0-4a6a-b0ca-74162c929d22" />
 
