@@ -94,3 +94,19 @@
 
 [Link al Mural](https://app.mural.co/t/tomasworkspace6469/m/tomasworkspace6469/1787085701275/bd9d099807f538e74ba417b78299f42917b9571c?sender=ub8bd9d7ef124d0e3d87b0953)
 
+### Valentina:
+
+#### Empathy Map - Vivian Perez
+
+---
+
+**1. WHO are we empathizing with?**
+
+- Vivian Perez is a 25-year old graphic designer who is constantly working at her job in digital marketing for a restaurant.
+- When the weekend arrives, she wants to plan some outings with her friends in order to relieve stress from a long work week and not sit around bored at home. However, she has trouble coming up with ideas of what to do and her friends are always saying “You decide, I don’t mind whatever we do”.
+- She is tired of the usual plans of going out to party or to the same restaurant. She wants something new and fun.
+
+
+<img width="1000" height="1000" alt="Screenshot 2026-08-18 at 8 00 03 PM" src="https://github.com/user-attachments/assets/86b17189-8ccb-4f11-9b94-56d05ee25db7" />
+
+[Link al Mural](https://app.mural.co/t/moviles3504/m/moviles3504/1787097048566/79c7e8987d0d617bfc170f60cf49fd12554c9e2b?sender=ue9b6638e83477fa0a9f30696)
