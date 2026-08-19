@@ -109,3 +109,7 @@
 
 [Image Link](https://drive.google.com/file/d/11PJJ2fj4B0CIpkbDw66lsE_2IIRNh0pz/view?usp=sharing)
 
+### 4.2 Camila Torres
+
+<img width="1522" height="1636" alt="Copy of Persona Template drawio" src="https://github.com/user-attachments/assets/d101ded2-8c87-4c6b-93be-3b47f4776769" />
+
