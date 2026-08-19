@@ -2,13 +2,11 @@
 
 ## 1. Empathy Maps
 
-### Maria:
-
-#### Empathy Map — Camila Torres
-
-**GOAL:** Understand what it's like to organize and follow through on group outings with friends, from proposal to payment.
+### 1.1 Maria - Empathy Map — Camila Torres:
 
 ---
+
+**GOAL:** Understand what it's like to organize and follow through on group outings with friends, from proposal to payment.
 
 **1. WHO are we empathizing with?**
 - Camila is a 21-year-old university student who is usually the one who proposes plans in her friend group.
@@ -61,11 +59,7 @@
 
 [Link al Mural](https://app.mural.co/t/grupocinedsw1557/m/grupocinedsw1557/1787074391979/9efd8ae488242ac958e04cdc2bc75a7ffecd062e?sender=u5ea0cdefda5fe7100a439465)
 
----
-
-### Anaís:
-
-#### Empathy Map — Sofia Gomez
+### 1.2 Anaís - Empathy Map — Sofia Gomez:
 
 ---
 
@@ -78,9 +72,7 @@
 
 [Link al Mural](https://app.mural.co/t/amc7595/m/amc7595/1787084474505/f0dbbc8ef5a9e962decd466cd91e2b0c889a92ae?sender=uf2a51563fabc42f23a3c7942!)
 
-### Tomas:
-
-#### Empathy Map - Isaac Amin
+### 1.3 Tomas - Empathy Map - Isaac Amin:
 
 ---
 
@@ -94,9 +86,7 @@
 
 [Link al Mural](https://app.mural.co/t/tomasworkspace6469/m/tomasworkspace6469/1787085701275/bd9d099807f538e74ba417b78299f42917b9571c?sender=ub8bd9d7ef124d0e3d87b0953)
 
-### Valentina:
-
-#### Empathy Map - Vivian Perez
+### 1.4 Valentina - Empathy Map - Vivian Perez:
 
 ---
 
@@ -107,6 +97,15 @@
 - She is tired of the usual plans of going out to party or to the same restaurant. She wants something new and fun.
 
 
-<img width="1000" height="1000" alt="Screenshot 2026-08-18 at 8 00 03 PM" src="https://github.com/user-attachments/assets/86b17189-8ccb-4f11-9b94-56d05ee25db7" />
+<img alt="Screenshot 2026-08-18 at 8 00 03 PM" src="https://github.com/user-attachments/assets/86b17189-8ccb-4f11-9b94-56d05ee25db7" />
 
-[Link al Mural](https://app.mural.co/t/moviles3504/m/moviles3504/1787097048566/79c7e8987d0d617bfc170f60cf49fd12554c9e2b?sender=ue9b6638e83477fa0a9f30696)
+[Mural Link](https://app.mural.co/t/moviles3504/m/moviles3504/1787097048566/79c7e8987d0d617bfc170f60cf49fd12554c9e2b?sender=ue9b6638e83477fa0a9f30696)
+
+## 2. Personas
+
+### 2.1 Pedro Bustamante
+
+<img alt="Persona 3" src="https://github.com/user-attachments/assets/3d8fc99e-8ae0-4a6a-b0ca-74162c929d22" />
+
+[Image Link](https://drive.google.com/file/d/11PJJ2fj4B0CIpkbDw66lsE_2IIRNh0pz/view?usp=sharing)
+
