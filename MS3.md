@@ -1,4 +1,11 @@
+
+
 # Microsprint 3
+
+## 1. Brainstorming process
+
+<img width=100% alt="image" src="https://github.com/user-attachments/assets/30d29c0d-2329-474b-a0a2-ee07832edaf6" />
+
 
 ## 3. Empathy Maps
 
