@@ -3,8 +3,11 @@
 # Microsprint 3
 
 ## 1. Brainstorming process
-
+### 1.1 Complete Brainstorming
 <img width=100% alt="image" src="https://github.com/user-attachments/assets/30d29c0d-2329-474b-a0a2-ee07832edaf6" />
+
+### 1.2 Division into 4 categories
+<img width=100% alt="image" src="https://github.com/user-attachments/assets/7e75f4af-7617-4af4-8cba-db6f064fae08" />
 
 
 ## 3. Empathy Maps
