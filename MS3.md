@@ -111,6 +111,16 @@
 
 [Mural Link](https://app.mural.co/t/moviles3504/m/moviles3504/1787097048566/79c7e8987d0d617bfc170f60cf49fd12554c9e2b?sender=ue9b6638e83477fa0a9f30696)
 
+### 3.4 Amelia - Empathy Map - Maria José Perez:
+
+---
+
+1. WHO are we empathizing with?
+
+- María José is a 22-year-old engineering student who struggles to commit to plans with friends because of a tight, unpredictable budget.
+- His friend group often agrees on an outing before anyone brings up how much it will cost, leaving him to either overspend or bail at the last minute.
+- He wants to be able to join his friends as often as they get together, without the anxiety of not knowing what he's signing up to spend, or the guilt of canceling on them last minute.
+
 ## 4. Personas
 
 ### 4.1 Pedro Bustamante
