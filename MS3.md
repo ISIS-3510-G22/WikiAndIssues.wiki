@@ -14,56 +14,10 @@
 
 ### 3.1 Maria - Empathy Map — Camila Torres:
 
----
-
-**GOAL:** Understand what it's like to organize and follow through on group outings with friends, from proposal to payment.
-
 **1. WHO are we empathizing with?**
 - Camila is a 21-year-old university student who is usually the one who proposes plans in her friend group.
 - She's often in the position of both organizer and participant, juggling logistics while also just wanting to have fun.
 - Her role in the situation: the "default planner" who ends up chasing responses and coordinating details nobody else wants to handle.
-
-**2. What do they need to DO?**
-- Get a clear headcount and availability from friends without endless back and forth.
-- Decide on a place/activity that works for the group's schedule and budget.
-- Communicate the plan (time, location) clearly enough that no one shows up late or confused.
-- Split and collect payment for shared costs without awkwardness or having to repeatedly ask.
-- Know the plan was a success if: everyone shows up on time, the group actually enjoys the outing, and money owed gets settled within a day or two.
-
-**3. What do they SEE?**
-- Group chats with unanswered or vague replies ("maybe," "idk, you guys decide").
-- Friends posting about outings on Instagram/WhatsApp stories that give her ideas for what to plan next.
-- Other apps (Splitwise, shared calendars) that solve pieces of the problem but not the whole flow.
-- Restaurants/venues requiring reservations she has to be the one to make.
-
-**4. What do they SAY?**
-- "Who's free this weekend?"
-- "I'll just plan it since no one else will."
-- "Can you guys send me the money for the tickets?"
-- "I wish everyone would just answer at the same time."
-
-**5. What do they DO?**
-- Texts friends individually or in a group chat to gauge interest and availability.
-- Proposes multiple options when no one commits to one.
-- Books tickets/reservations last-minute once (if) people finally agree.
-- Fronts money for the group and follows up afterward to collect it.
-
-**6. What do they HEAR?**
-- Friends saying they're busy or noncommittal, delaying the decision.
-- Complaints after the fact if the plan didn't go smoothly (bad timing, missed reservation).
-- Friends asking "wait, how much do I owe you again?" days after an outing.
-- Positive feedback when a plan goes well, friends thanking her for organizing.
-
-**7. What do they THINK and FEEL?**
-
-| PAINS | GAINS |
-|---|---|
-| Frustrated by slow or vague responses that stall planning | Enjoys being the one who brings people together |
-| Anxious about being the only one who follows up on payments | Wants outings to feel spontaneous and fun, not like admin work |
-| Worried friends will stop wanting to make plans with her if things go wrong | Hopes for a system where planning takes minutes, not days |
-| Feels the "organizer burden" falls on her by default | Wants recognition and ease, not just responsibility |
-
-*What other thoughts and feelings might motivate their behavior?* Camila cares about maintaining close friendships and doesn't want the logistics of planning to become a source of resentment, either for herself or for the friends she has to chase down for money or answers.
 
 <img alt="Screenshot 2026-08-18 at 12 37 25 PM" src="https://github.com/user-attachments/assets/80fd773d-c8fc-4bda-852f-06312fb17cf3" />
 
