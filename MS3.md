@@ -151,4 +151,16 @@ She wants to keep saying yes to the people she cares about without constantly ov
 
 <img width="1200" height="1300" alt="Persona_Moviles" src="https://github.com/user-attachments/assets/eef5bdd5-a0db-422c-bd1b-2b992ae6469d" />
 
+## 5. Description of the solution
 
+Our idea replaces the current WhatsApp + Splitwise workflow with a single structured app for planning outings and splitting costs, addressing the coordination burden that today falls on one or two organizers.
+
+A plan is a structured object made up of individual activities, owned by a group rather than by whoever started the chat. Costs are attached directly to the activity that generated them, so expense splitting happens inside the plan instead of in a separate tool.
+
+**Core flow**: Users sign up, then either browse Explore Itineraries for plans to join or check Your Groups for outings their circle is already running. Creating a plan means adding activities one by one (Create Plan → Create Activity). The resulting Plan Detail view becomes the group's single source of truth for what's happening and when. My Plans tracks everything a user has joined, and Group Overview keeps a history of past and upcoming plans per group, so recurring circles don't rebuild context from scratch each time.
+
+**Key improvements over current tools:**
+
+* **Unified object**: itinerary and expenses live together — no manual re-entry between chat and expense tracker
+* **Shared ownership**: discoverable, joinable plans distribute the organizing load instead of concentrating it on one person
+* **Persistent group context**: plan history removes the need to re-explain logistics to the same group every time
