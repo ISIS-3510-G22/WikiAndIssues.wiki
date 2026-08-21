@@ -123,6 +123,17 @@
 
 <img width=100% alt="image" src="https://github.com/user-attachments/assets/73c66b00-cafa-4bb8-9500-ace3e438e941" />
 
+### 3.4 Andrea - Empathy Map - Manuela Rodriguez:
+
+---
+1. WHO are we empathizing with?
+
+Manuela is a 24-year-old marketing coordinator who struggles to keep track of plans because she's part of several separate friend groups at once.
+She often double-books herself or forgets commitments because each group plans separately, with no single view of everything she's already agreed to.
+She wants to keep saying yes to the people she cares about without constantly overcommitting, forgetting a plan, or letting someone down.
+
+<img width=100% alt="image" src="https://github.com/user-attachments/assets/2a2e91bd-e162-42f1-8cfa-649d6a543de3" />
+
 
 ## 4. Personas
 
