@@ -135,6 +135,6 @@
 
 ### 4.3 Maria Camila Sabella
 
-<img width="1522" height="1636" alt="Persona_Moviles" src="https://github.com/user-attachments/assets/eef5bdd5-a0db-422c-bd1b-2b992ae6469d" />
+<img width="1200" height="1300" alt="Persona_Moviles" src="https://github.com/user-attachments/assets/eef5bdd5-a0db-422c-bd1b-2b992ae6469d" />
 
 
