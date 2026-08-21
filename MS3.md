@@ -107,14 +107,15 @@ She wants to keep saying yes to the people she cares about without constantly ov
 
 ## 5. Description of the solution
 
-Our idea replaces the current WhatsApp + Splitwise workflow with a single structured app for planning outings and splitting costs, addressing the coordination burden that today falls on one or two organizers.
+During the interview, empathy maps and persona creation process we identified that the solutions that our potential users give to activity planning centers around manually looking, planning and executing the plan this through various apps like Whatsapp, Splitwise, among others. Our idea replaces the current workflow workflow with a single structured app for planning outings and splitting costs, addressing the coordination burden that today falls on one or two organizers. 
 
-A plan is a structured object made up of individual activities, owned by a group rather than by whoever started the chat. Costs are attached directly to the activity that generated them, so expense splitting happens inside the plan instead of in a separate tool.
+In our application a plan will become a structured object made up of individual activities, although someone will create the plan every user that is added to either the individual plan will now be also responsible and aware of everything the plan is and will become. Costs are attached directly to the activity that generated them, so expense splitting happens for the whole plan and it's user not in a by activity basis.
 
-**Core flow**: Users sign up, then either browse Explore Itineraries for plans to join or check Your Groups for outings their circle is already running. Creating a plan means adding activities one by one (Create Plan → Create Activity). The resulting Plan Detail view becomes the group's single source of truth for what's happening and when. My Plans tracks everything a user has joined, and Group Overview keeps a history of past and upcoming plans per group, so recurring circles don't rebuild context from scratch each time.
+**Core user flow**: Users sign up, then either browses in **Explore Itineraries** for new possible plans to create or checks **Your Groups** for outings their circle is already running. If the user decides to create a plan the will first add activities one by one (Create Plan → Create Activity). After adding some activities the user can attach the plan to a group or add people manually. The resulting Plan Detail view will then become the group's single source of truth for what's happening and when. After that the user can use the **My Plans** page to track everything a user or group has added, and Group Overview keeps a history of past and upcoming plans per group, so recurring circles don't need to rebuild context from past plans from scratch each time.
 
-**Key improvements over current tools:**
+We believe our solution will solve the issues identified during the previous MS and this own for in the following examples:
 
-* **Unified object**: itinerary and expenses live together — no manual re-entry between chat and expense tracker
-* **Shared ownership**: discoverable, joinable plans distribute the organizing load instead of concentrating it on one person
-* **Persistent group context**: plan history removes the need to re-explain logistics to the same group every time
+* **Unified objetive**: Itinerary and expenses live together — no manual re-entry between chat and expense tracker
+* **Shared ownership**: Discoverable, joinable plans distribute the organizing load instead of concentrating it on one person.
+* **Persistent group context**: Plan history removes the need to re-explain logistics to the same group every time
+* **Unified activities database**: A person now has no need to look around various pages on the internet to find a cool activity as now the app can help filter the apps which the user will probably like.
