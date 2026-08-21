@@ -121,6 +121,9 @@
 - His friend group often agrees on an outing before anyone brings up how much it will cost, leaving him to either overspend or bail at the last minute.
 - He wants to be able to join his friends as often as they get together, without the anxiety of not knowing what he's signing up to spend, or the guilt of canceling on them last minute.
 
+<img width=100% alt="image" src="https://github.com/user-attachments/assets/73c66b00-cafa-4bb8-9500-ace3e438e941" />
+
+
 ## 4. Personas
 
 ### 4.1 Pedro Bustamante
