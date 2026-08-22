@@ -16,7 +16,6 @@ A range of ideas was generated to address the recurring pain points from our int
 ### 1.2 Converge
 We then sorted every note from the Diverge board into four quadrants, we discussed as a team each individual idea and decided where they were supposed to go. Ideas were grouped in the following categories: rational Choice (practical, expected features), most Likely to delight (high impact and realistic to implement), darling (the team's favorite, most differentiating ideas), long shot (exciting but unrealistic this semester, mainly ideas that depend on onboarding real businesses).
 
-<img width=100% alt="image" src="https://github.com/user-attachments/assets/7e75f4af-7617-4af4-8cba-db6f064fae08" />
 <img width=100% alt="Brainstorming" src="https://github.com/user-attachments/assets/42515a3b-0faf-4892-abf1-938465b60242" />
 
 
