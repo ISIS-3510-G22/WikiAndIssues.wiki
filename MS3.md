@@ -96,7 +96,7 @@ The idea selected for the semester is a scoped feature set, not a single feature
 
 [Mural Link](https://app.mural.co/t/moviles3504/m/moviles3504/1787097048566/79c7e8987d0d617bfc170f60cf49fd12554c9e2b?sender=ue9b6638e83477fa0a9f30696)
 
-### 3.4 Amelia - Empathy Map - Santiago Perez:
+### 3.5 Amelia - Empathy Map - Santiago Perez:
 
 ---
 
@@ -108,7 +108,7 @@ The idea selected for the semester is a scoped feature set, not a single feature
 
 <img width=100% alt="image" src="https://github.com/user-attachments/assets/73c66b00-cafa-4bb8-9500-ace3e438e941" />
 
-### 3.4 Andrea - Empathy Map - Manuela Rodriguez:
+### 3.6 Andrea - Empathy Map - Manuela Rodriguez:
 
 ---
 1. WHO are we empathizing with?
