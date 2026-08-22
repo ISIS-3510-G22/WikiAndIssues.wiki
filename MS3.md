@@ -134,7 +134,7 @@ She wants to keep saying yes to the people she cares about without constantly ov
 
 ### 4.3 Maria Camila Sabella
 
-<img width="1200" height="1300" alt="Persona_Moviles" src="https://github.com/user-attachments/assets/eef5bdd5-a0db-422c-bd1b-2b992ae6469d" />
+<img alt="Persona_Moviles" src="https://github.com/user-attachments/assets/eef5bdd5-a0db-422c-bd1b-2b992ae6469d" />
 
 ## 5. Description of the solution
 
@@ -150,3 +150,5 @@ We believe our solution will solve the issues identified during the previous MS 
 * **Shared ownership**: Discoverable, joinable plans distribute the organizing load instead of concentrating it on one person.
 * **Persistent group context**: Plan history removes the need to re-explain logistics to the same group every time
 * **Unified activities database**: A person now has no need to look around various pages on the internet to find a cool activity as now the app can help filter the apps which the user will probably like.
+
+Moreover given the solutions proposed in the brainstorming process above we believe more and more pain points will be solved when all the features come together. 
