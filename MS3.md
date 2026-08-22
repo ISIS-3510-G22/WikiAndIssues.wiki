@@ -25,8 +25,11 @@ We then sorted every note from the Diverge board into four quadrants, we discuss
 - Long Shot is dominated by ideas that depend on onboarding real third-party businesses like discount codes, business-hosted events and subscription coupons. Ideas that sound exciting, but outside what the team can control this semester.
 
 ### 1.3 Smart features
+
 <img width=100% alt="image" src="https://github.com/user-attachments/assets/db3ecf3f-bb42-4dea-9b49-7fc26ef73131" />
+
 **Key Insights — Smart Features Board**
+
 - Personalization is the dominant pattern. Most of these features (trending places, the places/stats database, learned filter defaults, learned repayment methods, rating-based resurfacing) work the same way, they learn from a user's or group's own history and feed it back to them, rather than treating every visit as a blank slate.
 - Money/accountability automation is the second-largest cluster. Payment-date penalties, the cancellation fee, cross-plan balance tracking, and payment rotation all turn the "who owes / who pays" friction into something the system enforces in the background instead of something a person has to chase.
 - A distinct subset automates the decision itself, not just the data around it. The random pick when the group is undecided, and the weighted pick that avoids repeating the same choice, replace a stalled group negotiation with an automatic resolution.
