@@ -3,10 +3,19 @@
 # Microsprint 3
 
 ## 1. Brainstorming process
-### 1.1 Complete Brainstorming
+### 1.1 Diverge
+A range of ideas was generated to address the recurring pain points from our interviews and journey maps. Some of our main concerns were: indecisive group chats, uneven bill splitting, flaky confirmations, and repeating the same plans over and over again. Every note was written with a specific situation in mind. In this part of the brainstorming process ideas were generated individually, one color per team member, before any group discussion.
+
 <img width=100% alt="image" src="https://github.com/user-attachments/assets/30d29c0d-2329-474b-a0a2-ee07832edaf6" />
 
-### 1.2 Division into 4 categories
+**Key Insights**
+- Ideas surrounded five themes: discovering new plans, resolving group indecision, tracking shared expenses, building a collective memory of past outings, and coordinating schedules/logistics.
+- Money related ideas were the biggest cluster, reflecting how often who pays and who owes came across every interview.
+- Ideas ranged from utility features like filters, calendars, reusable groups to riskier, business-dependent ones like discount codes, event hosting.
+
+### 1.2 Converge
+We then sorted every note from the Diverge board into four quadrants, we discussed as a team each individual idea and decided where they were supposed to go. Ideas were grouped in the following categories: rational Choice (practical, expected features), most Likely to delight (high impact and realistic to implement), darling (the team's favorite, most differentiating ideas), long shot (exciting but unrealistic this semester, mainly ideas that depend on onboarding real businesses).
+
 <img width=100% alt="image" src="https://github.com/user-attachments/assets/7e75f4af-7617-4af4-8cba-db6f064fae08" />
 
 
