@@ -17,6 +17,7 @@ A range of ideas was generated to address the recurring pain points from our int
 We then sorted every note from the Diverge board into four quadrants, we discussed as a team each individual idea and decided where they were supposed to go. Ideas were grouped in the following categories: rational Choice (practical, expected features), most Likely to delight (high impact and realistic to implement), darling (the team's favorite, most differentiating ideas), long shot (exciting but unrealistic this semester, mainly ideas that depend on onboarding real businesses).
 
 <img width=100% alt="image" src="https://github.com/user-attachments/assets/7e75f4af-7617-4af4-8cba-db6f064fae08" />
+
 **Key Insights**
 - Rational Choice is dominated by plan discovery and filtering features such as location, budget, category, calendar sync, interactive map, wishlist and reusable groups. In other words, the category are mainly the baseline tools just to get an outing organized.
 - Most Likely to Delight is dominated by social and sharing features such as recreating others' plans, a shared photo feed, reviews or shared shopping lists. Ideas that turn planning into a shared experience.
