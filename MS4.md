@@ -26,19 +26,23 @@ Our app centers on the "outing", a shareable object composed of individual activ
 # 5. Business Questions
 
 **Type 1 - App's Telemetry**
-Which specific step in the app (for example: creating an activity, splitting a cost, sending a plan invite) has the highest error rate, and does it correlate with a particular device/OS combination?
+* Which specific step in the app (for example: creating an activity, splitting a cost, sending a plan invite) has the highest error rate, and does it correlate with a particular device/OS combination?
+
 **Type 2 — Direct User Experience**
-At which step of the "create a plan/activity" flow do users most frequently abandon before completing it?
-How long does it take users, on average, to complete a cost split for an activity, and which input fields generate the most re edits or corrections?
-What % of users who view a discoverable plan actually tap "join," and where in that flow does drop off happen?
-Which screens do users spend the most time on, and does longer time correlate with task completion or with confusion and hesitation?
+* At which step of the "create a plan/activity" flow do users most frequently abandon before completing it?
+* How long does it take users, on average, to complete a cost split for an activity, and which input fields generate the most re edits or corrections?
+* What % of users who view a discoverable plan actually tap "join," and where in that flow does drop off happen?
+* Which screens do users spend the most time on, and does longer time correlate with task completion or with confusion and hesitation?
+
 **Type 3 — Feature Lifecycle**
-Which cost splitting methods (equal split, custom amount, itemized) are most and least used, and is any method underused enough to be a candidate for simplification or removal?
-Which onboarding steps (like connecting a payment method, adding first friend, creating first plan) have the lowest completion rate, signaling friction points early in the feature lifecycle?
-Which activity types added within a plan (like transport, food) are used frequently enough to justify dedicated templates, versus rarely used ones that could be merged or cut?
+* Which cost splitting methods (equal split, custom amount, itemized) are most and least used, and is any method underused enough to be a candidate for simplification or removal?
+* Which onboarding steps (like connecting a payment method, adding first friend, creating first plan) have the lowest completion rate, signaling friction points early in the feature lifecycle?
+* Which activity types added within a plan (like transport, food) are used frequently enough to justify dedicated templates, versus rarely used ones that could be merged or cut?
+
 **Type 4 — Benefits from Data**
-What combination of group characteristics and spending patterns (group size, number of activities, average cost per activity) most strongly predict whether a plan is completed rather than abandoned?
+* What combination of group characteristics and spending patterns (group size, number of activities, average cost per activity) most strongly predict whether a plan is completed rather than abandoned?
+
 **Type* — Hybrid**
-Do persistent group context features (saved groups, recurring plans) show declining engagement or worsening performance metrics as groups reuse them over multiple outings, and does that decline signal a need for feature redesign?
+* Do persistent group context features (saved groups, recurring plans) show declining engagement or worsening performance metrics as groups reuse them over multiple outings, and does that decline signal a need for feature redesign?
 
 # 6. VD Map
