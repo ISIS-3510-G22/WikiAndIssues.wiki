@@ -1,5 +1,13 @@
 # 1. Description of the problem and solution
 
+**Problem**
+
+Coordinating group outings with friends is unequal, in terms of effort and commitment, and hence frustrating. Planning becomes complex through WhatsApp chats, expenses are tracked manually or in a separate apps like Splitwise, and there's no persistent, shared context for a friend group across multiple outings. This forces users to juggle several tools, re explain plans, and manually reconcile who owes what, creating friction that discourages spontaneous, well organized get togethers.
+
+**Solution**
+
+Our app centers on the "outing", a shareable object composed of individual activities, each with its own cost splitting. Friend groups get a persistent, shared space where outings live, expenses are tracked automatically at the activity level, and past and future plans stay organized in one place. Our app combines coordination and cost splitting into a single, cohesive experience, and lets users discover and join plans within their groups rather than starting from scratch each time.
+
 # 2. Problems - Alternatives - Solutions (PAS)
 
 | # | Problem | Alternative | Solution |
