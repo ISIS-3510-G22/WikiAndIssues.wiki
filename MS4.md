@@ -8,7 +8,9 @@ Coordinating group outings with friends is unequal, in terms of effort and commi
 
 Our app centers on the "outing", a shareable object composed of individual activities, each with its own cost splitting. Friend groups get a persistent, shared space where outings live, expenses are tracked automatically at the activity level, and past and future plans stay organized in one place. Our app combines coordination and cost splitting into a single, cohesive experience, and lets users discover and join plans within their groups rather than starting from scratch each time.
 
-# 2. Problems - Alternatives - Solutions (PAS)
+# 2. Analytics persona
+
+# 3. Problems - Alternatives - Solutions (PAS)
 
 | # | Problem | Alternative | Solution |
 | -- | --------- | ---------- | -------------|
@@ -18,3 +20,25 @@ Our app centers on the "outing", a shareable object composed of individual activ
 | 4 | "After a trip or a dinner out, I have to remind people multiple times to pay me back, and it gets awkward chasing my own friends for money." | "I use Splitwise to track who owes what, but then I still have to message each person separately to actually ask for the money, and some just never pay." | An app where costs are tied to the specific outing and automatically split among the people who joined, with built-in reminders so the group is responsible for settling up. |
 | 5 | “My friends and I can never seem to agree on a date and time when everybody can hang out because everyone has other plans they already agreed to.”  | “Everyone keeps sending texts back and forth on WhatsApp with the date and time that works best for them.”| Share a calendar between the whole group with available times that each person has during the week, so the app automatically suggests the best date and time to plan an outing.|
 | 6 | “When going to a restaurant with my friends, we want to go to new places but we always spend hours trying to choose where to go because nobody can decide.”  | “We scroll endlessly on social media trying to find a place that we haven’t tried yet and that has good reviews. We send these recommendations on WhatsApp trying to decide on one place, but people don’t like to take responsibility and make a choice for everyone.” | Have a roulette on the app with all the restaurants that have good reviews and that the users haven’t tried yet. The user spins the roulette and whatever it lands on is the chosen restaurant for the group outing.   |
+
+# 4. Context Canvas
+
+# 5. Business Questions
+
+**Type 1 - App's Telemetry**
+Which specific step in the app (for example: creating an activity, splitting a cost, sending a plan invite) has the highest error rate, and does it correlate with a particular device/OS combination?
+**Type 2 — Direct User Experience**
+At which step of the "create a plan/activity" flow do users most frequently abandon before completing it?
+How long does it take users, on average, to complete a cost split for an activity, and which input fields generate the most re edits or corrections?
+What % of users who view a discoverable plan actually tap "join," and where in that flow does drop off happen?
+Which screens do users spend the most time on, and does longer time correlate with task completion or with confusion and hesitation?
+**Type 3 — Feature Lifecycle**
+Which cost splitting methods (equal split, custom amount, itemized) are most and least used, and is any method underused enough to be a candidate for simplification or removal?
+Which onboarding steps (like connecting a payment method, adding first friend, creating first plan) have the lowest completion rate, signaling friction points early in the feature lifecycle?
+Which activity types added within a plan (like transport, food) are used frequently enough to justify dedicated templates, versus rarely used ones that could be merged or cut?
+**Type 4 — Benefits from Data**
+What combination of group characteristics and spending patterns (group size, number of activities, average cost per activity) most strongly predict whether a plan is completed rather than abandoned?
+**Type* — Hybrid**
+Do persistent group context features (saved groups, recurring plans) show declining engagement or worsening performance metrics as groups reuse them over multiple outings, and does that decline signal a need for feature redesign?
+
+# 6. VD Map
