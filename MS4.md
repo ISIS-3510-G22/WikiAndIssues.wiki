@@ -2,11 +2,11 @@
 
 **Problem**
 
-Coordinating group outings with friends is unequal, in terms of effort and commitment, and hence frustrating. Planning becomes complex through WhatsApp chats, expenses are tracked manually or in a separate apps like Splitwise, and there's no persistent, shared context for a friend group across multiple outings. This forces users to juggle several tools, re explain plans, and manually reconcile who owes what, creating friction that discourages spontaneous, well organized get togethers.
+Coordinating group outings with friends is unequal, in terms of effort and commitment, and hence frustrating. Planning becomes complex through WhatsApp chats, expenses are tracked manually or in a separate apps like Splitwise, and there's no persistent, shared context for a friend group across multiple outings. These issues can lead to inconsistencies in terms of location, meet up time and even, the people who are going to go to the plan in the first place. Moreover another clear issue is choosing the activities of the plan itself. People have a hard time deciding what to do for their plans for different reasons such as: costs, activities themes, etc.
 
 **Solution**
 
-Our app centers on the "outing", a shareable object composed of individual activities, each with its own cost splitting. Friend groups get a persistent, shared space where outings live, expenses are tracked automatically at the activity level, and past and future plans stay organized in one place. Our app combines coordination and cost splitting into a single, cohesive experience, and lets users discover and join plans within their groups rather than starting from scratch each time.
+We are ProyectSync and are developing a way to help any person find, create and manage plans with their friends or family. Our app centers on the "outing", a shareable object composed of many different user selected individual activities, each with its own informational tags, costs for expense splitting and more. Friend groups get a persistent, shared space where outings live, expenses are tracked automatically at the activity level, and past and future plans stay organized in one place. Our app combines coordination and cost splitting into a single, cohesive experience, and lets users discover and join plans within their groups rather than starting from scratch each time. 
 
 # 2. Analytics persona
 
@@ -28,6 +28,10 @@ Our app centers on the "outing", a shareable object composed of individual activ
 | 12 | Important details about a plan, like time, location, activity, or who's attending, can get buried in frequently used group chats. It makes it difficult to remember and find what was actually agreed upon | People search through WhatsApp chats to find the information, but details can be outdated and they can be hard to find. | Give every outing its dedicated plan page where all the important information is stored and updated in one place. Everyone can easily see the details without having to search through the group chat. |
 
 # 4. Context Canvas
+
+<img alt="ContextCanvas" src="https://github.com/user-attachments/assets/380bbef9-1d85-4808-ae5c-96e41016e192" />
+
+[Link to image](https://drive.google.com/file/d/1iov_0YQWH7yN7IDSLJ2wm0AfmGo8k56y/view?usp=sharing)
 
 # 5. Business Questions
 
