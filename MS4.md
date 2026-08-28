@@ -44,12 +44,9 @@ We are ProyectSync and are developing a way to help any person find, create and 
 
 **Type 2: Direct User Experience**
 * At which step of the "create a plan/activity" flow do users most frequently abandon before completing it?
-* How long does it take users, on average, to complete a cost split for an activity, and which input fields generate the most re edits or corrections?
-* What % of users who view a discoverable plan actually tap "join," and where in that flow does drop off happen?
-* Which screens do users spend the most time on, and does longer time correlate with task completion or with confusion and hesitation?
-* What are the common characteristics (tags) on an individual user activities?
+* Which screens do users spend the most time on, and does longer time correlate with task completion?
+* What are the most common characteristics (tags) on an individual user activities?
 * How long has the user been invited to a plan without giving an RSVP?
-* What are the most common activities added to plans in a given week?
 
 **Type 3: Feature Lifecycle**
 * Which cost splitting methods (equal split, custom amount, itemized) are most and least used, and is any method underused enough to be a candidate for simplification or removal?
@@ -58,6 +55,7 @@ We are ProyectSync and are developing a way to help any person find, create and 
 
 **Type 4: Benefits from Data**
 * What combination of group characteristics and spending patterns (group size, number of activities, average cost per activity) most strongly predict whether a plan is completed rather than abandoned?
+* What % of users who view a discoverable plan actually tap "join," and what are the characteristics of this plan?
 
 **Type: Hybrid**
 * Do persistent group context features (saved groups, recurring plans) show declining engagement or worsening performance metrics as groups reuse them over multiple outings, and does that decline signal a need for feature redesign?
