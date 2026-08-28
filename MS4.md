@@ -10,6 +10,9 @@ We are ProyectSync and are developing a way to help any person find, create and 
 
 # 2. Analytics persona
 
+<img width="1522" height="1636" alt="Analytics_Persona drawio" src="https://github.com/user-attachments/assets/84c7df72-39e6-4194-a4a4-467c17e05037" />
+
+
 # 3. Problems - Alternatives - Solutions (PAS)
 
 | # | Problem | Alternative | Solution |
