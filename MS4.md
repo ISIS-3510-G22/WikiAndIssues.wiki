@@ -43,6 +43,9 @@ We are ProyectSync and are developing a way to help any person find, create and 
 * How long does it take users, on average, to complete a cost split for an activity, and which input fields generate the most re edits or corrections?
 * What % of users who view a discoverable plan actually tap "join," and where in that flow does drop off happen?
 * Which screens do users spend the most time on, and does longer time correlate with task completion or with confusion and hesitation?
+* What are the common characteristics (tags) on an individual user activities?
+* How long has the user been invited to a plan without giving an RSVP?
+* What are the most common activities added to plans in a given week?
 
 **Type 3: Feature Lifecycle**
 * Which cost splitting methods (equal split, custom amount, itemized) are most and least used, and is any method underused enough to be a candidate for simplification or removal?
