@@ -12,6 +12,7 @@ We are ProyectSync and are developing a way to help any person find, create and 
 
 <img width=100% alt="Analytics_Persona drawio" src="https://github.com/user-attachments/assets/84c7df72-39e6-4194-a4a4-467c17e05037" />
 
+[Image Link](https://drive.google.com/file/d/1NPddO88PxQAj-NMvIpBK87Xe0tBWA1yF/view?usp=share_link)
 
 # 3. Problems - Alternatives - Solutions (PAS)
 
