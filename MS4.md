@@ -61,3 +61,7 @@ We are ProyectSync and are developing a way to help any person find, create and 
 * Do persistent group context features (saved groups, recurring plans) show declining engagement or worsening performance metrics as groups reuse them over multiple outings, and does that decline signal a need for feature redesign?
 
 # 6. VD Map
+
+<img width="2511" height="1692" alt="VD MAP" src="https://github.com/user-attachments/assets/aa6a505f-f7eb-4720-be77-2eb689fbf72b" />
+
+[Link](https://drive.google.com/file/d/1x2vW8oOBI6cKwFpHUyITuTOg58YVHlPT/view?usp=sharing)
