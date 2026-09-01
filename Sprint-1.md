@@ -1,3 +1,3 @@
-# 1. S
+# Sprint 1 Deliverable.
 
-# 2.
+## 6. Business Questions
