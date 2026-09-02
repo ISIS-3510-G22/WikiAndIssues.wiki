@@ -188,41 +188,25 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 ---
 
 ## 8. Functional Scenarios
-
+ 
 *Requirement: at least 12 functional scenarios for a group of 6, described using the book's framework (user action, system response, execution context).*
-
-### Functional Scenario 1: Creating and sharing a plan, by Camila, the default planner
  
-- **User action:** Camila opens Plansync, creates a new outing with three activities: dinner, bowling and drinks, sets an estimated cost for each, and shares the plan with her "Weekend Crew" group.
-- **System response:** Plansync generates a persistent Plan Detail page listing all three activities with tags and cost estimates, sends RSVP request notifications to all 5 group members, and opens an expense ledger tied to the plan.
-- **Execution context:** Friday evening, home WiFi, Camila logged in with an existing 5 person group that already exists, the app is in the foreground.
+| # | Scenario | User Action | System Response | Execution Context |
+|---|----------|--------------|------------------|--------------------|
+| 1 | Creating and sharing a plan, by Camila, the default planner | Camila opens Plansync, creates a new outing with three activities: dinner, bowling and drinks, sets an estimated cost for each, and shares the plan with her "Weekend Crew" group. | Plansync generates a persistent Plan Detail page listing all three activities with tags and cost estimates, sends RSVP request notifications to all 5 group members, and opens an expense ledger tied to the plan. | Friday evening, home WiFi, Camila logged in with an existing 5-person group that already exists; the app is in the foreground. |
+| 2 | Checking cost before RSVPing, by Santiago, the budget-conscious friend | Santiago gets a plan invite notification, opens the Plan Detail page, and taps the itemized cost breakdown before deciding whether to RSVP. | Plansync shows an estimated per-person share by category: transport, food and drinks; notes that the estimate drops if 2 more people join; and once he taps "RSVP Yes," locks his spot and adds him to the automatic split. | Between classes, using mobile data, Android phone; plan currently has 4 confirmed and 2 pending attendees. |
 
-### Functional Scenario 2: Checking cost before RSVPing, by Santiago, the budget conscious friend
+> **MISSING:** rows 3–12 above — each teammate can claim a row and fill it in directly in the table.
  
-- **User action:** Santiago gets a plan invite notification, opens the Plan Detail page, and taps the itemized cost breakdown before deciding whether to RSVP.
-- **System response:** Plansync shows an estimated per person share by category: transport, food and drinks, notes that the estimate drops if 2 more people join, and, once he taps "RSVP Yes", locks his spot and adds him to the automatic split.
-- **Execution context:** Between classes, using mobile data, Android phone, plan currently has 4 confirmed and 2 pending attendees.
-
-> **MISSING:** [insert functional scenarios here — at least 12, each with: user action / system response / execution context]
-
 ---
-
+ 
 ## 9. Quality Scenarios
-
+ 
 *Requirement: at least 12 quality scenarios for a group of 6, described using the book's framework (scenario name, quality attribute(s), app status and context, change/stimulus in context, system reaction).*
-
-### Quality Scenario 1: Expense logged under unstable connectivity
  
-- **Quality attributes:** Reliability, resilience and data consistency
-- **App status and context:** A user is mid outing at a restaurant, entering the dinner bill into the plan's expense screen, the session has synced normally so far.
-- **Change in context:** Their phone loses signal for 15 seconds while submitting the entry, then regains a weak connection.
-- **System reaction:** Plansync caches the entry locally, marks it "pending sync" visibly to the user, and auto resubmits once connectivity returns, without creating a duplicate or losing the amount, syncing within 5 seconds of reconnection.
-
-### Quality Scenario 2: Plan review by a low vision user in low light
+| # | Scenario Name | Quality Attribute(s) | App Status and Context | Change in Context | System Reaction |
+|---|----------------|------------------------|--------------------------|---------------------|--------------------|
+| 1 | Expense logged under unstable connectivity | Reliability, resilience and data consistency | A user is mid-outing at a restaurant, entering the dinner bill into the plan's expense screen; the session has synced normally so far. | Their phone loses signal for 15 seconds while submitting the entry, then regains a weak connection. | Plansync caches the entry locally, marks it "pending sync" visibly to the user, and auto-resubmits once connectivity returns, without creating a duplicate or losing the amount, syncing within 5 seconds of reconnection. |
+| 2 | Plan review by a low-vision user in low light | Accessibility and usability | A user with a system screen reader enabled opens Plansync at night in a dim room to check tomorrow's plan. | They navigate from the invite notification into Plan Detail, swiping through cost, location, and RSVP controls via the screen reader; the device's ambient light sensor reports low lux. | Plansync switches to a high-contrast dark theme automatically. Every interactive element, like the RSVP button, cost breakdown and tags, carries correct accessibility labels and reading order. |
  
-- **Quality attributes:** Accessibility and usability
-- **App status and context:** A user with a system screen reader enabled opens Plansync at night in a dim room to check tomorrow's plan.
-- **Change in context:** They navigate from the invite notification into Plan Detail, swiping through cost, location, and RSVP controls via the screen readerm the device's ambient light sensor reports low lux.
-- **System reaction:** Plansync switches to a high contrast dark theme automatically. Every interactive element, like the RSVP button, cost breakdown and tags, carries correct accessibility labels and reading order.
-
-> **MISSING:** [insert quality scenarios here — at least 12, each with: scenario name / quality attribute(s) / app status and context / change in context / system reaction]
+> **MISSING:** rows 3–12 above — each teammate can claim a row and fill it in directly in the table.
