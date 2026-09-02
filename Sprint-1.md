@@ -188,25 +188,22 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 ---
 
 ## 8. Functional Scenarios
- 
-*Requirement: at least 12 functional scenarios for a group of 6, described using the book's framework (user action, system response, execution context).*
- 
+
 | # | Scenario | User Action | System Response | Execution Context |
 |---|----------|--------------|------------------|--------------------|
 | 1 | Creating and sharing a plan, by Camila, the default planner | Camila opens Plansync, creates a new outing with three activities: dinner, bowling and drinks, sets an estimated cost for each, and shares the plan with her "Weekend Crew" group. | Plansync generates a persistent Plan Detail page listing all three activities with tags and cost estimates, sends RSVP request notifications to all 5 group members, and opens an expense ledger tied to the plan. | Friday evening, home WiFi, Camila logged in with an existing 5-person group that already exists; the app is in the foreground. |
 | 2 | Checking cost before RSVPing, by Santiago, the budget-conscious friend | Santiago gets a plan invite notification, opens the Plan Detail page, and taps the itemized cost breakdown before deciding whether to RSVP. | Plansync shows an estimated per-person share by category: transport, food and drinks; notes that the estimate drops if 2 more people join; and once he taps "RSVP Yes," locks his spot and adds him to the automatic split. | Between classes, using mobile data, Android phone; plan currently has 4 confirmed and 2 pending attendees. |
-
-> **MISSING:** rows 3–12 above — each teammate can claim a row and fill it in directly in the table.
+| 3 | Pedro has forgotten to RSVP for a plan he was invited 3 days ago by his friends and gets a notification on his phone | Pablo opens his phone in the morning to check on his phone and views the notification and immediately clicks on it.  | Open the app on the view to confirm or deny assistance to the specific plan Pablo was being reminded about | During a difficult week for Pablo who has many other activities and forgot to reply to his friends so PlanSync helps remind him of the necessity of the RSVP as well as a quick way to do so as to not take much of his time |
+| 4 | Juan has some spare time and wants to create a plan with his girlfriend, however he is unsure what to pick | Juan enters PlanSync and hops in the explore tab to explore plans | PlanSync shows Juan many possibilities for plan with his girlfriend as well as many filters that Juan can activate to narrow down his search | Juan is free and wants to look for possible plans. He needs a plan with some specific features and chooses PlanSync to search as there he can find many possibilities |
  
 ---
  
 ## 9. Quality Scenarios
  
-*Requirement: at least 12 quality scenarios for a group of 6, described using the book's framework (scenario name, quality attribute(s), app status and context, change/stimulus in context, system reaction).*
  
 | # | Scenario Name | Quality Attribute(s) | App Status and Context | Change in Context | System Reaction |
 |---|----------------|------------------------|--------------------------|---------------------|--------------------|
 | 1 | Expense logged under unstable connectivity | Reliability, resilience and data consistency | A user is mid-outing at a restaurant, entering the dinner bill into the plan's expense screen; the session has synced normally so far. | Their phone loses signal for 15 seconds while submitting the entry, then regains a weak connection. | Plansync caches the entry locally, marks it "pending sync" visibly to the user, and auto-resubmits once connectivity returns, without creating a duplicate or losing the amount, syncing within 5 seconds of reconnection. |
 | 2 | Plan review by a low-vision user in low light | Accessibility and usability | A user with a system screen reader enabled opens Plansync at night in a dim room to check tomorrow's plan. | They navigate from the invite notification into Plan Detail, swiping through cost, location, and RSVP controls via the screen reader; the device's ambient light sensor reports low lux. | Plansync switches to a high-contrast dark theme automatically. Every interactive element, like the RSVP button, cost breakdown and tags, carries correct accessibility labels and reading order. |
- 
-> **MISSING:** rows 3–12 above — each teammate can claim a row and fill it in directly in the table.
+| 3 | Denial of access to users with many password attempts | Security | The app is receiving petitions to log into a user account | The app has received at least 3 tries to log into the account with an incorrect password | The app will prompt the user to receive a code to their registered email address to reset the password. In the case the user is legitimate then it is a helpful response to correct the password. If the user is ilegitimate then the illegitimate entry is avoided and the password secured with the suggested change |
+| 4 | Creating a new activity with an incomplete form | Data consistency, robustness | The app is currently in the process of helping a user create a new activity | The user clicks the option to create a new activity however certain atributes of the activity are empty such as the date and time | A message will alert the user that the activity is not able to be created as there is important information that still needs to get filled out. |
