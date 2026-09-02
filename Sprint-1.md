@@ -1,27 +1,228 @@
-# Sprint 1 Deliverable.
+# Sprint 1 – Solution Context and Design
+
+## 1. Problem, Solution, Revenue Model and Value Proposition
+
+### Problem
+
+Coordinating group outings with friends is unequal, in terms of effort and commitment, and hence frustrating. Planning becomes complex through WhatsApp chats, expenses are tracked manually or in separate apps like Splitwise, and there's no persistent, shared context for a friend group across multiple outings. These issues can lead to inconsistencies in terms of location, meet-up time and even who is going to attend the plan in the first place. Moreover, another clear issue is choosing the activities of the plan itself; people have a hard time deciding what to do for their plans for different reasons such as costs and activity themes.
+
+### Solution
+
+We are **ProyectSync** and are developing a way to help any person find, create and manage plans with their friends or family. Our app centers on the "outing," a shareable object composed of many different user-selected individual activities, each with its own informational tags, costs for expense splitting, and more. Friend groups get a persistent, shared space where outings live, expenses are tracked automatically at the activity level, and past and future plans stay organized in one place. Our app combines coordination and cost splitting into a single, cohesive experience, and lets users discover and join plans within their groups rather than starting from scratch every time.
+
+### Revenue Model
+
+> **MISSING:** [insert revenue model here]
+
+### Value Proposition
+ 
+For friend groups who lose time and goodwill juggling WhatsApp threads, separate expense apps, and scattered plan details, _**Plansync**_ is the single shared space to plan outings and split costs together, turning itinerary and expenses into one connected object, distributing the organizing load instead of leaving it to one person, and keeping each group's history on hand so no one has to re-explain logistics or dig up an old activity every time they want to go out again.
+
+---
+
+## 2. Problems, Alternatives and Solutions (PAS)
+
+| # | Problem | Alternative | Solution |
+|---|---------|-------------|----------|
+| 1 | People like finding new and interesting activities to do. However, it is overwhelming and difficult to find the things that they really like | People can search the web, ask friends, and even go out and try things they see in real time | Give people a place where they have access to many different activities which have been created by other people with similar interests to them. |
+| 2 | People forget to reply to invitations to plans and most of the time get incorrect or outdated information | People can use calendars and notifications on their phones that alert them to an invitation | An app that places all invitations in one place with alerts that remind the user of the current state of their RSVPs |
+| 3 | "I'm always the one who ends up organizing the outing: picking the place, making the group chat, chasing people for answers. If I don't do it, nothing happens." | "I create a poll in WhatsApp and pin it, but people ignore it or reply days later. Eventually I just pick something myself because waiting for everyone to decide takes too long." | A shared plan space where anyone in the group can propose activities and the group can vote or confirm together, so the responsibility of organizing isn't stuck on one person. |
+| 4 | "After a trip or a dinner out, I have to remind people multiple times to pay me back, and it gets awkward chasing my own friends for money." | "I use Splitwise to track who owes what, but then I still have to message each person separately to actually ask for the money, and some just never pay." | An app where costs are tied to the specific outing and automatically split among the people who joined, with built-in reminders so the group is responsible for settling up. |
+| 5 | "My friends and I can never seem to agree on a date and time when everybody can hang out because everyone has other plans they already agreed to." | "Everyone keeps sending texts back and forth on WhatsApp with the date and time that works best for them." | Share a calendar between the whole group with available times that each person has during the week, so the app automatically suggests the best date and time to plan an outing. |
+| 6 | "When going to a restaurant with my friends, we want to go to new places but we always spend hours trying to choose where to go because nobody can decide." | "We scroll endlessly on social media trying to find a place we haven't tried yet and that has good reviews. We send these recommendations on WhatsApp trying to decide on one place, but people don't like to take responsibility and make a choice for everyone." | Have a roulette on the app with all the restaurants that have good reviews and that the users haven't tried yet. The user spins the roulette and whatever it lands on is the chosen restaurant for the group outing. |
+| 7 | Someone in the group bails on a plan at the last minute, and by then it's too late for the rest of us to change anything or find someone to fill in. | We just complain about it in the chat afterward, or quietly stop inviting that person next time — there are no real consequences in the moment, so it keeps happening. | Let the organizer set an optional cancellation policy for each plan, so pulling out last minute has a real, visible cost instead of just group resentment. |
+| 8 | Someone is part of three different friend groups, and they end up double-booking themselves because each group plans separately. They only realize the conflict once two of them are already expecting them the same day. | They keep mental notes or old screenshots of what they've already agreed to, and just hope they remember before saying yes to something new. | Give each user a personal view that pulls together every plan they've confirmed across all their groups, so a new invite is automatically checked against what they've already committed to before they say yes. |
+| 9 | When different people pay for different parts of the same outing (for example: Uber, tickets, food) they lose track of who actually owes who what amount at the end. | "I try to remember it or write it down in my notes app, but someone still has to write or remember every single payment made by every person, which nobody bothers to do consistently, and then manually calculate how to split the amounts." | An app where anyone in the group can log an expense tied to that specific outing as it happens, and the app automatically calculates one final payment per person. |
+| 10 | "I'm new to the city, so when it's my turn to suggest a plan, I don't actually know which places work logistically for everyone — for example, what's affordable, easy to get to, or has space for a group." | "I check Google Maps, Instagram, and ask around individually, then try to cross-reference all of that myself before proposing anything, which takes forever and I still might get it wrong." | When creating or browsing a plan, the app surfaces logistics-relevant info for each event (e.g., cost per person, transit/parking options, capacity), so proposing a place doesn't require separate research across multiple apps. |
+| 11 | People in the same friend group often have different preferences, budgets, and interests, making it difficult to find and choose something that everyone will enjoy | The group discusses different plans in the chat, people suggest their preferred options, but this can lead to long conversations without a clear understanding of what everyone actually wants. | Create a preference system where each member can select their interests, preferred activities, budget, and other relevant criteria. Suggestions are then made based on the whole group's preferences. |
+| 12 | Important details about a plan, like time, location, activity, or who's attending, can get buried in frequently used group chats. It makes it difficult to remember and find what was actually agreed upon | People search through WhatsApp chats to find the information, but details can be outdated and hard to find. | Give every outing its own dedicated plan page where all the important information is stored and updated in one place. Everyone can easily see the details without having to search through the group chat. |
+
+---
+
+## 3. Context Canvas
+
+<img alt="ContextCanvas" src="https://github.com/user-attachments/assets/380bbef9-1d85-4808-ae5c-96e41016e192" />
+
+[Link to image](https://drive.google.com/file/d/1iov_0YQWH7yN7IDSLJ2wm0AfmGo8k56y/view?usp=sharing)
+
+> **MISSING (verify):** confirm this canvas includes every field required by the MS3-O1 template before submitting — the guide specifically requires "all the content specified on MS3-O1 template."
+
+---
+
+## 4. Personas
+
+### 4.1 Prospective Personas
+
+#### Pedro Bustamante
+
+<img alt="Persona 3" src="https://github.com/user-attachments/assets/3d8fc99e-8ae0-4a6a-b0ca-74162c929d22" />
+
+[Image Link](https://drive.google.com/file/d/11PJJ2fj4B0CIpkbDw66lsE_2IIRNh0pz/view?usp=sharing)
+
+#### Camila Torres
+
+![Persona Template](https://github.com/user-attachments/assets/d101ded2-8c87-4c6b-93be-3b47f4776769)
+
+> **CORRECTION (from MS3 feedback — "one of them could have a clearer name"):** this persona shares the exact same name as the subject of María's empathy map ("Camila Torres" — Section 5.1 below). Having the same name used for both an empathy-map interview subject and a formal persona is very likely the source of the feedback: it makes it unclear whether they're meant to represent the same person or two different composites. Rename this persona (e.g., to a name distinct from any empathy map subject) to remove the ambiguity.
+
+#### Maria Camila Sabella
+
+<img alt="Persona_Moviles" src="https://github.com/user-attachments/assets/eef5bdd5-a0db-422c-bd1b-2b992ae6469d" />
+
+### 4.2 Analytics Persona
+
+<img width=100% alt="Analytics_Persona drawio" src="https://github.com/user-attachments/assets/84c7df72-39e6-4194-a4a4-467c17e05037" />
+
+[Image Link](https://drive.google.com/file/d/1NPddO88PxQAj-NMvIpBK87Xe0tBWA1yF/view?usp=share_link)
+
+---
+
+## 5. Empathy Maps
+
+> **CORRECTION (from MS3 feedback — "some prospective users are not clearly identified"):** review each "WHO are we empathizing with?" section below and make sure it's unambiguous whether the subject is a real interviewee, a fictionalized composite, or a stand-in for one of your personas. Also see the name-conflict note in Section 4.1 above (Camila Torres appears both as an empathy map subject and a persona name).
+
+### 5.1 Maria — Empathy Map — Camila Torres
+
+**1. WHO are we empathizing with?**
+- Camila is a 21-year-old university student who is usually the one who proposes plans in her friend group.
+- She's often in the position of both organizer and participant, juggling logistics while also just wanting to have fun.
+- Her role in the situation: the "default planner" who ends up chasing responses and coordinating details nobody else wants to handle.
+
+<img alt="Empathy map - Camila Torres" src="https://github.com/user-attachments/assets/80fd773d-c8fc-4bda-852f-06312fb17cf3" />
+
+[Link al Mural](https://app.mural.co/t/grupocinedsw1557/m/grupocinedsw1557/1787074391979/9efd8ae488242ac958e04cdc2bc75a7ffecd062e?sender=u5ea0cdefda5fe7100a439465)
+
+### 5.2 Anaís — Empathy Map — Sofia Gomez
+
+**1. WHO are we empathizing with?**
+- Sofia is a 28-year-old woman who struggles making plans with friends because of busy schedules.
+- Her friend group struggles to get together because they can never coordinate a day, time, or location.
+- She wants to be able to see her friends more frequently without anyone having to miss out on plans because of availability issues.
+
+<img alt="Empathy map - Sofia Gomez" src="https://github.com/user-attachments/assets/dfc11520-184a-4eb5-a101-cb8afa17eda6" />
+
+[Link al Mural](https://app.mural.co/t/amc7595/m/amc7595/1787084474505/f0dbbc8ef5a9e962decd466cd91e2b0c889a92ae?sender=uf2a51563fabc42f23a3c7942!)
+
+### 5.3 Tomás — Empathy Map — Isaac Amin
+
+**1. WHO are we empathizing with?**
+- Isaac is a 22-year-old exchange student from Spain who recently came to Bogotá and is eager to meet new friends.
+- He is starting to feel comfortable around a group of people from his class and wants to ask them out to a plan.
+- Since he is not from Bogotá, he doesn't know many possible places to hang out at, or whether they're any good in the first place.
+
+<img alt="Empathy map - Isaac Amin" src="https://github.com/user-attachments/assets/ebfbd192-9c1a-4bfd-9d98-02de93dd229f" />
+
+[Link al Mural](https://app.mural.co/t/tomasworkspace6469/m/tomasworkspace6469/1787085701275/bd9d099807f538e74ba417b78299f42917b9571c?sender=ub8bd9d7ef124d0e3d87b0953)
+
+### 5.4 Valentina — Empathy Map — Vivian Perez
+
+**1. WHO are we empathizing with?**
+- Vivian Perez is a 25-year-old graphic designer constantly working her job in digital marketing for a restaurant.
+- When the weekend arrives, she wants to plan outings with her friends to relieve stress from a long work week and avoid sitting around bored at home. However, she has trouble coming up with ideas of what to do, and her friends always say "You decide, I don't mind whatever we do."
+- She is tired of the usual plans of going out to party or to the same restaurant. She wants something new and fun.
+
+<img alt="Empathy map - Vivian Perez" src="https://github.com/user-attachments/assets/86b17189-8ccb-4f11-9b94-56d05ee25db7" />
+
+[Mural Link](https://app.mural.co/t/moviles3504/m/moviles3504/1787097048566/79c7e8987d0d617bfc170f60cf49fd12554c9e2b?sender=ue9b6638e83477fa0a9f30696)
+
+### 5.5 Amelia — Empathy Map — Santiago Perez
+
+**1. WHO are we empathizing with?**
+- Santiago is a 22-year-old engineering student who struggles to commit to plans with friends because of a tight, unpredictable budget.
+- His friend group often agrees on an outing before anyone brings up how much it will cost, leaving him to either overspend or bail at the last minute.
+- He wants to be able to join his friends as often as they get together, without the anxiety of not knowing what he's signing up to spend, or the guilt of canceling on them last minute.
+
+<img width=100% alt="Empathy map - Santiago Perez" src="https://github.com/user-attachments/assets/73c66b00-cafa-4bb8-9500-ace3e438e941" />
+
+> **MISSING:** [insert Mural/source link for this empathy map here] — the other five maps all link back to their source Mural board; this one and Andrea's (below) are missing that link.
+
+### 5.6 Andrea — Empathy Map — Manuela Rodriguez
+
+**1. WHO are we empathizing with?**
+- Manuela is a 24-year-old marketing coordinator who struggles to keep track of plans because she's part of several separate friend groups at once.
+- She often double-books herself or forgets commitments because each group plans separately, with no single view of everything she's already agreed to.
+- She wants to keep saying yes to the people she cares about without constantly overcommitting, forgetting a plan, or letting someone down.
+
+<img width=100% alt="Empathy map - Manuela Rodriguez" src="https://github.com/user-attachments/assets/2a2e91bd-e162-42f1-8cfa-649d6a543de3" />
+
+---
 
 ## 6. Business Questions
 
 **Type 1: App's Telemetry**
-* Which specific step in the app (for example: creating an activity, splitting a cost, sending a plan invite) has the highest error rate, and does it correlate with a particular device/OS combination?
-* What is the distribution of Android OS in which our app is installed?
+- Which specific step in the app (for example: creating an activity, splitting a cost, sending a plan invite) has the highest error rate, and does it correlate with a particular device/OS combination?
+- What is the distribution of Android OS versions on which our app is installed?
 
 **Type 2: Direct User Experience**
-* At which step of the "create a plan/activity" flow do users most frequently abandon before completing it?
-* Which screens do users spend the most time on, and does longer time correlate with task completion?
-* What are the most common characteristics (tags) on an individual user activities?
-* How long has the user been invited to a plan without giving an RSVP?
+- At which step of the "create a plan/activity" flow do users most frequently abandon before completing it?
+- Which screens do users spend the most time on, and does longer time correlate with task completion?
+- What are the most common characteristics (tags) on an individual user's activities?
+- How long has the user been invited to a plan without giving an RSVP?
 
 **Type 3: Feature Lifecycle**
-* Which cost splitting methods (equal split, custom amount, itemized) are most and least used, and is any method underused enough to be a candidate for simplification or removal?
-* Which onboarding steps (like connecting a payment method, adding first friend, creating first plan) have the lowest completion rate, signaling friction points early in the feature lifecycle?
-* Which activity types added within a plan (like transport, food) are used frequently enough to justify dedicated templates, versus rarely used ones that could be merged or cut?
-* What popular features do similar competition apps have that PlanSync doesn't?
+- Which cost-splitting methods (equal split, custom amount, itemized) are most and least used, and is any method underused enough to be a candidate for simplification or removal?
+- Which onboarding steps (like connecting a payment method, adding a first friend, creating a first plan) have the lowest completion rate, signaling friction points early in the feature lifecycle?
+- Which activity types added within a plan (like transport, food) are used frequently enough to justify dedicated templates, versus rarely used ones that could be merged or cut?
+- What popular features do similar competitor apps have that [App Name] doesn't?
 
 **Type 4: Benefits from Data**
-* What combination of group characteristics and spending patterns (group size, number of activities, average cost per activity) most strongly predict whether a plan is completed rather than abandoned?
-* What % of users who view a discoverable plan actually tap "join," and what are the characteristics of this plan?
+- What combination of group characteristics and spending patterns (group size, number of activities, average cost per activity) most strongly predicts whether a plan is completed rather than abandoned?
+- What % of users who view a discoverable plan actually tap "join," and what are the characteristics of that plan?
 
-**Type: Hybrid**
-* Do persistent group context features (saved groups, recurring plans) show declining engagement or worsening performance metrics as groups reuse them over multiple outings, and does that decline signal a need for feature redesign?
-* What are the user's plans average budget?
+**Type 5: Hybrid**
+- Do persistent group context features (saved groups, recurring plans) show declining engagement or worsening performance metrics as groups reuse them over multiple outings, and does that decline signal a need for feature redesign?
+- What is the user's average plan budget?
+
+---
+
+## 7. VD Map
+
+*Requirement: the VD Map must display all 14 business questions above, and every data source shown must be obtainable through the app or be publicly available.*
+
+<img alt="VD MAP" src="https://github.com/user-attachments/assets/aa6a505f-f7eb-4720-be77-2eb689fbf72b" />
+
+[Open](https://drive.google.com/file/d/1x2vW8oOBI6cKwFpHUyITuTOg58YVHlPT/view?usp=sharing)
+
+> **MISSING / OUTDATED:** the VD Map above is the MS3 version and only covers 11 business questions. Section 6 above adds 3 new questions since MS3 (Android OS distribution, competitor features, and average plan budget). [insert updated VD Map here, incorporating these 3 additional business questions and their data sources]
+
+---
+
+## 8. Functional Scenarios
+
+*Requirement: at least 12 functional scenarios for a group of 6, described using the book's framework (user action, system response, execution context).*
+
+### Functional Scenario 1: Creating and sharing a plan, by Camila, the default planner
+ 
+- **User action:** Camila opens Plansync, creates a new outing with three activities: dinner, bowling and drinks, sets an estimated cost for each, and shares the plan with her "Weekend Crew" group.
+- **System response:** Plansync generates a persistent Plan Detail page listing all three activities with tags and cost estimates, sends RSVP request notifications to all 5 group members, and opens an expense ledger tied to the plan.
+- **Execution context:** Friday evening, home WiFi, Camila logged in with an existing 5 person group that already exists, the app is in the foreground.
+
+### Functional Scenario 2: Checking cost before RSVPing, by Santiago, the budget conscious friend
+ 
+- **User action:** Santiago gets a plan invite notification, opens the Plan Detail page, and taps the itemized cost breakdown before deciding whether to RSVP.
+- **System response:** Plansync shows an estimated per person share by category: transport, food and drinks, notes that the estimate drops if 2 more people join, and, once he taps "RSVP Yes", locks his spot and adds him to the automatic split.
+- **Execution context:** Between classes, using mobile data, Android phone, plan currently has 4 confirmed and 2 pending attendees.
+
+> **MISSING:** [insert functional scenarios here — at least 12, each with: user action / system response / execution context]
+
+---
+
+## 9. Quality Scenarios
+
+*Requirement: at least 12 quality scenarios for a group of 6, described using the book's framework (scenario name, quality attribute(s), app status and context, change/stimulus in context, system reaction).*
+
+### Quality Scenario 1: Expense logged under unstable connectivity
+ 
+- **Quality attributes:** Reliability, resilience and data consistency
+- **App status and context:** A user is mid outing at a restaurant, entering the dinner bill into the plan's expense screen, the session has synced normally so far.
+- **Change in context:** Their phone loses signal for 15 seconds while submitting the entry, then regains a weak connection.
+- **System reaction:** Plansync caches the entry locally, marks it "pending sync" visibly to the user, and auto resubmits once connectivity returns, without creating a duplicate or losing the amount, syncing within 5 seconds of reconnection.
+
+### Quality Scenario 2: Plan review by a low vision user in low light
+ 
+- **Quality attributes:** Accessibility and usability
+- **App status and context:** A user with a system screen reader enabled opens Plansync at night in a dim room to check tomorrow's plan.
+- **Change in context:** They navigate from the invite notification into Plan Detail, swiping through cost, location, and RSVP controls via the screen readerm the device's ambient light sensor reports low lux.
+- **System reaction:** Plansync switches to a high contrast dark theme automatically. Every interactive element, like the RSVP button, cost breakdown and tags, carries correct accessibility labels and reading order.
+
+> **MISSING:** [insert quality scenarios here — at least 12, each with: scenario name / quality attribute(s) / app status and context / change in context / system reaction]
