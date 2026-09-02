@@ -2,7 +2,7 @@ Welcome to the ISIS3510-G22 wiki!
 
 Please navigate the wiki using the table of contents in the sidebar on the right or follow the links right below.
 
-# Sprint 1
+# [Sprint 1](../wiki/Sprint-1)
 
 ## [MS2](../wiki/MS2)
 ## [MS3](../wiki/MS3)
