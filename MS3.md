@@ -130,7 +130,7 @@ She wants to keep saying yes to the people she cares about without constantly ov
 
 ### 4.2 Camila Torres
 
-![Persona Template](https://github.com/user-attachments/assets/d101ded2-8c87-4c6b-93be-3b47f4776769)
+<img width="1522" height="1636" alt="Copy of Persona Template drawio" src="https://github.com/user-attachments/assets/c12c939b-6e42-45b7-ad5b-c439480dc9dd" />
 
 ### 4.3 Maria Camila Sabella
 
