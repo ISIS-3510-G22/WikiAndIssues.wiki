@@ -158,7 +158,7 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 **Type 3: Feature Lifecycle**
 - Which cost-splitting methods (equal split, custom amount, itemized) are most and least used, and is any method underused enough to be a candidate for simplification or removal?
 - Which onboarding steps (like connecting a payment method, adding a first friend, creating a first plan) have the lowest completion rate, signaling friction points early in the feature lifecycle?
-- Which activity types added within a plan (like transport, food) are used frequently enough to justify dedicated templates, versus rarely used ones that could be merged or cut?
+- Do people use the explore page as a way to create new plans from a template or do they usually start from scratch.
 - What popular features do similar competitor apps have that PlanSync doesn't?
 
 **Type 4: Benefits from Data**
