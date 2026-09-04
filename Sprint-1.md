@@ -164,6 +164,7 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 **Type 4: Benefits from Data**
 - What combination of group characteristics and spending patterns (group size, number of activities, average cost per activity) most strongly predicts whether a plan is completed rather than left in the planning stage?
 - What are the days of the week, month, year that users tend to go out for plans the most?
+
 **Type 5: Hybrid**
 - What is the most visited area in plans in PlanSync? (2 and 4) - It is of type 2 as that way we can both recommend areas that we know are popular to the user or alert them with a heat map over the general area how full a place might be. Then that information becomes Type 4 as third party companies such as Uber, or the activity location themselves might want to know that information to prepare their value offer that way.
 - What type of activity is most used across all plans in PlanSync? (2 and 4) - It is a type 2 as that way we can recommend 'Hot' activities to users who are making the plans and also type 4 as businesses and locations such as parks or cinemas might be interested in what is currently them mood in plan making.
