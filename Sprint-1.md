@@ -151,8 +151,8 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 
 **Type 2: Direct User Experience**
 - At which step of the "create a plan/activity" flow do users most frequently abandon before completing it?
-- Which screens do users spend the most time on, and does longer time correlate with task completion?
-- What are the most common characteristics (tags) on an individual user's activities?
+- Which people do a user usually invite to a plan?
+- Has a user gone more than 3 days without paying what he owes in a plan?
 - How long has the user been invited to a plan without giving an RSVP?
 
 **Type 3: Feature Lifecycle**
@@ -162,13 +162,12 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 - What popular features do similar competitor apps have that PlanSync doesn't?
 
 **Type 4: Benefits from Data**
-- What combination of group characteristics and spending patterns (group size, number of activities, average cost per activity) most strongly predicts whether a plan is completed rather than abandoned?
-- What are the most common locations for plans in PlanSync
+- What combination of group characteristics and spending patterns (group size, number of activities, average cost per activity) most strongly predicts whether a plan is completed rather than left in the planning stage?
+- What are the most common locations for plans in PlanSync?
 
 **Type 5: Hybrid**
-- What % of users who view a discoverable plan actually tap "join," and what are the characteristics of that plan? (2 and 4)
-- What is the user's average plan budget? (2 and 4)
-
+- What is the most visited area in plans in PlanSync? (2 and 4) - It is of type 2 as that way we can both recommend areas that we know are popular to the user or alert them with a heat map over the general area how full a place might be. Then that information becomes Type 4 as third party companies such as Uber, or the activity location themselves might want to know that information to prepare their value offer that way.
+- What type of activity is most used across all plans in PlanSync? (2 and 4) - It is a type 2 as that way we can recommend 'Hot' activities to users who are making the plans and also type 4 as businesses and locations such as parks or cinemas might be interested in what is currently them mood in plan making.
 ---
 
 ## 7. VD Map
