@@ -54,9 +54,9 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 #### Maria Camila Sabella
 
 <img width=100% alt="MSC_PERSONA drawio" src="https://github.com/user-attachments/assets/7b87e2f0-3a59-42dd-81cc-236cb79d652a" />
-nte
 
-#### Pedro Bustama
+
+#### Pedro Bustamante
 
 <img alt="Persona 3" src="https://github.com/user-attachments/assets/3d8fc99e-8ae0-4a6a-b0ca-74162c929d22" />
 
