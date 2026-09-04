@@ -16,7 +16,7 @@ Our revenue model is built around sponsored activities within the app's discover
 
 ### Value Proposition
  
-For friend groups who lose time and goodwill juggling WhatsApp threads, separate expense apps, and scattered plan details, _**Plansync**_ is the single shared space to plan outings and split costs together, turning itinerary and expenses into one connected object, distributing the organizing load instead of leaving it to one person, and keeping each group's history on hand so no one has to re-explain logistics or dig up an old activity every time they want to go out again.
+For friend groups who lose time and goodwill juggling WhatsApp threads, separate expense apps, and scattered plan details, **Plansync** is the single shared space to plan outings and split costs together, turning itinerary and expenses into one connected object, distributing the organizing load instead of leaving it to one person, and keeping each group's history on hand so no one has to re-explain logistics or dig up an old activity every time they want to go out again.
 
 ---
 
