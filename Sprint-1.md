@@ -8,7 +8,7 @@ Coordinating group outings with friends is unequal, in terms of effort and commi
 
 ### Solution
 
-We are **ProyectSync** and are developing a way to help any person find, create and manage plans with their friends or family. Our app centers on the "outing," a shareable object composed of many different user-selected individual activities, each with its own informational tags, costs for expense splitting, and more. Friend groups get a persistent, shared space where outings live, expenses are tracked automatically at the activity level, and past and future plans stay organized in one place. Our app combines coordination and cost splitting into a single, cohesive experience, and lets users discover and join plans within their groups rather than starting from scratch every time.
+We are **Plansync** and are developing a way to help any person find, create and manage plans with their friends or family. Our app centers on the "outing," a shareable object composed of many different user-selected individual activities, each with its own informational tags, costs for expense splitting, and more. Friend groups get a persistent, shared space where outings live, expenses are tracked automatically at the activity level, and past and future plans stay organized in one place. Our app combines coordination and cost splitting into a single, cohesive experience, and lets users discover and join plans within their groups rather than starting from scratch every time.
 
 ### Revenue Model
 
