@@ -163,15 +163,15 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 - Which cost-splitting methods (equal split, custom amount, itemized) are most and least used, and is any method underused enough to be a candidate for simplification or removal?
 - Which onboarding steps (like connecting a payment method, adding a first friend, creating a first plan) have the lowest completion rate, signaling friction points early in the feature lifecycle?
 - Which activity types added within a plan (like transport, food) are used frequently enough to justify dedicated templates, versus rarely used ones that could be merged or cut?
-- What popular features do similar competitor apps have that [App Name] doesn't?
+- What popular features do similar competitor apps have that PlanSync doesn't?
 
 **Type 4: Benefits from Data**
 - What combination of group characteristics and spending patterns (group size, number of activities, average cost per activity) most strongly predicts whether a plan is completed rather than abandoned?
-- What % of users who view a discoverable plan actually tap "join," and what are the characteristics of that plan?
+- What are the most common locations for plans in PlanSync
 
 **Type 5: Hybrid**
-- Do persistent group context features (saved groups, recurring plans) show declining engagement or worsening performance metrics as groups reuse them over multiple outings, and does that decline signal a need for feature redesign?
-- What is the user's average plan budget?
+- What % of users who view a discoverable plan actually tap "join," and what are the characteristics of that plan? (2 and 4)
+- What is the user's average plan budget? (2 and 4)
 
 ---
 
