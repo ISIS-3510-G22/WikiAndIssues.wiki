@@ -51,6 +51,10 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 
 ### 4.1 Prospective Personas
 
+#### Maria Camila Sabella
+
+<img width=100% alt="Persona_Moviles_MCS drawio" src="https://github.com/user-attachments/assets/d7e1ccc0-fb85-422c-9295-7b788ccfb316" />
+
 #### Pedro Bustamante
 
 <img alt="Persona 3" src="https://github.com/user-attachments/assets/3d8fc99e-8ae0-4a6a-b0ca-74162c929d22" />
@@ -61,9 +65,6 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 
 ![Persona Template](https://github.com/user-attachments/assets/d101ded2-8c87-4c6b-93be-3b47f4776769)
 
-#### Maria Camila Sabella
-
-<img alt="Persona_Moviles" src="https://github.com/user-attachments/assets/eef5bdd5-a0db-422c-bd1b-2b992ae6469d" />
 
 ### 4.2 Analytics Persona
 
