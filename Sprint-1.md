@@ -45,8 +45,6 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 
 [Link to image](https://drive.google.com/file/d/1iov_0YQWH7yN7IDSLJ2wm0AfmGo8k56y/view?usp=sharing)
 
-> **MISSING (verify):** confirm this canvas includes every field required by the MS3-O1 template before submitting — the guide specifically requires "all the content specified on MS3-O1 template."
-
 ---
 
 ## 4. Personas
@@ -63,8 +61,6 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 
 ![Persona Template](https://github.com/user-attachments/assets/d101ded2-8c87-4c6b-93be-3b47f4776769)
 
-> **CORRECTION (from MS3 feedback — "one of them could have a clearer name"):** this persona shares the exact same name as the subject of María's empathy map ("Camila Torres" — Section 5.1 below). Having the same name used for both an empathy-map interview subject and a formal persona is very likely the source of the feedback: it makes it unclear whether they're meant to represent the same person or two different composites. Rename this persona (e.g., to a name distinct from any empathy map subject) to remove the ambiguity.
-
 #### Maria Camila Sabella
 
 <img alt="Persona_Moviles" src="https://github.com/user-attachments/assets/eef5bdd5-a0db-422c-bd1b-2b992ae6469d" />
@@ -78,8 +74,6 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 ---
 
 ## 5. Empathy Maps
-
-> **CORRECTION (from MS3 feedback — "some prospective users are not clearly identified"):** review each "WHO are we empathizing with?" section below and make sure it's unambiguous whether the subject is a real interviewee, a fictionalized composite, or a stand-in for one of your personas. Also see the name-conflict note in Section 4.1 above (Camila Torres appears both as an empathy map subject and a persona name).
 
 ### 5.1 Maria — Empathy Map — Camila Torres
 
