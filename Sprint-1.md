@@ -12,7 +12,7 @@ We are **ProyectSync** and are developing a way to help any person find, create 
 
 ### Revenue Model
 
-> **MISSING:** [insert revenue model here]
+Our revenue model is built around sponsored activities within the app's discoverable plan feed. Local businesses pay Plansync to have their activities featured and ranked higher in the feed that users browse when creating or joining a plan. Because our analytics engine already tracks each user's and group's activity history, cost patterns, and preferred categories, sponsored placements can be targeted to the users most likely to act on them, rather than shown at random, which increases their value to advertisers without turning the core planning experience into an ad-heavy feed. Users will never be charged to plan, split costs, or coordinate with friends, and sponsored content only ever appears as an optional, clearly labeled entry among organic, user-created plans.
 
 ### Value Proposition
  
