@@ -189,6 +189,11 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 | 2 | Checking cost before RSVPing, by Santiago, the budget-conscious friend | Santiago gets a plan invite notification, opens the Plan Detail page, and taps the itemized cost breakdown before deciding whether to RSVP. | Plansync shows an estimated per-person share by category: transport, food and drinks; notes that the estimate drops if 2 more people join; and once he taps "RSVP Yes," locks his spot and adds him to the automatic split. | Between classes, using mobile data, Android phone; plan currently has 4 confirmed and 2 pending attendees. |
 | 3 | Pedro has forgotten to RSVP for a plan he was invited 3 days ago by his friends and gets a notification on his phone | Pablo opens his phone in the morning to check on his phone and views the notification and immediately clicks on it.  | Open the app on the view to confirm or deny assistance to the specific plan Pablo was being reminded about | During a difficult week for Pablo who has many other activities and forgot to reply to his friends so PlanSync helps remind him of the necessity of the RSVP as well as a quick way to do so as to not take much of his time |
 | 4 | Juan has some spare time and wants to create a plan with his girlfriend, however he is unsure what to pick | Juan enters PlanSync and hops in the explore tab to explore plans | PlanSync shows Juan many possibilities for plan with his girlfriend as well as many filters that Juan can activate to narrow down his search | Juan is free and wants to look for possible plans. He needs a plan with some specific features and chooses PlanSync to search as there he can find many possibilities |
+| 5 | Mariana wants to settle the expenses after an outing hasa ended. | Mariana opens the plan's expense summary to see money owed. She taps "mark as paid" next to the two friends who transferred her the appropriate amount. | Plansync updates the expense summary in real time, shows the plan as "fully settled" once all shares are marked paid, and removes the plan from Matriana's "pending payments" list. | Saturday night, right after the group dinner ends. Mariana is on mobile data with 3 of 5 participants still owing money. |
+
+
+
+
  
 ---
  
