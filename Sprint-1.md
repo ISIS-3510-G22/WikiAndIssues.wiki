@@ -84,7 +84,7 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 - She's often in the position of both organizer and participant, juggling logistics while also just wanting to have fun.
 - Her role in the situation: the "default planner" who ends up chasing responses and coordinating details nobody else wants to handle.
 
-<img alt="Empathy map - Camila Torres" src="https://github.com/user-attachments/assets/80fd773d-c8fc-4bda-852f-06312fb17cf3" />
+<img width="1220" height="674" alt="Screenshot 2026-09-04 at 8 37 37 AM" src="https://github.com/user-attachments/assets/b5e4d24a-bd8e-4f48-b18e-ee832358e5f9" />
 
 [Link al Mural](https://app.mural.co/t/grupocinedsw1557/m/grupocinedsw1557/1787074391979/9efd8ae488242ac958e04cdc2bc75a7ffecd062e?sender=u5ea0cdefda5fe7100a439465)
 
