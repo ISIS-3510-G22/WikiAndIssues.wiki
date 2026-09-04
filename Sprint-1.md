@@ -64,7 +64,7 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 
 #### Camila Torres
 
-![Persona Template](https://github.com/user-attachments/assets/d101ded2-8c87-4c6b-93be-3b47f4776769)
+<img width=100% alt="Copy of Persona Template drawio" src="https://github.com/user-attachments/assets/f6bdc969-fe6e-40ee-a1c8-19cdd7d0e921" />
 
 
 ### 4.2 Analytics Persona
