@@ -174,9 +174,8 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 
 *Requirement: the VD Map must display all 14 business questions above, and every data source shown must be obtainable through the app or be publicly available.*
 
-<img alt="VD MAP" src="https://github.com/user-attachments/assets/aa6a505f-f7eb-4720-be77-2eb689fbf72b" />
-
-[Open](https://drive.google.com/file/d/1x2vW8oOBI6cKwFpHUyITuTOg58YVHlPT/view?usp=sharing)
+<img width="3362" height="2102" alt="Copia de VD MAP drawio" src="https://github.com/user-attachments/assets/4486c593-9adb-4d6d-a5fe-cdaebc45742a" />
+[Open](https://drive.google.com/file/d/1hGwDftrSdux_HbdEIoxfyGwbah13GUit/view?usp=sharing)
 
 > **MISSING / OUTDATED:** the VD Map above is the MS3 version and only covers 11 business questions. Section 6 above adds 3 new questions since MS3 (Android OS distribution, competitor features, and average plan budget). [insert updated VD Map here, incorporating these 3 additional business questions and their data sources]
 
