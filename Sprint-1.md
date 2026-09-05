@@ -221,3 +221,7 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 ## 10. Ethics Video
 
 [Link to youtube](https://youtu.be/2j-RkmSCZTU)
+
+## 11. Collaboration
+
+Throughout this Sprint we collected all of our collaboration practices in the form of the project of this organization which you can find [here](https://github.com/orgs/ISIS-3510-G22/projects/1). In this project the issues (which in the case for this sprint were basically a stand-in for the task) were compiled and documented with the final milestone being Sprint 1 which is as of this moment 100% completed. Each member was assigned their work individually although for this sprint specifically we mostly worked together on everything as many documents required peer revision from all of us to assure the quality of the work. 
