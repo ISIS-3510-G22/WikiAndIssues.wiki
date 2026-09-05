@@ -170,9 +170,8 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 
 ## 7. VD Map
 
-
 <img width=100% alt="Copia de VD MAP drawio" src="https://github.com/user-attachments/assets/4486c593-9adb-4d6d-a5fe-cdaebc45742a" />
-[Link to VD map](https://drive.google.com/file/d/1hGwDftrSdux_HbdEIoxfyGwbah13GUit/view)
+[Link to VD map](https://drive.google.com/file/d/1hGwDftrSdux_HbdEIoxfyGwbah13GUit/view?usp=sharing)
 
 ---
 
