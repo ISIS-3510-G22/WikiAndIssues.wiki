@@ -130,8 +130,6 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 
 <img width=100% alt="Empathy map - Santiago Perez" src="https://github.com/user-attachments/assets/73c66b00-cafa-4bb8-9500-ace3e438e941" />
 
-> **MISSING:** [insert Mural/source link for this empathy map here] — the other five maps all link back to their source Mural board; this one and Andrea's (below) are missing that link.
-
 ### 5.6 Andrea — Empathy Map — Manuela Rodriguez
 
 **1. WHO are we empathizing with?**
@@ -174,7 +172,7 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 
 
 <img width=100% alt="Copia de VD MAP drawio" src="https://github.com/user-attachments/assets/4486c593-9adb-4d6d-a5fe-cdaebc45742a" />
-[Open](https://drive.google.com/file/d/1hGwDftrSdux_HbdEIoxfyGwbah13GUit/view?usp=sharing)
+[Link to VD map](https://drive.google.com/file/d/1hGwDftrSdux_HbdEIoxfyGwbah13GUit/view?usp=sharing)
 
 ---
 
