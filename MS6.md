@@ -8,8 +8,28 @@
 
 ### 2.2 Fonts
 
+For our project we are going to use an open source font called Inter which can be found in the following [link.](https://fonts.google.com/specimen/Inter) We believe this font is useful for our application since our objetive is to be able to deliver PlanSync to as many people which different contexts as possible thus a font which is straightforward, clear and simple will do the job.
+
+The font looks like this:
+
+<img alt="Screenshot 2026-09-09 at 3 27 20 PM" src="https://github.com/user-attachments/assets/a5796f80-1dc7-435c-bc1b-0d2a9f98f8f2" />
+
 ### 2.3 Icons and Images
+
+For the icons we are going to stick to [Google's Material Icons](https://fonts.google.com/icons) since it is a big library of icons and it aligns with the general design of our apps which will follow Google's Material Design principles.
+
+For the images in our app we will use public pictures found on Google Maps for the different activities. 
 
 ### 2.4 UI Prototype
 
 ### 2.5 Navigational Patterns
+
+The navigational patters used in the application are going to be the following in an order from general to more specific:
+
+1. Lateral navigation (Navbar tab): This pattern is going to be applied in the overall app as we are going to have a navigation bar at the bottom of the screen at all times which will allow users to navigate to the most important pages of the app such as between the 'My plans' page and the 'Explore' page.
+
+2. Forward navigation: When the user has already selected a page in the nav bar then the app will use forward navigation to redirect the user to a new page to keep on the user's requirement. For example when creating a new plan in the "My plans" page a new page will be layered on top which will be the plan creation form. 
+
+3. Backwards navigation (Upward): If the user is on a page which was previously layered and wants to navigate backwards they will be able to return to the previous page with a return button. This is consisten with an Android application which stacks and pops the stacks to show 'depth' in app for user navigation and we thought it would be simpler that a chronological approach for the end user.
+
+4. Call to action buttons: When there is a button that can make an action it will stand out and be descriptive to help the user know that an action can take place when choosing to click the button.
