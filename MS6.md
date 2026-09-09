@@ -2,6 +2,8 @@
 
 ## 1. Value Proposition
 
+For friend groups who lose time and goodwill juggling WhatsApp threads, separate expense apps, and scattered plan details, **Plansync** is the single shared space to plan outings and split costs together, turning itinerary and expenses into one connected object, distributing the organizing load instead of leaving it to one person, and keeping each group's history on hand so no one has to re-explain logistics or dig up an old activity every time they want to go out again.
+
 ## 2. UI Design
 
 ### 2.1 Color Palette
@@ -21,6 +23,8 @@ For the icons we are going to stick to [Google's Material Icons](https://fonts.g
 For the images in our app we will use public pictures found on Google Maps for the different activities. 
 
 ### 2.4 UI Prototype
+
+[Figma Link](https://www.figma.com/proto/ArXbrvlNxi8ei4QJ4g4hA8/Protoyype?node-id=2-819&p=f&t=gSiW47eFSegUqMcJ-0&scaling=scale-down&content-scaling=responsive&page-id=0%3A1&starting-point-node-id=2%3A819)
 
 ### 2.5 Navigational Patterns
 
