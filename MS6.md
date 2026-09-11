@@ -13,7 +13,7 @@ Our previous prototype relied entirely on black, white, and grey, which left eve
 | Color | Hex | Usage |
 |---|---|---|
 | Coral (Primary) | `#FF6B4A` | Primary CTAs (Log In, RSVP, Invite), active nav tab, "Confirmed" status badges, selected filter chips |
-| Black | `#000000` | Body text and headings only — no longer used for buttons or fills |
+| Black | `#000000` | Body text and headings only |
 | Neutral Grey (Dark) | `#4A4A4A` | Secondary text, metadata |
 | Neutral Grey (Light) | `#E5E5E5` | Card borders, dividers, inactive states |
 | White | `#FFFFFF` | Backgrounds, surfaces |
