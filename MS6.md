@@ -8,13 +8,25 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 
 ### 2.1 Color Palette
 
+Our previous prototype relied entirely on black, white, and grey, which left every button, tag, and card competing for the same visual weight with nothing to signal what actually matters on a screen. For this iteration we introduced a warm coral as our primary accent, paired with a neutral grey scale for backgrounds and structure. Coral was chosen deliberately over a generic blue or purple: since Plansync is about friends and outings rather than productivity or finance, we wanted a color that reads as energetic and social. It also keeps us visually distinct from our own named competitors (WhatsApp, Splitwise, most calendar apps), which cluster around blue, purple, and teal.
+
+| Color | Hex | Usage |
+|---|---|---|
+| Coral (Primary) | `#FF6B4A` | Primary CTAs (Log In, RSVP, Invite), active nav tab, "Confirmed" status badges, selected filter chips |
+| Black | `#000000` | Body text and headings only — no longer used for buttons or fills |
+| Neutral Grey (Dark) | `#4A4A4A` | Secondary text, metadata |
+| Neutral Grey (Light) | `#E5E5E5` | Card borders, dividers, inactive states |
+| White | `#FFFFFF` | Backgrounds, surfaces |
+
+Participant avatars also move away from a single uniform grey to a small palette of coral-compatible accent colors, one per person, so a group's members are distinguishable at a glance rather than reading as identical chips.
+
 ### 2.2 Fonts
 
 For our project we are going to use an open source font called Inter which can be found in the following [link.](https://fonts.google.com/specimen/Inter) We believe this font is useful for our application since our objetive is to be able to deliver PlanSync to as many people which different contexts as possible thus a font which is straightforward, clear and simple will do the job.
 
 The font looks like this:
 
-<img alt="Screenshot 2026-09-09 at 3 27 20 PM" src="https://github.com/user-attachments/assets/a5796f80-1dc7-435c-bc1b-0d2a9f98f8f2" />
+<img alt="Screenshot 2026-09-09 at 3 27 20 PM" src="https://github.com/user-attachments/assets/a5796f80-1dc7-435c-bc1b-0d2a9f98f8f2" />
 
 ### 2.3 Icons and Images
 
