@@ -8,7 +8,7 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 
 ### 2.1 Color Palette
 
-Our previous prototype relied entirely on black, white, and grey, which left every button, tag, and card competing for the same visual weight with nothing to signal what actually matters on a screen. For this iteration we introduced a warm coral as our primary accent, paired with a neutral grey scale for backgrounds and structure. Coral was chosen deliberately over a generic blue or purple: since Plansync is about friends and outings rather than productivity or finance, we wanted a color that reads as energetic and social. It also keeps us visually distinct from our own named competitors (WhatsApp, Splitwise, most calendar apps), which cluster around blue, purple, and teal.
+Our previous prototype relied entirely on black, white, and grey, which left every button, tag, and card competing for the same visual weight with nothing to signal what actually matters on a screen. For this iteration we introduced a warm coral as our primary accent, paired with a neutral grey scale for backgrounds and structure. Coral was chosen deliberately over a generic blue or purple: since Plansync is about friends and outings rather than productivity or finance, we wanted a color that reads as energetic and social. It also keeps us visually distinct from our own named competitors like WhatsApp, Splitwise, most calendar apps, which cluster around blue, purple, and teal.
 
 | Color | Swatch | Hex | Usage |
 |---|---|---|---|
@@ -18,7 +18,7 @@ Our previous prototype relied entirely on black, white, and grey, which left eve
 | Neutral Grey (Light) | ![#E5E5E5](https://dummyimage.com/24x24/E5E5E5/E5E5E5.png) | `#E5E5E5` | Card borders, dividers, inactive states |
 | White | ![#FFFFFF](https://dummyimage.com/24x24/FFFFFF/CCCCCC.png) | `#FFFFFF` | Backgrounds, surfaces |
 
-Participant avatars also move away from a single uniform grey to a small palette of coral-compatible accent colors, one per person, so a group's members are distinguishable at a glance rather than reading as identical chips.
+Participant avatars also move away from a single uniform grey to a small palette of coral compatible accent colors, one per person, so a group's members are distinguishable at a glance rather than reading as identical chips.
 
 ### 2.2 Fonts
 
