@@ -10,13 +10,13 @@ For friend groups who lose time and goodwill juggling WhatsApp threads, separate
 
 Our previous prototype relied entirely on black, white, and grey, which left every button, tag, and card competing for the same visual weight with nothing to signal what actually matters on a screen. For this iteration we introduced a warm coral as our primary accent, paired with a neutral grey scale for backgrounds and structure. Coral was chosen deliberately over a generic blue or purple: since Plansync is about friends and outings rather than productivity or finance, we wanted a color that reads as energetic and social. It also keeps us visually distinct from our own named competitors (WhatsApp, Splitwise, most calendar apps), which cluster around blue, purple, and teal.
 
-| Color | Hex | Usage |
-|---|---|---|
-| Coral (Primary) | `#FF6B4A` | Primary CTAs (Log In, RSVP, Invite), active nav tab, "Confirmed" status badges, selected filter chips |
-| Black | `#000000` | Body text and headings only |
-| Neutral Grey (Dark) | `#4A4A4A` | Secondary text, metadata |
-| Neutral Grey (Light) | `#E5E5E5` | Card borders, dividers, inactive states |
-| White | `#FFFFFF` | Backgrounds, surfaces |
+| Color | Swatch | Hex | Usage |
+|---|---|---|---|
+| Coral (Primary) | ![#FF6B4A](https://dummyimage.com/24x24/FF6B4A/FF6B4A.png) | `#FF6B4A` | Primary CTAs (Log In, RSVP, Invite), active nav tab, "Confirmed" status badges, selected filter chips |
+| Black | ![#000000](https://dummyimage.com/24x24/000000/000000.png) | `#000000` | Body text and headings only |
+| Neutral Grey (Dark) | ![#4A4A4A](https://dummyimage.com/24x24/4A4A4A/4A4A4A.png) | `#4A4A4A` | Secondary text, metadata |
+| Neutral Grey (Light) | ![#E5E5E5](https://dummyimage.com/24x24/E5E5E5/E5E5E5.png) | `#E5E5E5` | Card borders, dividers, inactive states |
+| White | ![#FFFFFF](https://dummyimage.com/24x24/FFFFFF/CCCCCC.png) | `#FFFFFF` | Backgrounds, surfaces |
 
 Participant avatars also move away from a single uniform grey to a small palette of coral-compatible accent colors, one per person, so a group's members are distinguishable at a glance rather than reading as identical chips.
 
