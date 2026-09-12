@@ -36,7 +36,7 @@ For the images in our app we will use public pictures found on Google Maps for t
 
 ### 2.4 UI Prototype
 
-[Figma Link](https://www.figma.com/proto/ArXbrvlNxi8ei4QJ4g4hA8/Protoyype?node-id=2-819&p=f&t=gSiW47eFSegUqMcJ-0&scaling=scale-down&content-scaling=responsive&page-id=0%3A1&starting-point-node-id=2%3A819)
+[Figma Link](https://www.figma.com/proto/SVubHYJyaKGeyu6WVtBh4K/PlanSync-Redesign?node-id=2-819&p=f&t=IBwHhd6ZAhOaNs4Y-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A819)
 
 ### 2.5 Navigational Patterns
 
