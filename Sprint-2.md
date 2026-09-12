@@ -54,10 +54,9 @@ This pattern fits right in with the selection of architecture as the Views (Obse
 
 **Singleton Pattern**
 
-This pattern is quite important in the application for two specific components: the database access and application themes. In the case of the database it is common and a good practice to use dependency injection when dealing with a database across a project. Thus, we can create a singleton instance of the Firebase connection which is injected into the repositories as needed. On the other hand the application themes are not going to change so it makes sense to create them as a singleton to be injected into the components that need those instructions
-
+This pattern is quite important for the application database management as it is common and a good practice to use dependency injection when dealing with a database access across a project. In that sense, we can create a singleton instance of the Firebase connection which is injected into the repositories as needed to prevent duplicate connections or conflicting listeners on the database.
 **Factory Pattern**
 
-The rationale behind the selection of this pattern is that some entities in PlanSync such as notifications or activities can be generalized into an abstract class which can be later instantiated by a factory into they more specific forms such as RSVP notifications or a sponsored activity.
+PlanSync has a clear intention on its values proposal to help the plan makers and assistant have a good communication in the form of various notifications (RSVP, expenses, etc). Thus, we believe that using a factory to centralize the construction of all these implementation of the abstract idea of a notification is a good idea.
 
 ## 4. List of implemented features
