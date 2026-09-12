@@ -8,5 +8,5 @@ Please navigate the wiki using the table of contents in the sidebar on the right
 ## [MS3](../wiki/MS3)
 ## [MS4](../wiki/MS4)
 
-# Sprint 2
+# [Sprint 2](../wiki/Sprint-2)
 ## [MS6](../wiki/MS6)
