@@ -4,6 +4,11 @@
 
 ## 2. Analytics Pipeline
 
+This is the diagram of our analytics pipeline
+
+<img alt="Analytics Pipeline" src="https://github.com/user-attachments/assets/e714f898-6fbd-4b29-905d-89ad3fd16909" />
+
+
 ## 3. Architectural Design
 
 ### 3.1 Overall Architecture
