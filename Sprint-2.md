@@ -59,4 +59,8 @@ This pattern is quite important for the application database management as it is
 
 PlanSync has a clear intention on its values proposal to help the plan makers and assistant have a good communication in the form of various notifications (RSVP, expenses, etc). Thus, we believe that using a factory to centralize the construction of all these implementation of the abstract idea of a notification is a good idea.
 
+### 3.3 Tactics
+
+For the tactics we are going to detail some quality atributes 
+
 ## 4. List of implemented features
