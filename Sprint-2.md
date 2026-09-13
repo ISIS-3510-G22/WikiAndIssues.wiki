@@ -4,9 +4,31 @@
 
 ## 2. Analytics Pipeline
 
-This is the diagram of our analytics pipeline
+This is the diagram of our analytics pipeline which will follow a [ELT](https://www.ibm.com/think/topics/elt) (Extract - Load - Transform). It was decided to use this approach against ETL for the following reasons:
 
-<img alt="Analytics Pipeline" src="https://github.com/user-attachments/assets/e714f898-6fbd-4b29-905d-89ad3fd16909" />
+1. We have more that one data source (Telemetry, Custom events, Business data, ...) thus it made sense to first have all of that information in one place before applying a transformation since then we can use all the data.
+2. ELT allows for faster data movement as the transformations happen at the end allowing for the data to arrive at the data warehouse quickly.
+
+<img alt="Analytics Pipeline" src="https://github.com/user-attachments/assets/1f2f625e-e579-4988-a686-9d782dbef5f7" />
+
+Each step of the pipeline works in the following manner:
+
+1. Extract: 
+
+In this phase the application itself will export two types of data into the pipeline: 
+
+- Behavioral Data: In the form of registered custom events set by us the developers that capture a specific action we might want to know from a user's interaction with the app, or telemetry information from it. 
+- Business Data: In the form of documents that are stored in the app's firestore database documents
+
+2. Load
+
+The Firestore database and Firebase analytics will move the raw data into the BigQuery service which will serve as a data warehouse were useful queries and transformations can take place.
+
+3. Transform
+
+The BigQuery service can make queries and transformations on the raw data provided in the previous stage to answer the business questions. This data is then moved on the pipeline in two fronts: The first which involves a Looker studio board which can show the BigQuery transformations in a useful manner (BQ 1,3,4) and then BigQuery itself can go back into the firestore database to store insights which can be showed to the users (BQ 2).
+
+Whenever a business question requires a deeper analysis (i.e Most visited areas) to create the insight then the data will move through the whole pipeline. However if the data is simpler to compute (i.e How many days has a user gone without doing an RSVP) then firestore can make those simple calculation with cloud functions  triggered on document writes prividing the insights in a simpler manner.
 
 
 ## 3. Architectural Design
