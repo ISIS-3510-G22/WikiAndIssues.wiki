@@ -61,6 +61,14 @@ PlanSync has a clear intention on its values proposal to help the plan makers an
 
 ### 3.3 Tactics
 
-For the tactics we are going to detail some quality atributes 
+For the tactics we are going to detail some quality atributes and how different design considerations help achieve them
+
+1. Security: User authentication is handled with Firebase Auth, which issues a JWT short-lived token that is given to the app by the Firebase SDK. This token is then used by the application when doing any interaction that needs authentication. Since Firebase Auth manages password storage and hashing we are not responsible for any concerns regarding the possible misuse of that sensitive information in-app.
+
+2. Modifiability: Thanks to the modular architecture of the MVVM pattern the app is assured to have a great level of modifiability going forward should the app grow and allow more features in the future.
+
+3. Availability and Data consistency: The app is going to cache different forms such as plan creation or edition so that if the app loses connection mid-edit then it can still finish the work and publish it once back online.
+
+4. Performance: Queries that involve many objects such as when exploring activities will be paginated to allow a quicker response time from the backend and a more responsive UI feel.
 
 ## 4. List of implemented features
