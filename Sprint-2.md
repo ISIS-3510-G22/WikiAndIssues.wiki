@@ -69,6 +69,20 @@ The specific implementations on each framework are as follows:
 
 The inspiration for this solution is on part thanks to Hungrimind's [video](https://www.youtube.com/watch?v=62P2fbxo45M) on flutter MVVM architecture.
 
+#### 3.2.2 Kotlin Specifications:
+
+1. Model (/model): The models are going to be plain Kotlin data classes, mirroring the same domain entities used on the Flutter side.
+
+2. Data repositories (/data): This is the intermediary layer between the ViewModel and the Models. These repositories live in the /data folder and are in charge of connecting to Firestore and mapping the raw documents into the respective models.
+
+3. Services (/services): These are app wide services exposed to ViewModels that can be reused across different parts of the application, such as a NotificationService or a LocationService wrapping a phone sensor. These services can also access the different repositories to get information, similar to the ViewModels, with the only difference being that they are not responsible for a view's state.
+
+4. ViewModels (/viewmodel): The ViewModels are going to manage view specific business logic as well as the state of their assigned views, using Android's built in androidx.lifecycle.ViewModel together with Kotlin StateFlow. As with the Flutter side, we chose not to introduce a separate domain layer, since between the services and the ViewModels' logic the full domain layer is already covered, and skipping it keeps the logic lean.
+
+5. Views (/ui): These are going to be Jetpack Compose composables that serve as the UI the user sees and interacts with, collecting state from their ViewModel via collectAsStateWithLifecycle() and recomposing reactively when it changes.
+
+The inspiration for this solution came majorly from Android's official [Guide to app architecture](https://developer.android.com/topic/architecture), which recommends this same MVVM based structure as the standard approach for native Android apps.
+
 ### 3.3 Design Patterns
 
 Different design patters were chosen to fulfill the necessities of both the architecture in general and the selected architecture design.
@@ -86,6 +100,20 @@ This pattern is quite important for the application database management as it is
 **Factory Pattern**
 
 PlanSync has a clear intention on its values proposal to help the plan makers and assistant have a good communication in the form of various notifications (RSVP, expenses, etc). Thus, we believe that using a factory to centralize the construction of all these implementation of the abstract idea of a notification is a good idea.
+
+#### 3.3.2 Kotlin Specifications
+
+**Observer Pattern**
+
+This pattern fits the architecture the same way it does on Flutter: the Views (Observers), built as Compose composables, receive updates from the ViewModels (Notifiers) whenever the application data changes. This is implemented using Kotlin StateFlow, which the Views collect through collectAsStateWithLifecycle(), automatically recomposing whenever a new value is emitted.
+
+**Singleton Pattern**
+
+Just as on the Flutter side, managing database access through dependency injection is good practice, so we create a singleton instance of the Firebase connection using a Kotlin object declaration, which Kotlin guarantees to be lazily initialized and thread safe. This instance is injected into the repositories as needed, preventing duplicate connections or conflicting listeners on the database.
+
+**Factory Pattern**
+
+PlanSync's Kotlin implementation follows the same notification strategy as the Flutter app, since users need to be notified about several different events such as RSVPs, expenses and invites, we use a factory to centralize the construction of each of these notification types. Concretely, the notifications are modeled as a Kotlin sealed class hierarchy, and the factory returns the correct subtype based on the event that triggered it.
 
 ### 3.3 Tactics
 
