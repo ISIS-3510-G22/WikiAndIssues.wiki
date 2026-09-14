@@ -41,6 +41,8 @@ Whenever a business question requires a deeper analysis (i.e Most visited areas)
 
 #### 3.1.3 Deployment Diagram
 
+<img width="100%" alt="PlanSync Deployment Diagram drawio" src="https://github.com/user-attachments/assets/4dc72271-0a27-4083-875c-4fb1bd2f7b59" />
+
 ### 3.2 Architectural Pattern
 
 We chose the MVVM architectural pattern for PlanSync. This pattern is broadly composed of three pilars:
