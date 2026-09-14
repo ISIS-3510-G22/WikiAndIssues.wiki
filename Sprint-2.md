@@ -81,7 +81,7 @@ The inspiration for this solution is on part thanks to Hungrimind's [video](http
 
 5. Views (/ui): These are going to be Jetpack Compose composables that serve as the UI the user sees and interacts with, collecting state from their ViewModel via collectAsStateWithLifecycle() and recomposing reactively when it changes.
 
-The inspiration for this solution came majorly from Android's official [Guide to app architecture](https://developer.android.com/topic/architecture), which recommends this same MVVM based structure as the standard approach for native Android apps.
+We came up with this solution primarily by looking at Android's official [Guide to app architecture](https://developer.android.com/topic/architecture), which recommends this same MVVM based structure as the standard approach for native Android apps.
 
 ### 3.3 Design Patterns
 
