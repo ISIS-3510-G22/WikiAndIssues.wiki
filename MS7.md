@@ -38,20 +38,20 @@ Primary navigation is a 5 item bottom tab bar: Explore, My Plans, Activities, Gr
 
 ### 2.6 UI Prototype: Mockups
 
-#### Onboarding
-<img alt="Onboarding" src="https://github.com/user-attachments/assets/a9673df8-cadc-4800-9375-d10d4ac4f7eb" style="max-width:50%; height:auto; display:block; margin:0 auto;" />
+### Flutter
 
-#### Explore & Discovery
-<img alt="Explore and activities" src="https://github.com/user-attachments/assets/93561ff8-6b9a-4083-8b2c-992100c5a3b3" style="max-width:50%; height:auto; display:block; margin:0 auto;" />
 
-#### Activities
-<img alt="Activities" src="https://github.com/user-attachments/assets/164b16f9-efc4-4d26-ad9a-bb52dc3549aa" style="max-width:50%; height:auto; display:block; margin:0 auto;" />
 
-#### Plans & Scheduling
-<img alt="Plans" src="https://github.com/user-attachments/assets/8b91cb76-6c6b-45a8-b4a7-aa137b2e791c" style="max-width:50%; height:auto; display:block; margin:0 auto;" />
+### Kotlin
 
-#### Groups
-<img alt="Groups" src="https://github.com/user-attachments/assets/487bb345-8b94-4aac-8730-13e083a0cf6d" style="max-width:50%; height:auto; display:block; margin:0 auto;" />
+#### Explore Page
 
-#### Profile & Payments
-<img alt="Profile" src="https://github.com/user-attachments/assets/298a4424-08e5-4887-b9ac-f3b9e9f835f0" style="max-width:50%; height:auto; display:block; margin:0 auto;" />
+<img width="206" height="461" alt="Screenshot 2026-09-18 at 5 25 56 PM" src="https://github.com/user-attachments/assets/e6b81775-8ba4-4fde-b96a-aadd0c168b7c" />
+
+
+#### Profile Page
+<img width="205" height="461" alt="Screenshot 2026-09-18 at 5 26 09 PM" src="https://github.com/user-attachments/assets/73ebf682-dfe2-4fce-8c50-185e1556627b" />
+
+
+
+
