@@ -46,6 +46,14 @@ Primary navigation is a 5 item bottom tab bar: Explore, My Plans, Activities, Gr
 
 ### My Crew
 
+### Explore
+<img width="413" height="914" alt="image" src="https://github.com/user-attachments/assets/8137d20f-cc66-4825-a079-49712f9b12e8" />
+
+### Recover password
+<img width="411" height="915" alt="image" src="https://github.com/user-attachments/assets/209412ba-306e-4072-a66a-29b1d4ba2d4e" />
+<img width="413" height="913" alt="image" src="https://github.com/user-attachments/assets/59f713af-97b0-4341-8d74-1d4b1685c37f" />
+
+
 
 
 ### Kotlin
