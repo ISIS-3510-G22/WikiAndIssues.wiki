@@ -36,9 +36,13 @@ PlanSync uses real photos for activities and venues rather than illustration, re
 
 Primary navigation is a 5 item bottom tab bar: Explore, My Plans, Activities, Groups, Profile, with the active tab highlighted in coral on both icon and label. Within a tab, secondary navigation uses horizontal sub tabs for My Plans: Upcoming / Pending Invites / Past, and My Activities: Saved / Public. Creation and editing flows for Create Plan, Create Activity, Create Group, Edit Profile, Add New Account, Create Profile, push to a full screen form reached via a back arrow in the header, while lightweight confirmations like RSVP and invite confirmation use a centered modal dialog over a dimmed background.
 
-### 2.6 UI Prototype - Code Views:
+### 2.6 UI Prototype - Figma:
 
-During this sprint each group member was responsible for implementing at least **two** views on the real prototype. The implementations are compiled in the following table
+The updated Figma for the MS7 can be seen in this [interactible](https://www.figma.com/proto/SVubHYJyaKGeyu6WVtBh4K/PlanSync-Redesign?node-id=2-819&t=VVx20xQldMLgHgQl-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A819)
+
+## 3 UI Prototype - Code Views:
+
+During this MS each group member was responsible for implementing at least **two** views on the real prototype. The implementations are compiled in the following table
 
 | Framework | Description | View on the real prototype | Member in charge of implementation |
 |------------|--------------|------------|-----------------|
