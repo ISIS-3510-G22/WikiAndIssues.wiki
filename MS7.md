@@ -42,7 +42,7 @@ During this sprint each group member was responsible for implementing at least *
 
 | Framework | Description | View on the real prototype | Member in charge of implementation |
 |------------|--------------|------------|-----------------|
-| Flutter | The view for creating a profile |<img alt="Screenshot 2026-09-18 at 6 16 47 PM" src="https://github.com/user-attachments/assets/d9c055e9-751b-49cf-934e-e3ac7ab61e4f" /> | Anais |
+| Flutter | The view for creating a profile |<img width="292" height="642" alt="Screenshot 2026-09-18 at 6 16 47 PM" src="https://github.com/user-attachments/assets/d9c055e9-751b-49cf-934e-e3ac7ab61e4f" /> | Anais |
 | Flutter | The view of my crew (groups) | <img width="292" height="642" alt="Screenshot 2026-09-18 at 8 29 53 PM" src="https://github.com/user-attachments/assets/09932862-7641-4221-9d66-408012158351" />| Anais |
 | Flutter | The explore page to find plans and activities | <img width="292" height="642" alt="Screenshot 2026-09-18 at 8 33 32 PM" src="https://github.com/user-attachments/assets/f8b43f64-f7d9-4c7d-a29b-fa484d1e7075" /> | Amelia |
 | Flutter | The view for recovering the password |<img width="292" height="642" alt="image" src="https://github.com/user-attachments/assets/209412ba-306e-4072-a66a-29b1d4ba2d4e" /> | Amelia |
