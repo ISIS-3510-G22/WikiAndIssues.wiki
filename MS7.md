@@ -41,10 +41,11 @@ Primary navigation is a 5 item bottom tab bar: Explore, My Plans, Activities, Gr
 ### Flutter
 
 ### Create Profile
-
 <img width="292" height="642" alt="Screenshot 2026-09-18 at 6 16 47 PM" src="https://github.com/user-attachments/assets/d9c055e9-751b-49cf-934e-e3ac7ab61e4f" />
 
 ### My Crew
+<img width="293" height="642" alt="Screenshot 2026-09-18 at 6 59 59 PM" src="https://github.com/user-attachments/assets/5d93f6bc-9527-4728-b6be-dc3b82dc6db7" />
+
 
 ### Explore
 <img width="413" height="914" alt="image" src="https://github.com/user-attachments/assets/8137d20f-cc66-4825-a079-49712f9b12e8" />
