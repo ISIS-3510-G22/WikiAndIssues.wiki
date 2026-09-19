@@ -36,22 +36,21 @@ PlanSync uses real photos for activities and venues rather than illustration, re
 
 Primary navigation is a 5 item bottom tab bar: Explore, My Plans, Activities, Groups, Profile, with the active tab highlighted in coral on both icon and label. Within a tab, secondary navigation uses horizontal sub tabs for My Plans: Upcoming / Pending Invites / Past, and My Activities: Saved / Public. Creation and editing flows for Create Plan, Create Activity, Create Group, Edit Profile, Add New Account, Create Profile, push to a full screen form reached via a back arrow in the header, while lightweight confirmations like RSVP and invite confirmation use a centered modal dialog over a dimmed background.
 
-### 2.6 UI Prototype: Mockups
+### 2.6 UI Prototype - Code Views:
 
-### Flutter
+During this sprint each group member was responsible for implementing at least **two** views on the real prototype. The implementations are compiled in the following table
 
-### Create Profile
-<img width="292" height="642" alt="Screenshot 2026-09-18 at 6 16 47 PM" src="https://github.com/user-attachments/assets/d9c055e9-751b-49cf-934e-e3ac7ab61e4f" />
+| Framework | Description |View in Figma | View on the real prototype | Member in charge of implementation |
+|------------|--------------|-----------------|-----------------|-----------------|
+| Flutter | The view for creating a profile ||<img width="292" height="642" alt="Screenshot 2026-09-18 at 6 16 47 PM" src="https://github.com/user-attachments/assets/d9c055e9-751b-49cf-934e-e3ac7ab61e4f" /> | Anais |
+| Flutter | The view of my crew (groups) ||<img width="292" height="642" alt="Screenshot 2026-09-18 at 6 59 59 PM" src="https://github.com/user-attachments/assets/5d93f6bc-9527-4728-b6be-dc3b82dc6db7" />| Anais |
+| Flutter | The explore page to find plans and activities ||<img width="292" height="642" alt="image" src="https://github.com/user-attachments/assets/8137d20f-cc66-4825-a079-49712f9b12e8" />
+| Amelia |
+| Flutter | The view for recovering the password ||<img width="292" height="642" alt="image" src="https://github.com/user-attachments/assets/209412ba-306e-4072-a66a-29b1d4ba2d4e" />| Amelia |
+||||||
 
-### My Crew
-<img width="293" height="642" alt="Screenshot 2026-09-18 at 6 59 59 PM" src="https://github.com/user-attachments/assets/5d93f6bc-9527-4728-b6be-dc3b82dc6db7" />
 
 
-### Explore
-<img width="413" height="914" alt="image" src="https://github.com/user-attachments/assets/8137d20f-cc66-4825-a079-49712f9b12e8" />
-
-### Recover password
-<img width="411" height="915" alt="image" src="https://github.com/user-attachments/assets/209412ba-306e-4072-a66a-29b1d4ba2d4e" />
 <img width="413" height="913" alt="image" src="https://github.com/user-attachments/assets/59f713af-97b0-4341-8d74-1d4b1685c37f" />
 
 
