@@ -53,6 +53,8 @@ During this MS each group member was responsible for implementing at least **two
 | Flutter | The view for recovering the password |<img width="292" height="642" alt="image" src="https://github.com/user-attachments/assets/59f713af-97b0-4341-8d74-1d4b1685c37f" />| Amelia |
 | Flutter | The view for signing up | <img width="292" height="642" alt="Screenshot 2026-09-18 at 8 24 02 PM" src="https://github.com/user-attachments/assets/04e40673-06eb-403b-8710-0784a86407df" /> | Tomas |
 | Flutter | The view for My Activities | <img width="292" height="642" alt="Screenshot 2026-09-18 at 8 21 07 PM" src="https://github.com/user-attachments/assets/fe3269fe-5ee6-40af-b749-17135393134e" /> | Tomas |
+| Kotlin | The view for the plan detail page | <img width="292" height="642" alt="image" src="https://github.com/user-attachments/assets/6bd39115-45ef-4a01-b4cd-d1a2d2e3dbbe" /> | Maria |
+| Kotlin | The view for the login page |  | Maria |
 | Kotlin | The view for the explore page | <img width="262" height="642" alt="Screenshot 2026-09-18 at 5 25 56 PM" src="https://github.com/user-attachments/assets/e6b81775-8ba4-4fde-b96a-aadd0c168b7c" /> | Valentina |
 | Kotlin | The view for the my plans page | <img width="262" height="642" alt="image" src="https://github.com/user-attachments/assets/3f8042f0-69b0-4ddf-9e32-e46602285997" /> | Andrea |
 | Kotlin | The view for the Profile page |<img width="292" height="642" alt="Screenshot 2026-09-18 at 5 26 09 PM" src="https://github.com/user-attachments/assets/73ebf682-dfe2-4fce-8c50-185e1556627b" />| Valentina |
