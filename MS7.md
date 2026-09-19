@@ -40,31 +40,18 @@ Primary navigation is a 5 item bottom tab bar: Explore, My Plans, Activities, Gr
 
 During this sprint each group member was responsible for implementing at least **two** views on the real prototype. The implementations are compiled in the following table
 
-| Framework | Description |View in Figma | View on the real prototype | Member in charge of implementation |
-|------------|--------------|-----------------|-----------------|-----------------|
-| Flutter | The view for creating a profile ||<img width="292" height="642" alt="Screenshot 2026-09-18 at 6 16 47 PM" src="https://github.com/user-attachments/assets/d9c055e9-751b-49cf-934e-e3ac7ab61e4f" /> | Anais |
-| Flutter | The view of my crew (groups) ||<img width="292" height="642" alt="Screenshot 2026-09-18 at 6 59 59 PM" src="https://github.com/user-attachments/assets/5d93f6bc-9527-4728-b6be-dc3b82dc6db7" />| Anais |
-| Flutter | The explore page to find plans and activities ||<img width="292" height="642" alt="image" src="https://github.com/user-attachments/assets/8137d20f-cc66-4825-a079-49712f9b12e8" />
-| Amelia |
-| Flutter | The view for recovering the password ||<img width="292" height="642" alt="image" src="https://github.com/user-attachments/assets/209412ba-306e-4072-a66a-29b1d4ba2d4e" />| Amelia |
-||||||
+| Framework | Description | View on the real prototype | Member in charge of implementation |
+|------------|--------------|------------|-----------------|
+| Flutter | The view for creating a profile |<img alt="Screenshot 2026-09-18 at 6 16 47 PM" src="https://github.com/user-attachments/assets/d9c055e9-751b-49cf-934e-e3ac7ab61e4f" /> | Anais |
+| Flutter | The view of my crew (groups) | <img width="292" height="642" alt="Screenshot 2026-09-18 at 8 29 53 PM" src="https://github.com/user-attachments/assets/09932862-7641-4221-9d66-408012158351" />| Anais |
+| Flutter | The explore page to find plans and activities | <img width="292" height="642" alt="Screenshot 2026-09-18 at 8 33 32 PM" src="https://github.com/user-attachments/assets/f8b43f64-f7d9-4c7d-a29b-fa484d1e7075" /> | Amelia |
+| Flutter | The view for recovering the password |<img width="292" height="642" alt="image" src="https://github.com/user-attachments/assets/209412ba-306e-4072-a66a-29b1d4ba2d4e" /> | Amelia |
+| Flutter | The view for recovering the password |<img width="292" height="642" alt="image" src="https://github.com/user-attachments/assets/59f713af-97b0-4341-8d74-1d4b1685c37f" />| Amelia |
+| Flutter | The view for signing up | <img width="292" height="642" alt="Screenshot 2026-09-18 at 8 24 02 PM" src="https://github.com/user-attachments/assets/04e40673-06eb-403b-8710-0784a86407df" /> | Tomas |
+| Flutter | The view for My Activities | <img width="292" height="642" alt="Screenshot 2026-09-18 at 8 21 07 PM" src="https://github.com/user-attachments/assets/fe3269fe-5ee6-40af-b749-17135393134e" /> | Tomas |
+| Kotlin | The view for the explore page | <img width="262" height="642" alt="Screenshot 2026-09-18 at 5 25 56 PM" src="https://github.com/user-attachments/assets/e6b81775-8ba4-4fde-b96a-aadd0c168b7c" /> | Valentina |
+| Kotlin | The view for the Profile page |<img width="292" height="642" alt="Screenshot 2026-09-18 at 5 26 09 PM" src="https://github.com/user-attachments/assets/73ebf682-dfe2-4fce-8c50-185e1556627b" />| Valentina |
 
-
-
-<img width="413" height="913" alt="image" src="https://github.com/user-attachments/assets/59f713af-97b0-4341-8d74-1d4b1685c37f" />
-
-
-
-
-### Kotlin
-
-#### Explore Page
-
-<img width="206" height="461" alt="Screenshot 2026-09-18 at 5 25 56 PM" src="https://github.com/user-attachments/assets/e6b81775-8ba4-4fde-b96a-aadd0c168b7c" />
-
-
-#### Profile Page
-<img width="205" height="461" alt="Screenshot 2026-09-18 at 5 26 09 PM" src="https://github.com/user-attachments/assets/73ebf682-dfe2-4fce-8c50-185e1556627b" />
 
 
 
