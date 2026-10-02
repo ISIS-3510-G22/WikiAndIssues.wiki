@@ -2,6 +2,8 @@
 
 ## 1. Business Questions
 
+The BQ that each member implemented are:
+
 ### Flutter 
 1. Anais: Which people do a user usually invite to a plan?
 2. Amelia: Has a user gone more than 3 days without paying what he owes in a plan?
