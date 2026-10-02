@@ -179,9 +179,9 @@ For the tactics we are going to detail some quality atributes and how different 
 
 ## 6. Contributions
 
-The contributions to the subteams can be found in the group's [project]() which records every pull request and issue that was tackled by the team.
+The contributions to the subteams can be found in the group's [project](https://github.com/orgs/ISIS-3510-G22/projects/1) which records every pull request and issue that was tackled by the team. The contributions in both subteams can be seen in their pull request for [flutter](https://github.com/ISIS-3510-G22/Flutter/pulls) and [kotlin](https://github.com/ISIS-3510-G22/Kotlin/pulls)
 
-**Note:** In the flutter repository there was a misscommit with the Node_modules while testing a feature and thus the lines added by a contributor was inflated. However, the group decided to not overwrite the commit history as it was too complicated and risk a rewrite of the real commits history which we believe was more important.
 
+** Note: ** In the flutter repository there was a misscommit with the Node_modules while testing a feature and thus the lines added by a contributor were inflated. However, the group decided to not overwrite the commit history as it was too complicated and a risk to the real commits history which we believe was more important. 
 
 
