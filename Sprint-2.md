@@ -45,6 +45,7 @@ Whenever a business question requires a deeper analysis (i.e Most visited areas)
 #### 3.1.1 Classes Diagram
 
 <img alt="DiagramaClasesFINAL" src="https://github.com/user-attachments/assets/d0f92073-dfc9-41ca-9160-f88cf7c14ae9" />
+
 [Link to image in drive](https://drive.google.com/file/d/1aDVETV9Ae2xQdZ48jxQ00Vi-jK0lzIuy/view?usp=sharing)
 
 
