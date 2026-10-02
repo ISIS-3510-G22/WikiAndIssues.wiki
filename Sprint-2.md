@@ -2,6 +2,11 @@
 
 ## 1. Business Questions
 
+### Flutter 
+1. Anais: Which people do a user usually invite to a plan?
+2. Amelia: Has a user gone more than 3 days without paying what he owes in a plan?
+3. Tomas: How long has the user been invited to a plan without giving an RSVP?
+
 ## 2. Analytics Pipeline
 
 This is the diagram of our analytics pipeline which will follow a [ELT](https://www.ibm.com/think/topics/elt) (Extract - Load - Transform). It was decided to use this approach against ETL for the following reasons:
@@ -130,3 +135,33 @@ For the tactics we are going to detail some quality atributes and how different 
 4. Performance: Queries that involve many objects such as when exploring activities will be paginated to allow a quicker response time from the backend and a more responsive UI feel.
 
 ## 4. List of implemented features
+
+### 4.1 Flutter
+
+| Name | Short description | Person in charge | Characteristics |
+|-----------|------------|--------------|--------------|
+|Login | | Tomas | Authentication feature |
+|Sign up  | | Anais | Authentication feature |
+|Recover password | | Amelia | Authentication feature |
+|Explore page | | Amelia | |
+|Explore map| | Amelia | Uses a sensor, and is a context aware feature, external API  |
+|My plans page | | Tomas | Responds to a BQ type 2|
+|Plan CRUD | | Tomas | |
+| Invite friends to plan | | Tomas and Anais |  |
+| Friend recommendations | | Anais | Responds type 2 BQ, smart feature |
+| Plan expenses CRUD | | Amelia | |
+| Split expenses | | Amelia | |
+| Plan reviews | | Tomas | |
+| Activities CRU | | Tomas | Uses Sensors, external API |
+| Recommended activities | | Tomas | smart feature |
+| My groups CRUD | | Anais | |
+| My friends CRUD | | Anais | |
+| Invite friends | | Anais | Uses a sensor |
+| Invite to group | | Anais | |
+| Profile page | | Tomas | Uses a sensor |
+| Change application contrast with low light | | Tomas | Context aware feature |
+| Notifications | | Anais | External API |
+
+
+
+
