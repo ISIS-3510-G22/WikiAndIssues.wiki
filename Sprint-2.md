@@ -70,9 +70,11 @@ The specific implementations on each framework are as follows:
 
 3. Services (/services): These are going to be app wide services exposed to ViewModels that can be reused on different part of the applications. These services can also access the different repositories to get the information similar to the view models with the only difference that they are not responsible for a view's state.
 
-4. ViewModels (/ViewModels): The view models are going to manage view specific business logic as well as the state of their assigned views with the use of flutter's built in ChangeNotifiers. We choose not to introduce a separate domain layer for the ViewMno odels as between the services and the ViewModels' logic the full domain layer would be covered and in favor of keeping the logic lean we choose to skip it.
+4. ViewModels (/viewmodels): The view models are going to manage view specific business logic as well as the state of their assigned views with the use of flutter's built in ChangeNotifiers. We choose not to introduce a separate domain layer for the ViewMno odels as between the services and the ViewModels' logic the full domain layer would be covered and in favor of keeping the logic lean we choose to skip it.
 
-5. Views (/Views): These are going to be flutter widgets that are going to serve as the UI that the user sees and interacts with.
+5. Views (/views): These are going to be flutter widgets that are going to serve as the UI that the user sees and interacts with.
+
+6. Utilities (/utils): Are widgets or functions that many views use and can be recycled and unified for less repetitive code.
 
 The inspiration for this solution is on part thanks to Hungrimind's [video](https://www.youtube.com/watch?v=62P2fbxo45M) on flutter MVVM architecture.
 
@@ -140,27 +142,27 @@ For the tactics we are going to detail some quality atributes and how different 
 
 | Name | Short description | Person in charge | Characteristics |
 |-----------|------------|--------------|--------------|
-|Login | | Tomas | Authentication feature |
-|Sign up  | | Anais | Authentication feature |
-|Recover password | | Amelia | Authentication feature |
-|Explore page | | Amelia | |
-|Explore map| | Amelia | Uses a sensor, and is a context aware feature, external API  |
-|My plans page | | Tomas | Responds to a BQ type 2|
-|Plan CRUD | | Tomas | |
-| Invite friends to plan | | Tomas and Anais |  |
-| Friend recommendations | | Anais | Responds type 2 BQ, smart feature |
-| Plan expenses CRUD | | Amelia | |
-| Split expenses | | Amelia | |
-| Plan reviews | | Tomas | |
-| Activities CRU | | Tomas | Uses Sensors, external API |
-| Recommended activities | | Tomas | smart feature |
-| My groups CRUD | | Anais | |
-| My friends CRUD | | Anais | |
-| Invite friends | | Anais | Uses a sensor |
-| Invite to group | | Anais | |
-| Profile page | | Tomas | Uses a sensor |
-| Change application contrast with low light | | Tomas | Context aware feature |
-| Notifications | | Anais | External API |
+| Login | This feature allows the user to be authenticated into PlanSync via the Firebase Authentication service.| Tomas | Authentication feature |
+| Sign up  | | Anais | Authentication feature |
+| Recover password | | Amelia | Authentication feature |
+| Explore page | | Amelia | Simple Feature |
+| Explore map| | Amelia | Feature that uses a sensor, context aware feature, external API feature  |
+| My plans page | This feature shows the user a list of their plans in three sections: The upcoming section, the invites section and the past section. Is section is special as it allows the user to see different information. In the upcoming section the user sees the upcoming list of plans and a little note that shows their current attendance status. The invites tab shows the user the plans that he is currently invited to and as UX improvement as a response to the BQ type 2 if the user's RSVP is more than 2 days without reply the user will be shown that fact. Finally the past plans tab allows the user to see the past plans and access other features such as the reviews and expenses. | Tomas | Feature that responds to a BQ type 2 |
+| Plan CRUD | This feature allows the user to create and edit the plan to their needs. | Tomas | Simple Feature |
+| Invite friends to plan | This feature allows users to invite their friends to a plan which will in turn show in their invited plans inbox mentioned previously | Tomas and Anais | Simple Feature |
+| Friend recommendations | | Anais | Feature that responds to a type 2 BQ, smart feature |
+| Plan expenses CRUD | | Amelia | Simple Feature |
+| Split expenses | | Amelia | Simple Feature |
+| Plan reviews | This feature allows the user to create or edit a review of a past plan by giving it a rating and a small message | Tomas | Simple Feature |
+| My Activities | This feature allows the user to see their activities in three sections: For you, liked, and private. The For you page is a Smart feature that uses the processes Big Query data from the analytics pipeline and suggest a user some activities based on the tags of activities they have previously liked. The other two pages are simple lists of the activities that the user has liked and created respectively. | Tomas | Smart feature  |
+| Activities CRUD | This feature allows the user to create, view a detail and edit activities from the my activities or the explore page it uses the camera sensor tu allow the user to take a picture to save as the logo for the activity and uses the GEOAPIFY connection to allow the user to specify the address and location of the activity to be used in other features | Tomas | Feature that uses Sensors, external API feature |
+| My groups CRUD | | Anais | Simple Feature |
+| My friends CRUD | | Anais | Simple Feature |
+| Invite friends | | Anais | Feature that uses a sensor |
+| Invite to group | | Anais | Simple Feature |
+| Profile page | This feature allows the user to see their profile page and edit it by changing their name, phone or add new reimbursement methods. This page also uses the camera sensor to allow the user to change their profile picture | Tomas | Feature that uses a sensor |
+| Change application contrast with low light | This feature allows the app to change contrast when in automatic contrast mode by analysing the light emissions it receives in the frontal camera sensor.| Tomas | Context aware feature |
+| Notifications | | Anais | External API feature |
 
 
 
