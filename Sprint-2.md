@@ -253,3 +253,6 @@
 
   The contributions to the subteams can be found in the group's [project](https://github.com/orgs/ISIS-3510-G22/projects/1) which records every pull request and issue that was tackled by the team. The
   contributions in both subteams can be seen in their pull requests for [Flutter](https://github.com/ISIS-3510-G22/Flutter/pulls) and [Kotlin](https://github.com/ISIS-3510-G22/Kotlin/pulls).
+
+
+** Note: ** In the flutter repository there was an error with the node_modules which made an imbalance on the lines of code commited. However this error was quickly fixed but the lines remained in the git history. As a group it was decided to not overwrite history to skip that commit as to avoid deleting the complete history ans make it impossible to see the real history of the project
