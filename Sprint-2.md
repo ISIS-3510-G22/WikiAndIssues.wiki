@@ -152,26 +152,26 @@ For the tactics we are going to detail some quality atributes and how different 
 | Name | Short description | Person in charge | Characteristics |
 |-----------|------------|--------------|--------------|
 | Login | This feature allows the user to be authenticated into PlanSync via the Firebase Authentication service.| Tomas | Authentication feature |
-| Sign up  | | Anais | Authentication feature |
+| Sign up  | This feature allows the user to create a PlanSync account. It authenticates the user after creation via the Firebase Authentication service. | Anais | Authentication feature |
 | Recover password | | Amelia | Authentication feature |
 | Explore page | | Amelia | Simple Feature |
 | Explore map| | Amelia | Feature that uses a sensor, context aware feature, external API feature  |
 | My plans page | This feature shows the user a list of their plans in three sections: The upcoming section, the invites section and the past section. Is section is special as it allows the user to see different information. In the upcoming section the user sees the upcoming list of plans and a little note that shows their current attendance status. The invites tab shows the user the plans that he is currently invited to and as UX improvement as a response to the BQ type 2 if the user's RSVP is more than 2 days without reply the user will be shown that fact. Finally the past plans tab allows the user to see the past plans and access other features such as the reviews and expenses. | Tomas | Feature that responds to a BQ type 2 |
 | Plan CRUD | This feature allows the user to create and edit the plan to their needs. | Tomas | Simple Feature |
 | Invite friends to plan | This feature allows users to invite their friends to a plan which will in turn show in their invited plans inbox mentioned previously | Tomas and Anais | Simple Feature |
-| Friend recommendations | | Anais | Feature that responds to a type 2 BQ, smart feature |
+| Friend recommendations | This feature allows the user to receive friend and group recommendations when inviting others to a plan, based on previous shared plans and invitations. | Anais | Feature that responds to a type 2 BQ, smart feature |
 | Plan expenses CRUD | | Amelia | Simple Feature |
 | Split expenses | | Amelia | Simple Feature |
 | Plan reviews | This feature allows the user to create or edit a review of a past plan by giving it a rating and a small message | Tomas | Simple Feature |
 | My Activities | This feature allows the user to see their activities in three sections: For you, liked, and private. The For you page is a Smart feature that uses the processes Big Query data from the analytics pipeline and suggest a user some activities based on the tags of activities they have previously liked. The other two pages are simple lists of the activities that the user has liked and created respectively. | Tomas | Smart feature  |
 | Activities CRUD | This feature allows the user to create, view a detail and edit activities from the my activities or the explore page it uses the camera sensor tu allow the user to take a picture to save as the logo for the activity and uses the GEOAPIFY connection to allow the user to specify the address and location of the activity to be used in other features | Tomas | Feature that uses Sensors, external API feature |
-| My groups CRUD | | Anais | Simple Feature |
-| My friends CRUD | | Anais | Simple Feature |
-| Invite friends | | Anais | Feature that uses a sensor |
-| Invite to group | | Anais | Simple Feature |
+| My groups CRUD | This feature allows users to create groups, view the groups they belong to and each group's detail, and manage group invites. | Anais | Simple Feature |
+| My friends CRUD | This feature lets the user view their friends, manage friend requests and view friend's profile detail with reimbursement method information. | Anais | Simple Feature |
+| Invite friends | This feature allows the user to send friend requests to other users, the requests show up on the receivers requests page where they can choose to accept or deny. | Anais | Feature that uses a sensor |
+| Invite to group | This feature lets users invite friends to a group. The receiver gets a group invite where they can choose to accept or deny. | Anais | Simple Feature |
 | Profile page | This feature allows the user to see their profile page and edit it by changing their name, phone or add new reimbursement methods. This page also uses the camera sensor to allow the user to change their profile picture | Tomas | Feature that uses a sensor |
 | Change application contrast with low light | This feature allows the app to change contrast when in automatic contrast mode by analysing the light emissions it receives in the frontal camera sensor.| Tomas | Context aware feature |
-| Notifications | | Anais | External API feature |
+| Notifications | This feature sends notifications when a user receives a friend request or a group invite. It uses Firebase Cloud Messaging to deliver the messages. | Anais | External API feature |
 
 
 
