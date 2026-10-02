@@ -44,6 +44,13 @@ Whenever a business question requires a deeper analysis (i.e Most visited areas)
 
 #### 3.1.1 Classes Diagram
 
+<img alt="DiagramaClasesFINAL" src="https://github.com/user-attachments/assets/d0f92073-dfc9-41ca-9160-f88cf7c14ae9" />
+[Link to image in drive](https://drive.google.com/file/d/1aDVETV9Ae2xQdZ48jxQ00Vi-jK0lzIuy/view?usp=sharing)
+
+
+This diagram shows the different classes and relations between them that we used throughout this project. We believe that this diagram was necessary for the architecture design of the project as it is the baseline for developing the models and underlying database of the application. The reasoning for the classes set on this diagram are based on the the value proposal that we are offering and the main features covered in the context diagram of the previous sprint. The main proposal of course is the centralization of planning thus we need a user who can access 
+
+
 #### 3.1.2 Components Diagram
 
 #### 3.1.3 Deployment Diagram
