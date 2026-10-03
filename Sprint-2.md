@@ -12,6 +12,7 @@
   ### Kotlin
   1. Maria: What percentage of users confirm their RSVP within 48 hours of receiving a plan invitation?
   2. Valentina: What are the types of activities that a user usually has in their plans?
+  3. Andrea: Which types of plans receive the highest average rating from the users who attended them?
 
   ## 2. Analytics Pipeline
 
