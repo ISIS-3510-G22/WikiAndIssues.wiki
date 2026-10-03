@@ -11,6 +11,7 @@
 
   ### Kotlin
   1. Maria: What percentage of users confirm their RSVP within 48 hours of receiving a plan invitation?
+  2. Valentina: What are the types of activities that a user usually has in their plans?
 
   ## 2. Analytics Pipeline
 
@@ -123,11 +124,11 @@
   3. Services (/services): These are app wide services exposed to ViewModels that can be reused across different parts of the application, such as a NotificationService or a LocationService wrapping a phone
   sensor. These services can also access the different repositories to get information, similar to the ViewModels, with the only difference being that they are not responsible for a view's state.
 
-  4. ViewModels (/viewmodel): The ViewModels manage view specific business logic as well as the state of their assigned views, using Android's built in `androidx.lifecycle.ViewModel` together with Kotlin
+  4. ViewModels (/viewmodel): The ViewModels manage view specific business logic as well as the state of their assigned views, using Android's built in androidx.lifecycle.ViewModel together with Kotlin
   StateFlow. As with the Flutter side, we chose not to introduce a separate domain layer, since between the services and the ViewModels' logic the full domain layer is already covered, and skipping it keeps
   the logic lean.
 
-  5. Views (/ui): These are Jetpack Compose composables that serve as the UI the user sees and interacts with, collecting state from their ViewModel via `collectAsStateWithLifecycle()` and recomposing
+  5. Views (/ui): These are Jetpack Compose composables that serve as the UI the user sees and interacts with, collecting state from their ViewModel via collectAsStateWithLifecycle() and recomposing
   reactively when it changes.
 
   We came up with this solution primarily by looking at Android's official [Guide to app architecture](https://developer.android.com/topic/architecture), which recommends this same MVVM based structure as
@@ -159,7 +160,7 @@
   **Observer Pattern**
 
   This pattern fits the architecture the same way it does on Flutter: the Views (Observers), built as Compose composables, receive updates from the ViewModels (Notifiers) whenever the application data
-  changes. This is implemented using Kotlin StateFlow, which the Views collect through `collectAsStateWithLifecycle()`, automatically recomposing whenever a new value is emitted.
+  changes. This is implemented using Kotlin StateFlow, which the Views collect through collectAsStateWithLifecycle(), automatically recomposing whenever a new value is emitted.
 
   **Singleton Pattern**
 
@@ -229,23 +230,23 @@
   | Name | Description | Person | Characteristics |                                                                                                                                                            
   |---|---|---|---|                                                                                                                                                                                          
   | Login | Authenticates the user via Firebase Auth. Coral background, white card, underline text fields. | Maria | Authentication feature |
-  | Sign up | Creates a PlanSync account and stores the profile in Firestore. | Maria | Authentication feature |
-  | Explore page | Shows a feed of public plans and activities from Firestore. | Vale | Simple feature |
+  | Sign up | Creates a PlanSync account and stores the profile in Firestore. | Valentina | Authentication feature |
+  | Explore page | Shows a feed of public plans and activities from Firestore. | Valentina | Simple feature |
   | Plan Detail | Shows the full detail of a plan: activity timeline, participants, cost and status. | Maria | Simple feature |
-  | My Plans | Shows plans in three tabs: Upcoming, Pending Invites and Past, fetched from Firestore by user ID. | Andre | Simple feature |
+  | My Plans | Shows plans in three tabs: Upcoming, Pending Invites and Past, fetched from Firestore by user ID. | Andrea | Simple feature |
   | RSVP flow | Auto-triggers an RSVP dialog on invited plans. Logs each response to Firestore to feed the RSVP rate BQ. | Maria | BQ type 2 feature |
   | Create Plan | Creates a plan with name, date, time, visibility, activities and participant count. GPS pre-fills the location. Cost per person updates live. | Maria | Sensor feature, smart feature |
   | Invite to plan | Searches contacts and invites them individually or as a group with a confirmation dialog. | Maria | Simple feature |
-  | My Activities | Lists the user's activities with options to view detail or create new ones. | Vale | Simple feature |
-  | Activity Detail | Shows full activity detail with options to edit or add to a plan. | Vale | Simple feature |
-  | Add to Plan | Attaches an activity to an existing plan and updates Firestore. | Vale | Simple feature |
-  | My Crew | Shows groups and friends in two tabs, fetched from Firestore. | Andre | Simple feature |
-  | Profile | Shows profile information and navigates to the edit screen. | Vale | Simple feature |
-  | Edit Profile | Updates name and phone number. Supports photo change via camera or gallery. | Vale | Sensor feature |
-  | Add Payment Method | Adds a reimbursement method to the user's Firestore document. | Vale | Simple feature |
-  | Create Activity | Creates an activity with name, category, description and address in Firestore. | Vale | Simple feature |
+  | My Activities | Lists the user's activities with options to view detail or create new ones. | Valentina | Simple feature |
+  | Activity Detail | Shows full activity detail with options to edit or add to a plan. | Valentina | Simple feature |
+  | Add to Plan | Attaches an activity to an existing plan and updates Firestore. | Valentina | Simple feature |
+  | My Crew | Shows groups and friends in two tabs, fetched from Firestore. | Andrea | Simple feature |
+  | Profile | Shows profile information and navigates to the edit screen. | Valentina | Simple feature |
+  | Edit Profile | Updates name and phone number. Supports photo change via camera or gallery. | Valentina | Sensor feature |
+  | Add Payment Method | Adds a reimbursement method to the user's Firestore document. | Valentina | Simple feature |
+  | Create Activity | Creates an activity with name, category, description and address in Firestore. | Valentina | Simple feature |
   | Create Group | Creates a new group and invites members. | Andre | Simple feature |
-  | Leave a Review | Leaves a rating and message review on a past plan. | Andre | Simple feature |
+  | Leave a Review | Leaves a rating and message review on a past plan. | Andrea | Simple feature |
 
 
   ## 5. Ethics video
