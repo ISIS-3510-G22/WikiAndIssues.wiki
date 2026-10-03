@@ -79,7 +79,7 @@
   #### 3.1.3 Deployment Diagram
 
  
-<img width=100% alt="PlanSync_Deployment_Diagram" src="https://github.com/user-attachments/assets/6bb8d97d-1d13-4b76-b95b-32ba8f511e61" />
+<img width=100% alt="PlanSync_Deployment_Diagram (1)" src="https://github.com/user-attachments/assets/a343f64e-fa98-45af-9e89-d71536ed7aaf" />
 
 [Link](https://drive.google.com/file/d/1Yf5Lfy4YCUVE3AZSu-tWic8JOvwTz0Dd/view?usp=sharing)
 
