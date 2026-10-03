@@ -231,33 +231,46 @@ This diagram shows the different nodes, artifacts and communication channels tha
 | Nearby friends alert | This feature allows users to share live location with their friends. The feature doesn't show the actual location, but it alerts friends when they are nearby (1-2 km radius) | Anais | Context aware feature |
 
 
-### 4.2 Kotlin                                                                                                                                                                                               
-                                                                                                                                                                                                             
+### 4.2 Kotlin
+
 | Name | Description | Person | Characteristics |
 |---|---|---|---|
 | Login | Authenticates the user via Firebase Auth. Coral background, white card, underline text fields. | Maria | Authentication feature |
 | Sign up | Creates a PlanSync account and stores the profile in Firestore. | Valentina | Authentication feature |
+| Session persistence | A user with an active session goes straight into the app when it opens, without logging in again. | Andrea | Authentication feature |
 | Explore page | Shows a feed of public plans and activities from Firestore. | Valentina | Simple feature |
 | Plan Detail | Shows the full detail of a plan: activity timeline, participants, cost and status. | Maria | Simple feature |
-| My Plans | Shows plans in three tabs: Upcoming, Pending Invites and Past, fetched from Firestore by user ID. | Andrea | Simple feature |
+| My Plans | Shows plans in three tabs: Upcoming, Pending Invites and Past, fetched from Firestore by user ID. Invitations can be accepted or declined from the Pending Invites tab. | Andrea | Simple feature |
+| Shake to refresh | In My Plans, the phone's accelerometer detects a shake and reloads the plans and invitations without pressing any button. | Andrea | Sensor feature |
+| Starting tab by state | When My Plans opens, it starts on Pending Invites if the user has pending invitations and on Upcoming otherwise. | Andrea | Context Aware feature |
+| Weather forecast | Adds the chance of rain to the date text of the upcoming plans, using the free Open-Meteo API with the coordinates of Bogota. | Andrea | External API feature |
+| Manage Splits | Shows what the user owes to each person in a past plan, with a switch to mark each debt as paid. | Andrea | Simple feature |
 | RSVP flow | Auto-triggers an RSVP dialog on invited plans. Logs each response to Firestore to feed the RSVP rate BQ. | Maria | BQ type 2 feature |
 | Create Plan | Creates a plan with name, date, time, visibility, activities and participant count. GPS pre-fills the location. Cost per person updates live. | Maria | Sensor feature, smart feature |
 | Invite to plan | Searches contacts and invites them individually or as a group with a confirmation dialog. | Maria | Simple feature |
-| Save plans  | Stores the app's data in Firstore for the user profiles, activities, plans, tags, friends, analytics events and the recommendations returned by the pipeline. | Maria | External API feature |
+| Save plans | Stores the app's data in Firestore for the user profiles, activities, plans, tags, friends, analytics events and the recommendations returned by the pipeline. | Maria | External API feature |
 | My Activities | Lists the user's activities with options to view detail or create new ones. | Valentina | Simple feature |
 | Activity Detail | Shows full activity detail with options to edit or add to a plan. | Valentina | Simple feature |
 | Add to Plan | Attaches an activity to an existing plan and updates Firestore. | Valentina | Simple feature |
-| My Crew | Shows groups and friends in two tabs, fetched from Firestore. | Andrea | Simple feature |
+| My Crew | Shows groups and friends in two tabs, fetched from Firestore. Avatars show the profile photo when the person has one and their initials otherwise. | Andrea | Simple feature |
+| Add Friend | Searches users by username and sends them a friend request. | Andrea | Simple feature |
+| Friend Requests | Lists the friend requests the user received and lets them accept or deny each one. | Andrea | Simple feature |
+| User Detail | Shows a friend's profile with their reimbursement methods and a button to copy each one. | Andrea | Simple feature |
+| Create Group | Creates a new group with a name and a description. Members are invited afterwards from the group detail screen. | Andrea | Simple feature |
+| Group Overview | Shows a group's name, description, number of members and the members themselves, with a tile to invite more friends. | Andrea | Simple feature |
+| Invite to Group | Lists the friends who can still be invited to a group and sends the invitation. | Andrea | Simple feature |
+| Friend ranking when inviting | When inviting friends to a group, the list is sorted by how many plans the user has shared with each friend, so the most frequent ones appear first. | Andrea | Smart feature |
+| Group Invites | Lists the group invitations the user received and lets them join or deny each one. | Andrea | Simple feature |
 | Profile | Shows profile information and navigates to the edit screen. | Valentina | Simple feature |
-| Edit Profile/Profile Picture | Updates user’s information in their profile. Uses the phone’s camera to change the profile picture or the user can select a photo from their library.  | Valentina | Sensor feature |
+| Edit Profile/Profile Picture | Updates user’s information in their profile. Uses the phone’s camera to change the profile picture or the user can select a photo from their library. | Valentina | Sensor feature |
 | Add Payment Method | Adds a reimbursement method to the user's Firestore document. | Valentina | Simple feature |
 | Create Activity | Creates an activity with name, category, description and address in Firestore. | Valentina | Simple feature |
-| Recommend an activity for a plan based on liked activities | When a user is creating a plan, the app recommends them activities based on other activities that they have liked.  | Valentina | Smart Feature |
-| Recommends activities based on how close they are to them | When a user is browsing activities on the app, the activities closest to their location will appear first and it also shows them how far they are, if they agree to sharing their location.  | Valentina | Context Aware feature |
+| Recommend an activity for a plan based on liked activities | When a user is creating a plan, the app recommends them activities based on other activities that they have liked. | Valentina | Smart Feature |
+| Recommends activities based on how close they are to them | When a user is browsing activities on the app, the activities closest to their location will appear first and it also shows them how far they are, if they agree to sharing their location. | Valentina | Context Aware feature |
 | Places API | The app is connected to and uses the Google Places API to suggest nearby places when the user types an address, and it can autofill the activity's name, address and exact location. | Valentina | External API feature |
-| Most liked activity types | With the analytics pipeline, the app recommends public activities with tags  that match the ones the user has liked, and shows them as suggestions when the user creates a plan. | Valentina | BQ Type 2 feature |
-| Create Group | Creates a new group and invites members. | Andrea | Simple feature |
+| Most liked activity types | With the analytics pipeline, the app recommends public activities with tags that match the ones the user has liked, and shows them as suggestions when the user creates a plan. | Valentina | BQ Type 2 feature |
 | Leave a Review | Leaves a rating and message review on a past plan. | Andrea | Simple feature |
+| Rating by plan type | Calculates the average rating of each type of plan from the reviews of the plans the user took part in. | Andrea | BQ Type 2 feature |
 
   ## 5. Ethics video
 
