@@ -76,7 +76,7 @@
 
   #### 3.1.2 Components Diagram
 
-<img width="2122" height="1132" alt="PlanSync_Component_Diagram" src="https://github.com/user-attachments/assets/97e14857-00d2-44cc-9bff-e7675e5a3d6f" />
+<img width=100% alt="PlanSync_Component_Diagram" src="https://github.com/user-attachments/assets/97e14857-00d2-44cc-9bff-e7675e5a3d6f" />
 
 [Link](https://drive.google.com/file/d/1pXkJDIgPjFNYdp2JiyMaZ87eC4iv-TD9/view?usp=sharing)
 
