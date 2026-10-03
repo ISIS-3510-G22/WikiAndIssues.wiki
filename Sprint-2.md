@@ -274,6 +274,8 @@ This diagram shows the different nodes, artifacts and communication channels tha
 
   ## 5. Ethics video
 
+[Ethics Video - Sprint 2](https://youtu.be/QU3d_pn0jxo)
+
   ## 6. Contributions
 
   The contributions to the subteams can be found in the group's [project](https://github.com/orgs/ISIS-3510-G22/projects/1) which records every pull request and issue that was tackled by the team. The
