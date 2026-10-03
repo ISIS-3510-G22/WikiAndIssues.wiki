@@ -76,6 +76,12 @@
 
   #### 3.1.2 Components Diagram
 
+<img width="2122" height="1132" alt="PlanSync_Component_Diagram" src="https://github.com/user-attachments/assets/97e14857-00d2-44cc-9bff-e7675e5a3d6f" />
+
+[Link](https://drive.google.com/file/d/1pXkJDIgPjFNYdp2JiyMaZ87eC4iv-TD9/view?usp=sharing)
+
+This diagram shows the different components that make up PlanSync and the dependencies between them. We believe that this diagram was necessary for the architecture design of the project as it defines how the code of each client is organized and which parts of the system are allowed to talk to each other. The reasoning behind the components set on this diagram is based on the value proposal that we are offering and the features developed so far, which we grouped by area: authentication, explore, plans, expenses, activities, crew and profile. As the viewer can observe, both clients follow the MVVM pattern. In the Flutter client, the views (Flutter widgets) only talk to their ViewModels through Provider, the ViewModels use the repositories of the data layer, and these rely on services, models and utilities such as the debt simplifier used to split expenses with the minimum number of transfers. In the same way, the Kotlin client is organized in Jetpack Compose screens, ViewModels that expose their state, repositories and a location service. Then, only the data layer and the services communicate with the outside: on one side with the phone's hardware (GPS, camera, ambient light sensor, Bluetooth LE and local storage), and on the other side with external map and place services, Geoapify for the Flutter client and Google Places for the Kotlin client. Finally, both clients depend on the backend in Firebase through the Firebase SDK, where Firebase Authentication, Cloud Firestore and Cloud Storage keep the users and their data, Cloud Functions and Firebase Cloud Messaging deliver push notifications, and the analytics pipeline (Firebase Extensions and BigQuery views) writes the recommendations and suggestions back to Firestore. All in all this diagram was made with the separation of responsibilities in mind and allows PlanSync to grow its features without mixing the interface with the data and the services.
+
   #### 3.1.3 Deployment Diagram
 
  
