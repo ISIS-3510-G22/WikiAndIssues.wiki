@@ -5,14 +5,34 @@
   The BQ that each member implemented are:
 
   ### Flutter
-  1. Anais: Which people do a user usually invite to a plan?
+  1. Anais: Which people do a user usually invite to a plan? 
+
+This is a type 2 question and the rationale for this is that PlanSync can show the user a list of recommendations for friends or groups to make the plan making experience more appealing.
+
   2. Amelia: Has a user gone more than 3 days without paying what he owes in a plan?
+
+This is a type 2 business question and the rationale for this is that you one of PlanSync’s biggest value proposal is to help the user divide the expenses correctly thus by alerting the user when the app identifies that they haven’t payed then the user experience is empowered.
+
   3. Tomas: How long has the user been invited to a plan without giving an RSVP?
+
+This is a business question type 2 and the rationale is that it replies to the value proposal of the app which is to help users make their plans with more simplicity and thus showing them that they haven’t replied to an RSVP can assure a good user experience.
+
 
   ### Kotlin
   1. Maria: What percentage of users confirm their RSVP within 48 hours of receiving a plan invitation?
+
+This is a business question type 2 since depending of the percentage we as PlanSync can improve on the RSVP flow and improve the user experience of those actions 
+
+
+
   2. Valentina: What are the types of activities that a user usually has in their plans?
+
+This is a business question of type 2 and the rationale is that whenever a user is creating plans then it makes sense for PlanSync to be able to recommend activities that are similar to the usual elections to make their experience better.
+
   3. Andrea: Which type of plan has the best average rating in the user's past plans?
+
+This is a business question type 2 and 4 as altought it was primarily implemented as a type 2 by showing the user the average rating so that they can improve and make similar plans to get a high rating. This could also be sold to organizations to make user appealing plans in the future.
+
 
   ## 2. Analytics Pipeline
 
