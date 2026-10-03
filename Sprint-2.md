@@ -222,6 +222,7 @@
   | Change application contrast with low light | This feature allows the app to change contrast when in automatic contrast mode by analysing the light emissions it receives in the front camera sensor. |
   Tomas | Context aware feature |
   | Notifications | This feature sends notifications when a user receives a friend request or a group invite. It uses Firebase Cloud Messaging to deliver the messages. | Anais | External API feature |
+| Nearby friends alert | This feature allows users to share live location with their friends. The feature doesn't show the actual location, but it alerts friends when they are nearby (1-2 km radius) | Anais | Context aware feature |
 
 ### 4.2 Kotlin                                                                                                                                                                                               
                                                                                                                                                                                                              
