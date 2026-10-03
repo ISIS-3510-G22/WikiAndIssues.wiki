@@ -44,14 +44,13 @@
   involves a Looker Studio board which can show the BigQuery transformations in a useful manner (BQ 1, 3, 4) and then BigQuery itself can go back into the Firestore database to store insights which can be
   shown to the users (BQ 2).
 
-**Note: In this sprint we decided not to involve looker studio yet.**
-
   Whenever a business question requires a deeper analysis (i.e. most visited areas) to create the insight, the data will move through the whole pipeline. However if the data is simpler to compute (i.e. how
   many days a user has gone without doing an RSVP) then Firestore can make those calculations with Cloud Functions triggered on document writes, providing the insights in a simpler manner.
 
   On the Kotlin side, RSVP events are written to a dedicated Firestore `events` collection every time a user confirms, declines or defers a plan invitation. Each document stores the event type, the plan ID,
   the user ID and a timestamp, which gives BigQuery the raw data needed to compute the RSVP confirmation rate business question.
 
+**Note: In this sprint we decided not to involve looker studio yet.**
 
   ## 3. Architectural Design
 
