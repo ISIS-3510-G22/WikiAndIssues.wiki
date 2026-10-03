@@ -221,27 +221,31 @@
 
 ### 4.2 Kotlin                                                                                                                                                                                               
                                                                                                                                                                                                              
-  | Name | Description | Person | Characteristics |                                                                                                                                                            
-  |---|---|---|---|                                                                                                                                                                                          
-  | Login | Authenticates the user via Firebase Auth. Coral background, white card, underline text fields. | Maria | Authentication feature |
-  | Sign up | Creates a PlanSync account and stores the profile in Firestore. | Valentina | Authentication feature |
-  | Explore page | Shows a feed of public plans and activities from Firestore. | Valentina | Simple feature |
-  | Plan Detail | Shows the full detail of a plan: activity timeline, participants, cost and status. | Maria | Simple feature |
-  | My Plans | Shows plans in three tabs: Upcoming, Pending Invites and Past, fetched from Firestore by user ID. | Andrea | Simple feature |
-  | RSVP flow | Auto-triggers an RSVP dialog on invited plans. Logs each response to Firestore to feed the RSVP rate BQ. | Maria | BQ type 2 feature |
-  | Create Plan | Creates a plan with name, date, time, visibility, activities and participant count. GPS pre-fills the location. Cost per person updates live. | Maria | Sensor feature, smart feature |
-  | Invite to plan | Searches contacts and invites them individually or as a group with a confirmation dialog. | Maria | Simple feature |
-  | My Activities | Lists the user's activities with options to view detail or create new ones. | Valentina | Simple feature |
-  | Activity Detail | Shows full activity detail with options to edit or add to a plan. | Valentina | Simple feature |
-  | Add to Plan | Attaches an activity to an existing plan and updates Firestore. | Valentina | Simple feature |
-  | My Crew | Shows groups and friends in two tabs, fetched from Firestore. | Andrea | Simple feature |
-  | Profile | Shows profile information and navigates to the edit screen. | Valentina | Simple feature |
-  | Edit Profile | Updates name and phone number. Supports photo change via camera or gallery. | Valentina | Sensor feature |
-  | Add Payment Method | Adds a reimbursement method to the user's Firestore document. | Valentina | Simple feature |
-  | Create Activity | Creates an activity with name, category, description and address in Firestore. | Valentina | Simple feature |
-  | Create Group | Creates a new group and invites members. | Andre | Simple feature |
-  | Leave a Review | Leaves a rating and message review on a past plan. | Andrea | Simple feature |
-
+| Name | Description | Person | Characteristics |
+|---|---|---|---|
+| Login | Authenticates the user via Firebase Auth. Coral background, white card, underline text fields. | Maria | Authentication feature |
+| Sign up | Creates a PlanSync account and stores the profile in Firestore. | Valentina | Authentication feature |
+| Explore page | Shows a feed of public plans and activities from Firestore. | Valentina | Simple feature |
+| Plan Detail | Shows the full detail of a plan: activity timeline, participants, cost and status. | Maria | Simple feature |
+| My Plans | Shows plans in three tabs: Upcoming, Pending Invites and Past, fetched from Firestore by user ID. | Andrea | Simple feature |
+| RSVP flow | Auto-triggers an RSVP dialog on invited plans. Logs each response to Firestore to feed the RSVP rate BQ. | Maria | BQ type 2 feature |
+| Create Plan | Creates a plan with name, date, time, visibility, activities and participant count. GPS pre-fills the location. Cost per person updates live. | Maria | Sensor feature, smart feature |
+| Invite to plan | Searches contacts and invites them individually or as a group with a confirmation dialog. | Maria | Simple feature |
+| Save plans  | Stores the app's data in Firstore for the user profiles, activities, plans, tags, friends, analytics events and the recommendations returned by the pipeline. | Maria | External API feature |
+| My Activities | Lists the user's activities with options to view detail or create new ones. | Valentina | Simple feature |
+| Activity Detail | Shows full activity detail with options to edit or add to a plan. | Valentina | Simple feature |
+| Add to Plan | Attaches an activity to an existing plan and updates Firestore. | Valentina | Simple feature |
+| My Crew | Shows groups and friends in two tabs, fetched from Firestore. | Andrea | Simple feature |
+| Profile | Shows profile information and navigates to the edit screen. | Valentina | Simple feature |
+| Edit Profile/Profile Picture | Updates user’s information in their profile. Uses the phone’s camera to change the profile picture or the user can select a photo from their library.  | Valentina | Sensor feature |
+| Add Payment Method | Adds a reimbursement method to the user's Firestore document. | Valentina | Simple feature |
+| Create Activity | Creates an activity with name, category, description and address in Firestore. | Valentina | Simple feature |
+| Recommend an activity for a plan based on liked activities | When a user is creating a plan, the app recommends them activities based on other activities that they have liked.  | Valentina | Smart Feature |
+| Recommends activities based on how close they are to them | When a user is browsing activities on the app, the activities closest to their location will appear first and it also shows them how far they are, if they agree to sharing their location.  | Valentina | Context Aware feature |
+| Places API | The app is connected to and uses the Google Places API to suggest nearby places when the user types an address, and it can autofill the activity's name, address and exact location. | Valentina | External API feature |
+| Most liked activity types | With the analytics pipeline, the app recommends public activities with tags  that match the ones the user has liked, and shows them as suggestions when the user creates a plan. | Valentina | BQ Type 2 feature |
+| Create Group | Creates a new group and invites members. | Andrea | Simple feature |
+| Leave a Review | Leaves a rating and message review on a past plan. | Andrea | Simple feature |
 
   ## 5. Ethics video
 
