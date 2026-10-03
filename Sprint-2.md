@@ -78,7 +78,9 @@
 
   #### 3.1.3 Deployment Diagram
 
-  <img width="100%" alt="PlanSync Deployment Diagram drawio" src="https://github.com/user-attachments/assets/4dc72271-0a27-4083-875c-4fb1bd2f7b59" />
+ 
+<img width=100% alt="PlanSync_Deployment_Diagram" src="https://github.com/user-attachments/assets/6bb8d97d-1d13-4b76-b95b-32ba8f511e61" />
+
 
   ### 3.2 Architectural Pattern
 
