@@ -1134,27 +1134,3 @@ val planId = UUID.randomUUID().toString()
 // The same planId goes to OfflineSyncService.createPlanOffline() and to planRepository.createPlan()
 ```
 
-## 5. Implemented features
-
-Kotlin:
-
-| Feature | Owner | Sprint | Strategies used |
-|---|---|---|---|
-| Login | Maria | 2, 3 | EC: Log In disabled offline with its own message, input kept, re-enables by itself; an existing session skips Login (Andrea's session check) |
-| Plan Detail | Maria | 2, 3 | EC: Room fallback, "never loaded" state, auto-refresh; local storage: Room; caching: LRU for profiles and Coil for avatars; multithreading: Main + IO, parallel `async` on IO, Default for cost |
-| RSVP dialog | Maria | 2, 3 | EC: RSVP queued offline with a banner, synced on reconnect, Snackbar if rejected |
-| Create Plan (GPS location, live cost per person) | Maria | 2, 3 | EC: client-side ID, queued create, offline activity picker, coordinates kept if the address can't load; local storage: DataStore draft |
-| Most popular day card (Type 4 BQ) | Maria | 3 | Pipeline: Firestore → BigQuery; local storage: `popular_days.json` fallback |
-| Invite friends to a plan | Maria | 2, 3 | EC: queued invites, banner, auto-refresh; local storage: `contacts_<uid>.json`; caching: Coil for avatars |
-| Connectivity foundation (`NetworkMonitor`, offline banner, sync error messages) | Maria | 3 | EC: shared by the whole Kotlin app; concurrency: `Channel` for sync errors |
-
-## 6. Contributions
-
-- Maria Calle's contributions (Kotlin)
-  - Implemented eventual connectivity on Login, Plan Detail, RSVP, Create Plan and Invite (`LoginViewModel`, `PlanDetailViewModel`, `CreatePlanViewModel`, `InviteViewModel` and their screens).
-  - Implemented the Room database for Plan Detail (`PlanDatabase.kt`, `PlanDao.kt`, `PlanEntity.kt`), the DataStore draft (`PlanDraftRepository.kt`) and the local files `contacts_<uid>.json` and `popular_days.json` (`InviteRepository.kt`, `InsightsRepository.kt`).
-  - Implemented the LRU profile cache with time-to-live (`UserProfileCache.kt`) and Coil caching for avatars.
-  - Implemented the multithreading in Plan Detail (`PlanDetailViewModel.kt`, `PlanRepository.kt`), the sync-on-reconnect flow in my ViewModels and the sync-error `Channel` (`OfflineSyncService.kt`).
-  - Implemented `NetworkMonitor.kt` and the offline sync for queued plans, invites and RSVPs.
-  - Implemented the Type 4 BQ (`analytics/popular_days.sql`, `InsightsRepository.kt`, the card in `CreatePlanScreen.kt`).
-  - Wrote sections 2 (Maria), 3.1.2 scenarios 2–5, 4.2, 5 (Maria's features) and 6 (Maria) of this wiki.
