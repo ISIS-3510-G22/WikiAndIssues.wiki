@@ -478,6 +478,7 @@ _files.write('group_invites_$uid.json', contents);
 Including the group data means the offline screen can display the group name without needing to fetch that group from Firestore. The cachedInvitationsForUser method reads and decodes this file when needed.
 
 *Plan Invite Suggestions*
+
 plan_repository.dart saves suggestions from the analytics result in invite_suggestions_<uid>.json:
 
 ```dart
