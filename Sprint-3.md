@@ -24,12 +24,9 @@ Utilities (/utils): Are widgets or functions that many views use and can be recy
 
 ## 2. Eventual connectivity scenarios 
 
-Flutter:
-
 ### 2.1.1 Antipatterns and Test conditions
 
 The tables in **2.1.2** will reference both the antipatterns, mentioned in chapter 10 of the book. As well as some test conditions defined below in the following table:
-
 
 | # | Condition | How to reproduce on a real phone |
 |---|---|---|
@@ -42,19 +39,53 @@ The tables in **2.1.2** will reference both the antipatterns, mentioned in chapt
 | C7 | Wi-Fi without internet | Join the hotspot of a phone with mobile data off (exercises the 8 s timeouts) |
 | C-BT | Bluetooth with no internet | Both phones in airplane mode with Bluetooth turned back on |
 
-### 3.1.2 Eventual Connectivity scenarios
+### 2.1.2 Eventual Connectivity scenarios
 
 In order to protect our app's views from loosing functionality due to a loss in connection we defined the following eventual connectivity scenarios for each one. 
+
+Flutter:
 
 | Field | Description |
 |---|---|
 | **ID** | 1. Login View |
-| **Event Description** | While in the login view of the application the user will fill out their information yet the app will loose connectivity at some point between the user filling in the text and clicking the log in button|
+| **Event Description** | While in the login view of the application the user will fill out their information yet the app will loose connectivity at some point between the user filling in the text and clicking the log in button |
 | **System response** | The application will disable the log in button and will show a message that the connection has been lost and that the user will have to wait for the connection to go back up if they want to log into PlanSync |
 | **Antipatterns avoided** | 1.1, 2, 3.1, 5.4, 5.5 |
 | **Caching + retrieving** | N/A |
 | **Storage type** | N/A |
 | **Stored data type** | N/A |
+
+Kotlin:
+
+| Field | Description |
+|---|---|
+| **ID** | 2. Create Plan View |
+| **Event Description** | The user fills in the plan creation form but loses connectivity before tapping Save. |
+| **System response** | Before launching the coroutine, the ViewModel generates a UUID for the plan on the client side. It then queues a `PendingAction.CreatePlan` in `OfflineSyncService`, clears the draft and sets `pendingSync = true` so a banner tells the user the plan will sync later. Once connectivity comes back, `OfflineSyncService.syncNow()` uploads the queued plan. |
+| **Antipatterns avoided** | 1.1, 2, 3.1, 5.4, 5.5 |
+| **Caching + retrieving** | `PlanDraftRepository` keeps the partially filled form in DataStore Preferences, so the user can leave the screen halfway and pick up where they left off. |
+| **Storage type** | DataStore Preferences and an offline action queue saved as a JSON file through `PendingActionRepository` |
+| **Stored data type** | The plan draft fields, which are name, date, hour, location, activityIds and origin, plus the serialized `CreatePlan` pending action |
+
+| Field | Description |
+|---|---|
+| **ID** | 3. Invite Friends/Groups View |
+| **Event Description** | The user opens the Invite screen with no connection and has never loaded contacts before, or taps Invite while offline. |
+| **System response** | If contacts were never cached, `neverCached = true` in the UiState shows an explicit message saying "You're offline and no contacts are cached yet" instead of a silent empty list. If the user taps Invite while offline, the invite is queued as `PendingAction.SendInvite` and the contact is marked as Invited right away in the UI. When the connection returns, `InviteViewModel` reloads the contact list automatically through `distinctUntilChanged().filter { it }`. |
+| **Antipatterns avoided** | 1.1, 2, 3.1, 5.4 |
+| **Caching + retrieving** | The ViewModel keeps the contact list in memory. The `neverCached` flag tells apart a user who is offline with nothing cached from a user who simply has no contacts. |
+| **Storage type** | Offline action queue saved as a JSON file through `PendingActionRepository` |
+| **Stored data type** | The serialized `SendInvite` pending action with the planId and contactId |
+
+| Field | Description |
+|---|---|
+| **ID** | 4. Plan Detail View |
+| **Event Description** | The user opens a plan detail page while offline. |
+| **System response** | `PlanRepository.getPlan()` forces a `Source.SERVER` Firestore fetch with an 8 second timeout on `Dispatchers.IO`. If it times out or fails, it falls back to `roomFallback()`, which reads from the local Room database. If neither source has data, `neverLoaded = true` asks the user to connect. RSVPs made offline are queued as `PendingAction.SetRsvp`. |
+| **Antipatterns avoided** | 1.1, 2, 3.1, 5.4 |
+| **Caching + retrieving** | Every successful Firestore fetch writes the plan, its activities and its participants to the `plans`, `plan_activities` and `participants` tables in Room on `Dispatchers.IO`. |
+| **Storage type** | Room, a local SQLite relational database |
+| **Stored data type** | Plan metadata, activity list and participant list |
 
 ## 4. Local storage, Catching, Multi-threading, and Concurrency strategies used throughout this sprint.
 
@@ -159,6 +190,7 @@ The reasoning for this design was to allow the local backend to maintain the exi
 
 Other than this I had to define the queries which were going to be used by the activity repository one of them being the list which uses the query above to return the list of activities of a certain tab:
 
+```dart
 Future<List<Activity>> list(String uid, ActivityList list) async {
     final db = await LocalDatabase.instance;
     final rows = await db.rawQuery(
@@ -171,6 +203,7 @@ Future<List<Activity>> list(String uid, ActivityList list) async {
       [uid, list.name],
     );
     return rows.map(_fromRow).toList();
+```
 
 In the repository itself uses this implementation in the _savedThenServer function which is an auxiliary functions to other methods of the repository:
 
@@ -199,7 +232,6 @@ As we can see this function actually uses an interesting implementation of concu
 The strategy of local files for local storage involves saving app specific files to the phone of the user that can be re-read and used as a method to record and read data. For this implementation we created a `json_file_store.dart` file with the following implementations:
 
 ```dart
-
 class JsonFileStore {
   Future<File> _file(String name) async {
     final dir = await getApplicationDocumentsDirectory();
@@ -218,8 +250,6 @@ class JsonFileStore {
     await file.writeAsString(json);
   }
 }
-
-
 ```
 
 These functions can be accessed by any repository that wants to access the service of files. Of course each repository is in charge of using the file itself differently thus each member could implement a different feature.
@@ -232,8 +262,6 @@ The code for the repository use of this strategy is shown below:
 
 ```dart
 String _meFile(String uid) => 'me_$uid.json';
-
-
 
   Future<User?> _readMe(String uid) async {
     final text = await _files.read(_meFile(uid));
@@ -266,7 +294,6 @@ String _meFile(String uid) => 'me_$uid.json';
   }
 ```
 
-
 First the `currentUser()` function asks for online connectivity which when it fails will fallback to the `readMe()` function which will decode the json that comes from reading the user's current file. Should no file exist then the function will throw and the repository will return an error which the VM can notify the view as the fact that the user must connect to see their profile. 
 
 ### 4.1.2 Caching
@@ -275,7 +302,7 @@ First the `currentUser()` function asks for online connectivity which when it fa
 
 The LRU was used as a means to cache different data in PlanSync. As flutter has no specific implementation of the LRU and also the fact that we as a team wanted to earn the maximum amount of points for this implementation we each implemented a version of the cache as a **Class** object which owns an _entries LinkedHashMap (flutter's representation of a map) object to represent the queue. The object will basically have two functions which are **put** and **get** which each team member implemented for their views' own necesities, as well as define other tailored parameters (eviction rules, size, etc) for their own cache functionality.
 
-- Tomas: Place Search Cache
+- Tomas - Place Search Cache
 
 When creating or editing an activity the user is able to connect to the GEOAPIFY API to search for a specific address they might to input into the system. More over when using this system by default the app is able to enrich the activity location with coordinates to do all sorts of stuff. The problem with this connection however is the fact that it needs an internet connection to work. The LRU solves this necessity by storing the last 20 results that GEOAPI gave the app while online and stores them so that if the connection when off while editing the app it is highly likely that the user is still goin to be able to fill the address with the GEOAPIFY details.
 
@@ -327,8 +354,7 @@ In the repository itself the search now first involves the LRU and then should t
   }
 ```
 
-
-- Anais: User Profile Cache
+- Anais - User Profile Cache
 
 When a screen needs a user’s profile (a name, a photo, a crew member in a list), UserRepository would normally have to read the user’s document from Firestore every time. To avoid that, and to keep profiles visible when the connection drops, the repository keeps an LRU cache of the last 50 user profiles it has seen. Each entry also expires after 10 minutes, so the app doesn’t keep showing outdated data for long while online.
 
@@ -364,6 +390,7 @@ class UserCache {
   }
 }
 ```
+
 The _entries object is a regular Dart map, which keeps insertion order, so the first key is always the least recently used entry and the last key is the most recently used. Both get and put remove the entry and insert it again, which moves it to the end of the map. When put pushes the cache over its capacity of 50, the first key is removed, so the user who has gone the longest without being read or saved is the one that disappears. Unlike the place search cache, which evicts several entries at once, this one evicts exactly one at a time.
 
 What makes this cache different is the time-to-live. Each entry is wrapped in a _CachedUser that stores the user together with the moment it was saved. When get finds an entry older than 10 minutes it returns null, which tells the caller to fetch a fresh copy. The allowStale flag skips that age check, and an expired entry is not deleted when it is read, which is what makes the offline fallback possible.
@@ -398,10 +425,10 @@ Future<User?> getUser(String id) async {
   }
 }
 ```
+
 The allowStale: !online argument is the key line. While online, an expired profile is refetched; while offline, there is nothing to refetch from, so showing a slightly old profile is better than showing nothing.
 
 Finally, when a profile or photo is updated, the cached copy would be wrong, so those methods call invalidate before writing to Firestore. The next getUser for that user is then a cache miss and loads the updated data. Methods like createUser, saveProfile and currentUser instead call put directly so the new data is available immediately.
-
 
 #### 4.1.1.3
 
@@ -411,7 +438,7 @@ When it comes to flutter it is a bit complicated to use multithreading in the us
 
 1. Isolate: This method allows flutter to create a separate process from the main application to work on a specific task. This is useful when flutter might need to leave a heavy background process running while also allowing the user to proceed with their use of the app.
 
-Tomas - Plans file reading isolation 
+- Tomas - Plans file reading isolation 
 
 The local storage strategy used to locally store the plans of the user was of files. However, unlike the files for the user's information, these files have much more information and are generally bigger than the user files I talked about before. For this reason I decided to implement a method in the `plan_repository` which decodes the file for the plans isolated from the main thread. 
 
@@ -439,7 +466,6 @@ Stream<List<Plan>> plansForUser(String uid) async* {
           return plans;
         });
   }
-
 ```
 
 what's important for this strategy is the first two lines which attempt to read the file because of a **Cache first network second** strategy. The second line will call the `_readPlans()` function which looks like this:
@@ -454,7 +480,6 @@ what's important for this strategy is the first two lines which attempt to read 
       return null;
     }
   }
-
 ```
 
 In the try block the function will await an Isolate process which runs the function `decodePlans()` which looks like this:
@@ -478,7 +503,6 @@ In the project there are two ways we handled Futures (which are dart's represent
 
 The repository uses the async/await strategy when asked to give the plans of a certain user. The function is the one I showed previously in the Isolate example:
 
-
 ```dart
 Stream<List<Plan>> plansForUser(String uid) async* {
     final file = _plansFile(uid);
@@ -499,15 +523,13 @@ Stream<List<Plan>> plansForUser(String uid) async* {
           return plans;
         });
   }
-
 ```
 
 What it's important for this example however happens after a file is already decoded. The first clues that show that is is a process that is happening asynchronously is the contract itself. The function is going to return a Stream which is is just a many futures over a period of time. Due to the fact that it isn't just one future returning I needed to use async* which basically says to the caller "Expect one or many futures over this connection". After the contract the function does a **Cache then network** strategy by first decoding the local file and **yielding** the result. The concept of **yielding** is the function saying "I am returning this but I am not done" since in this case the connection will remain open after the offline data for if the app has connection the following yield* will return the actual firestore stream that has a connection to the actual firebase collection.
 
 A simple analogy is as if the plans viewmodel created a funnel between themselves and the repository expecting some data over time and will keep it open until the VM itself disposes it. If the repository finds local data it will send through the funnel (yield) the first piece of data which is the offline plans saved on the phone. Later if the phone has connection the funnel will send data for as long as firestore notifies (yield*) or until the funnel itself is closed.
 
-
-2. Handlers:  Handlers in flutter are in practice doing something similar to async await however they are used more like promises in JavaScript with the .then() and .catchError() callers that make them more useful in scenarios where the Future data needs to be handled immediately for the return or there is much less asynchronous calls in the functions.
+2. Handlers: Handlers in flutter are in practice doing something similar to async await however they are used more like promises in JavaScript with the .then() and .catchError() callers that make them more useful in scenarios where the Future data needs to be handled immediately for the return or there is much less asynchronous calls in the functions.
 
 - Tomas - Like an activity
 
@@ -544,6 +566,213 @@ Future<bool> toggleLike() {
           return false;
         });
   }
-
 ```
 
+Kotlin:
+
+### 4.2.1 Local Storage
+
+#### 4.2.1.1 Local Relational Database with Room
+
+- Maria - Plan Detail through Room
+
+I used Room 2.7.1 with KSP as a local relational database so Plan Detail data is available offline. The schema has three tables.
+
+| Table | Contents |
+|---|---|
+| `plans` | Plan id, title, date, cost per person, status and category |
+| `plan_activities` | Activities that belong to a plan, linked through `planId` |
+| `participants` | Participants of a plan, linked through `planId` |
+
+The DAO defines upsert and delete operations, so a fresh Firestore fetch replaces the stale cached version in one go.
+
+```kotlin
+@Dao
+interface PlanDao {
+    @Query("SELECT * FROM plans WHERE id = :planId")
+    suspend fun getPlan(planId: String): PlanEntity?
+
+    @Query("SELECT * FROM plan_activities WHERE planId = :planId")
+    suspend fun getActivities(planId: String): List<PlanActivityEntity>
+
+    @Upsert
+    suspend fun upsertPlan(plan: PlanEntity)
+
+    @Upsert
+    suspend fun upsertActivities(activities: List<PlanActivityEntity>)
+
+    @Query("DELETE FROM plan_activities WHERE planId = :planId")
+    suspend fun deleteActivities(planId: String)
+}
+```
+
+`PlanRepository.getPlan()` follows a write-through strategy. After every successful Firestore fetch it updates Room, and whenever Firestore can't be reached it calls `roomFallback()` without the user noticing anything.
+
+```kotlin
+// After a successful Firestore fetch, write to Room on the IO thread
+planDao?.let { dao ->
+    withContext(Dispatchers.IO) {
+        dao.upsertPlan(plan.toEntity())
+        dao.deleteActivities(planDoc.id)
+        dao.upsertActivities(activities.map { it.toEntity(planDoc.id) })
+        dao.deleteParticipants(planDoc.id)
+        dao.upsertParticipants(participants.map { it.toEntity(planDoc.id) })
+    }
+}
+```
+
+#### 4.2.1.2 DataStore Preferences for Plan Drafts
+
+- Maria - Create Plan draft
+
+`PlanDraftRepository` uses Jetpack DataStore Preferences to keep the Create Plan form between sessions. Every field change calls `saveDraft()`, so the user never loses a half-filled form after leaving the screen or getting interrupted.
+
+```kotlin
+suspend fun save(draft: Draft) {
+    store.edit { prefs ->
+        prefs[KEY_NAME]         = draft.planName
+        prefs[KEY_DATE]         = draft.selectedDateMillis ?: -1L
+        prefs[KEY_HOUR]         = draft.selectedHour
+        prefs[KEY_MINUTE]       = draft.selectedMinute
+        prefs[KEY_LOCATION]     = draft.locationText
+        prefs[KEY_COUNT]        = draft.participantCount
+        prefs[KEY_PUBLIC]       = draft.isPublic
+        prefs[KEY_ACTIVITY_IDS] = draft.selectedActivityIds.joinToString(",")
+        prefs[KEY_ORIGIN]       = draft.origin.orEmpty()
+        prefs[KEY_SOURCE_ID]    = draft.sourceId.orEmpty()
+    }
+}
+```
+
+When the screen opens, `CreatePlanViewModel` calls `loadDraft()`. This restores every field and matches the saved activity IDs against the live activity list, so the activities the user had picked still show as selected after the list reloads from Firestore.
+
+#### 4.2.1.3 Local JSON File for the Insights Cache
+
+- Maria - Most popular day insight
+
+`InsightsRepository` reads the `insights/popular_days` document from Firestore and writes the sorted result to `popular_days.json` on the device. If the read fails because the phone is offline or the request times out, it reads from that file instead. This feeds the "Most popular day" card in the Create Plan screen without needing a live connection.
+
+```kotlin
+suspend fun getPopularDays(): List<PopularDay> {
+    return try {
+        val doc = db.collection("insights").document("popular_days").get().await()
+        if (!doc.exists()) return readFromCache()
+        val raw = (doc.get("days") as? Map<*, *>) ?: return readFromCache()
+        val days = raw.mapNotNull { (k, v) ->
+            val day = k as? String ?: return@mapNotNull null
+            val count = (v as? Number)?.toInt() ?: return@mapNotNull null
+            PopularDay(day, count)
+        }.sortedByDescending { it.count }
+        writeToCache(days)
+        days
+    } catch (_: Exception) {
+        readFromCache()
+    }
+}
+```
+
+### 4.2.2 Caching
+
+#### 4.2.2.1 LRU Cache for User Profiles
+
+- Maria - Participant profiles in Plan Detail
+
+I implemented `UserProfileCache` with Android's `android.util.LruCache` to cache the participant profiles fetched from Firestore. The cache holds up to 200 entries, and on top of the usual size-based LRU eviction I added a time-based eviction. Entries older than 10 minutes count as stale and force a fresh Firestore fetch.
+
+```kotlin
+object UserProfileCache {
+    private const val TTL_MS = 10 * 60 * 1000L
+
+    private val cache = object : LruCache<String, Pair<Participant, Long>>(200) {
+        override fun sizeOf(key: String, value: Pair<Participant, Long>) = 1
+    }
+
+    fun put(uid: String, participant: Participant) {
+        cache.put(uid, Pair(participant, System.currentTimeMillis()))
+    }
+
+    fun get(uid: String): Participant? {
+        val entry = cache.get(uid) ?: return null
+        if (System.currentTimeMillis() - entry.second > TTL_MS) {
+            cache.remove(uid)
+            return null
+        }
+        return entry.first
+    }
+}
+```
+
+In `PlanRepository.fetchGoingParticipants()`, a cache hit skips the Firestore round-trip completely. Only the UIDs that miss the cache are batched into a Firestore `whereIn` query.
+
+```kotlin
+goingIds.forEach { uid ->
+    val cached = UserProfileCache.get(uid)
+    if (cached != null) participants.add(cached) else uncachedIds.add(uid)
+}
+// Only uncachedIds hit Firestore
+```
+
+#### 4.2.2.2 Two-Level Image Cache with Coil
+
+- Maria - Contact and participant avatars
+
+Contact and participant avatars use Coil's `AsyncImage` with both the memory and disk cache keys set to the user's ID. This gives a two-level cache that checks RAM first, then disk, then the network, so avatars load instantly when the user comes back to a screen and still survive the app being killed.
+
+```kotlin
+AsyncImage(
+    model = ImageRequest.Builder(LocalContext.current)
+        .data(contact.photoUrl)
+        .memoryCacheKey(contact.id)
+        .diskCacheKey(contact.id)
+        .crossfade(true)
+        .build(),
+    contentScale = ContentScale.Crop,
+    modifier = Modifier.fillMaxSize()
+)
+```
+
+### 4.2.3 Multithreading
+
+- Maria - Plan Detail loading
+
+I used Kotlin coroutine dispatchers to send each kind of work to the thread pool that fits it.
+
+1. `Dispatchers.IO` handles all Room reads and writes and all Firestore fetches, through `withContext(Dispatchers.IO)` in `PlanDetailViewModel.loadPlan()` and in every `PlanRepository` database operation. This keeps blocking I/O off the Main thread.
+2. `Dispatchers.Default` handles the CPU-bound cost aggregation in `PlanRepository.getPlan()`, which sums the activity prices and divides them by the number of participants.
+3. The activities of a plan are fetched in parallel with `async` and `awaitAll`. Instead of waiting for n round-trips one after the other, the screen waits roughly as long as the slowest single fetch.
+
+```kotlin
+val activities = coroutineScope {
+    activityIds.map { actId ->
+        async(Dispatchers.IO) { fetchActivity(actId) }
+    }.awaitAll()
+}.filterNotNull()
+```
+
+### 4.2.4 Concurrency
+
+1. StateFlow and collectAsStateWithLifecycle as the Observer pattern. Every ViewModel exposes a single `uiState: StateFlow<UiState>` that the Composable collects with `collectAsStateWithLifecycle()`. This way the UI only reacts to state changes while its lifecycle is at least STARTED, which avoids updating composables that are off screen and prevents memory leaks.
+
+```kotlin
+val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+```
+
+2. Auto-refresh on reconnect. Both `InviteViewModel` and `CreatePlanViewModel` listen to `NetworkMonitor.isOnline` with `distinctUntilChanged().filter { it }`, so data only reloads on the switch from offline to online and there are no redundant fetches.
+
+```kotlin
+viewModelScope.launch {
+    networkMonitor.isOnline
+        .distinctUntilChanged()
+        .filter { it }
+        .collect { currentPlanId?.let { id -> loadContacts(id) } }
+}
+```
+
+`distinctUntilChanged()` makes the flow emit only when connectivity actually changes, and `filter { it }` drops the offline events so the block only runs when the phone comes back online.
+
+3. Idempotent offline writes. `CreatePlanViewModel` generates the `planId` as a UUID before launching the save coroutine. The same ID is used whether the write goes through right away or gets queued for later, so replaying the queued action can never create a duplicate plan.
+
+```kotlin
+val planId = UUID.randomUUID().toString()
+// planId passed to both OfflineSyncService.createPlanOffline() and planRepository.createPlan()
+```
