@@ -264,6 +264,100 @@ Stream<List<Activity>> _savedThenServer(
 
 As we can see this function actually uses an interesting implementation of concurrency which is discussed in the section **4.1.4**
 
+- Anais - Crew through local relational database
+
+The crew schema has three main tables:
+- people stores person details, with id as the primary key.
+- crew_groups stores group details, also keyed by id.
+- group_members links people to groups. Its composite primary key prevents duplicate rows for the same person and group. Its status distinguishes actual members from invitees.
+
+```SQL
+CREATE TABLE group_members (
+  groupId TEXT NOT NULL REFERENCES crew_groups(id),
+  userId TEXT NOT NULL REFERENCES people(id),
+  status TEXT NOT NULL CHECK (status IN ('member', 'invited')),
+  PRIMARY KEY (groupId, userId)
+)
+```
+
+This relationship lets the app query group membership without copying a full person or group into each membership row.
+
+In crew_local_store.dart, friends() reads only rows marked as friends:
+
+```dart
+final rows = await db.query(
+  'people',
+  where: 'is_friend = 1',
+  orderBy: 'name COLLATE NOCASE, lastName COLLATE NOCASE',
+);
+```
+
+When saving the friend list, the store uses a transaction: it clears the prior friend flags, writes the new friend details, then marks that a result has been saved. The transaction keeps these related updates together.
+
+```dart
+await db.transaction((txn) async {
+  await txn.update('people', {
+    'is_friend': 0,
+    'email': null,
+    'phone': null,
+    'methods': null,
+  });
+
+  for (final friend in friends) {
+    await _saveUser(
+      txn,
+      friend,
+      isFriend: true,
+      includePrivateFields: true,
+    );
+  }
+
+  await txn.insert('crew_cache_state', {
+    'cacheKey': 'friends_saved',
+    'value': 1,
+  }, conflictAlgorithm: ConflictAlgorithm.replace);
+});
+```
+
+_saveUser stores email, phone, and reimbursement methods only when includePrivateFields is true. This is how the directory can keep basic profile details while contact details are kept for friends.
+
+
+saveGroups() writes group records and their membership rows in a transaction. Membership rows use status = 'member'; invited users are stored separately with status = 'invited'.
+
+```dart
+await txn.insert('group_members', {
+  'groupId': group.id,
+  'userId': userId,
+  'status': 'member',
+}, conflictAlgorithm: ConflictAlgorithm.replace);
+```
+
+The groups() query joins the group and membership tables, returning only groups where the user is an accepted member:
+
+```SQL
+SELECT DISTINCT g.id, g.name, g.description
+FROM crew_groups AS g
+INNER JOIN group_members AS gm ON gm.groupId = g.id
+WHERE gm.status = 'member'
+ORDER BY g.name COLLATE NOCASE
+```
+
+This is a good example of why the data is relational: the app can combine the group and membership records using a SQL join.
+
+memberCounts() groups membership rows by group ID and counts only accepted members. Invited users do not inflate the count.
+
+```SQL
+SELECT groupId, COUNT(*) AS memberCount
+FROM group_members
+WHERE status = 'member'
+GROUP BY groupId
+```
+
+This lets the app calculate all saved counts in one local query rather than making a separate server count request for each group.
+
+crew_cache_state records whether a friends or groups result has been saved. That lets the UI distinguish “the saved list is empty” from “this device has never loaded the list,” which supports the different empty and connection-required messages.
+
+
 #### 4.1.1.2 Local Files
 
 The strategy of local files for local storage involves saving app specific files to the phone of the user that can be re-read and used as a method to record and read data. For this implementation we created a `json_file_store.dart` file with the following implementations:
