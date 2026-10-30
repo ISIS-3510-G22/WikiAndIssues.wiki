@@ -22,11 +22,11 @@ Views (/views): These are going to be Flutter widgets that serve as the UI the u
 
 Utilities (/utils): Are widgets or functions that many views use and can be recycled and unified for less repetitive code.
 
-## 2. Eventual connectivity scenarios 
+## 3. Eventual connectivity scenarios 
 
-### 2.1.1 Antipatterns and Test conditions
+### 3.1.1 Antipatterns and Test conditions
 
-The tables in **2.1.2** will reference both the antipatterns, mentioned in chapter 10 of the book. As well as some test conditions defined below in the following table:
+The tables in **3.1.2** will reference both the antipatterns, mentioned in chapter 10 of the book. As well as some test conditions defined below in the following table:
 
 | # | Condition | How to reproduce on a real phone |
 |---|---|---|
@@ -39,7 +39,7 @@ The tables in **2.1.2** will reference both the antipatterns, mentioned in chapt
 | C7 | Wi-Fi without internet | Join the hotspot of a phone with mobile data off (exercises the 8 s timeouts) |
 | C-BT | Bluetooth with no internet | Both phones in airplane mode with Bluetooth turned back on |
 
-### 2.1.2 Eventual Connectivity scenarios
+### 3.1.2 Eventual Connectivity scenarios
 
 In order to protect our app's views from loosing functionality due to a loss in connection we defined the following eventual connectivity scenarios for each one. 
 
