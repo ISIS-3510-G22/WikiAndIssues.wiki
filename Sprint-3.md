@@ -69,8 +69,55 @@ The LRU was used as a means to cache different data in PlanSync. As flutter has 
 
 - Tomas: Place Search Cache
 
-<img width="693" height="657" alt="image" src="https://github.com/user-attachments/assets/0400b9c8-4b24-4484-aff8-31aba98294ec" />
+When creating or editing an activity the user is able to connect to the GEOAPIFY API to search for a specific address they might to input into the system. More over when using this system by default the app is able to enrich the activity location with coordinates to do all sorts of stuff. The problem with this connection however is the fact that it needs an internet connection to work. The LRU solves this necessity by storing the last 20 results that GEOAPI gave the app while online and stores them so that if the connection when off while editing the app it is highly likely that the user is still goin to be able to fill the address with the GEOAPIFY details.
 
+The LRU object looks like this:
+
+```dart
+import 'package:plansync/model/models/place.dart';
+
+class PlaceSearchCache {
+  static const capacity = 20;
+  static const evictionWindow = 5;
+
+  final _entries = <String, List<Place>>{};
+
+  List<Place>? get(String query) {
+    final places = _entries.remove(query);
+    if (places != null) _entries[query] = places;
+    return places;
+  }
+
+  void put(String query, List<Place> places) {
+    _entries.remove(query);
+    _entries[query] = places;
+    if (_entries.length > capacity) {
+      final oldest = _entries.keys.take(evictionWindow).toList();
+      for (final key in oldest) {
+        _entries.remove(key);
+      }
+    }
+  }
+}
+```
+
+The _entries object itself is the same as explained above and the customization has a capacity of 20 which means it can store at most 20 results at a time and should the queue be full as seen in like **19** the eviction window will take the 5 oldest entries and replace them with new ones.
+
+The way the map itself works to get the cache data as seen in the **get()** function is tot ask for the query itself. So a query of "El Corral" might bring 10 possible "El Corral" restaurants and they will become the cached suggestions.
+
+In the repository itself the search now first involves the LRU and then should the phone be online asks queries the API itself and the cycle continues:
+
+```dart
+ Future<List<Place>> search(String query) async {
+    final key = query.trim().toLowerCase();
+    final cached = _cache.get(key);
+    if (cached != null) return cached;
+    _connectivity.ensureOnline();
+    final places = await _fetch(key).timeout(const Duration(seconds: 8));
+    _cache.put(key, places);
+    return places;
+  }
+```
 
 #### 4.1.1.2
 
