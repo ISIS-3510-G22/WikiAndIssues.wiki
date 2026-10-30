@@ -269,7 +269,7 @@ String _meFile(String uid) => 'me_$uid.json';
 
 First the `currentUser()` function asks for online connectivity which when it fails will fallback to the `readMe()` function which will decode the json that comes from reading the user's current file. Should no file exist then the function will throw and the repository will return an error which the VM can notify the view as the fact that the user must connect to see their profile. 
 
-### 4.1.2 Catching
+### 4.1.2 Caching
 
 #### 4.1.2.1 Least Recently Used cache (LRU)
 
@@ -326,6 +326,82 @@ In the repository itself the search now first involves the LRU and then should t
     return places;
   }
 ```
+
+
+- Anais: User Profile Cache
+
+When a screen needs a user’s profile (a name, a photo, a crew member in a list), UserRepository would normally have to read the user’s document from Firestore every time. To avoid that, and to keep profiles visible when the connection drops, the repository keeps an LRU cache of the last 50 user profiles it has seen. Each entry also expires after 10 minutes, so the app doesn’t keep showing outdated data for long while online.
+
+The LRU object looks like this:
+
+```dart
+class UserCache {
+  UserCache({
+    this.capacity = 50,
+    this.timeToLive = const Duration(minutes: 10),
+  });
+
+  final int capacity;
+  final Duration timeToLive;
+  final _entries = <String, _CachedUser>{};
+
+  User? get(String id, {bool allowStale = false}) {
+    final entry = _entries.remove(id);
+    if (entry == null) return null;
+    _entries[id] = entry;
+    if (!allowStale && DateTime.now().difference(entry.savedAt) >= timeToLive) {
+      return null;
+    }
+    return entry.user;
+  }
+
+  void put(User user) {
+    _entries.remove(user.id);
+    _entries[user.id] = _CachedUser(user, DateTime.now());
+    while (_entries.length > capacity) {
+      _entries.remove(_entries.keys.first);
+    }
+  }
+}
+```
+The _entries object is a regular Dart map, which keeps insertion order, so the first key is always the least recently used entry and the last key is the most recently used. Both get and put remove the entry and insert it again, which moves it to the end of the map. When put pushes the cache over its capacity of 50, the first key is removed, so the user who has gone the longest without being read or saved is the one that disappears. Unlike the place search cache, which evicts several entries at once, this one evicts exactly one at a time.
+
+What makes this cache different is the time-to-live. Each entry is wrapped in a _CachedUser that stores the user together with the moment it was saved. When get finds an entry older than 10 minutes it returns null, which tells the caller to fetch a fresh copy. The allowStale flag skips that age check, and an expired entry is not deleted when it is read, which is what makes the offline fallback possible.
+
+The repository’s getUser is where the cache and the network come together. It first asks the LRU, allowing stale entries only when the phone is offline. If it finds something it returns it right away. If the phone is offline and nothing is cached it returns null. Otherwise it queries Firestore, stores the result with put and returns it. If the document no longer exists, the cached entry is removed. If the connection drops mid-request, it falls back to the stale entry, and any other error is rethrown.
+
+```dart
+Future<User?> getUser(String id) async {
+  final online = _connectivity.isOnline;
+  final cached = _userCache.get(id, allowStale: !online);
+  if (cached != null) return cached;
+  if (!online) return null;
+
+  try {
+    _connectivity.ensureOnline();
+    final doc = await _users
+        .doc(id)
+        .get(const GetOptions(source: Source.server))
+        .timeout(const Duration(seconds: 8));
+    if (!doc.exists) {
+      _userCache.invalidate(id);
+      return null;
+    }
+    final user = _getUserFromDoc(id, doc.data()!);
+    _userCache.put(user);
+    return user;
+  } catch (_) {
+    if (!_connectivity.isOnline) {
+      return _userCache.get(id, allowStale: true);
+    }
+    rethrow;
+  }
+}
+```
+The allowStale: !online argument is the key line. While online, an expired profile is refetched; while offline, there is nothing to refetch from, so showing a slightly old profile is better than showing nothing.
+
+Finally, when a profile or photo is updated, the cached copy would be wrong, so those methods call invalidate before writing to Firestore. The next getUser for that user is then a cache miss and loads the updated data. Methods like createUser, saveProfile and currentUser instead call put directly so the new data is available immediately.
+
 
 #### 4.1.1.3
 
