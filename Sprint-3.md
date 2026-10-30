@@ -70,12 +70,204 @@ For local storage we used various strategies that helped solve different feature
 
 PlanSync used a local relational database for doing local storage of certain data used in the app such as activities, .... . The initialization of the local storage db took place in the `local_database.dart` file where the tables of the database where instantiated. The reason we made this a single shared file was so that the app didn't have to use multiple instances of the db singleton and the shared logic stayed in a single file. As the name of the strategy states this is basically a second backend for the application in where there is stored data and the repositories can access them through the local_store repositories instead of the usual firebase backend when needed.
 
-1. Tomas - Activities through local relational database
+- Tomas - Activities through local relational database
 
-In order to protect the features relating to activities with a local db the following tables were created 
+In order to protect the features relating to activities with a local db the following tables were created:
+
+```mermaid
+erDiagram
+    activities ||--o{ activity_lists : "activityId"
+    activities {
+        TEXT id PK
+        TEXT ownerId
+        TEXT name
+        TEXT address
+        REAL expectedPrice
+        TEXT notes
+        TEXT tags "JSON list"
+        TEXT visibility "private | public"
+        TEXT likedBy "JSON list"
+        TEXT photoUrl "nullable"
+        REAL lat "nullable"
+        REAL lng "nullable"
+    }
+    activity_lists {
+        TEXT uid PK
+        TEXT list PK "owned | liked | recommended"
+        TEXT activityId PK, FK
+        INTEGER position
+    }
+```
+
+**`activities`**
+
+| Column | Type | Constraint |
+|---|---|---|
+| `id` | TEXT | PRIMARY KEY |
+| `ownerId` | TEXT | NOT NULL |
+| `name` | TEXT | NOT NULL |
+| `address` | TEXT | NOT NULL |
+| `expectedPrice` | REAL | NOT NULL |
+| `notes` | TEXT | NOT NULL |
+| `tags` | TEXT | NOT NULL (JSON-encoded `List<String>`) |
+| `visibility` | TEXT | NOT NULL (`private` / `public`) |
+| `likedBy` | TEXT | NOT NULL (JSON-encoded `List<String>`) |
+| `photoUrl` | TEXT | nullable |
+| `lat` | REAL | nullable |
+| `lng` | REAL | nullable |
+
+**`activity_lists`**
+
+| Column | Type | Constraint |
+|---|---|---|
+| `uid` | TEXT | NOT NULL, PK |
+| `list` | TEXT | NOT NULL, PK (`owned` / `liked` / `recommended`) |
+| `activityId` | TEXT | NOT NULL, PK, REFERENCES `activities(id)` |
+| `position` | INTEGER | NOT NULL |
+
+#### Example
+
+`activities`
+
+| id | ownerId | name | expectedPrice | tags | visibility | likedBy |
+|---|---|---|---|---|---|---|
+| `a1` | `u_tomas` | Picnic in Simón Bolívar | 0 | `["outdoors","free"]` | public | `["u_tomas"]` |
+| `a2` | `u_anais` | Andrés Carne de Res | 120000 | `["food","night"]` | public | `["u_tomas","u_amelia"]` |
+| `a3` | `u_amelia` | Monserrate hike | 30000 | `["outdoors"]` | public | `[]` |
+
+`activity_lists`
+
+| uid | list | activityId | position |
+|---|---|---|---|
+| `u_tomas` | owned | `a1` | 0 |
+| `u_tomas` | liked | `a1` | 0 |
+| `u_tomas` | liked | `a2` | 1 |
+| `u_tomas` | recommended | `a3` | 0 |
+
+Reading the **Liked** tab:
+
+```sql
+SELECT a.* FROM activities a
+JOIN activity_lists l ON l.activityId = a.id
+WHERE l.uid = 'u_tomas' AND l.list = 'liked'
+ORDER BY l.position
+```
+
+→ `a1` (Picnic in Simón Bolívar), `a2` (Andrés Carne de Res)
+
+The reasoning for this design was to allow the local backend to maintain the existing relationship of the activities as they can be (liked, private, or recommended) while simplifying the need to make query of filtering a single table to diferentiate the three tabs and thus a second auxiliary table activities_list was used.
+
+Other than this I had to define the queries which were going to be used by the activity repository one of them being the list which uses the query above to return the list of activities of a certain tab:
+
+Future<List<Activity>> list(String uid, ActivityList list) async {
+    final db = await LocalDatabase.instance;
+    final rows = await db.rawQuery(
+      '''
+      SELECT a.* FROM activities a
+      JOIN activity_lists l ON l.activityId = a.id
+      WHERE l.uid = ? AND l.list = ?
+      ORDER BY l.position
+      ''',
+      [uid, list.name],
+    );
+    return rows.map(_fromRow).toList();
+
+In the repository itself uses this implementation in the _savedThenServer function which is an auxiliary functions to other methods of the repository:
+
+```dart
+Stream<List<Activity>> _savedThenServer(
+    String uid,
+    ActivityList list,
+    Query<Map<String, dynamic>> query,
+  ) async* {
+    yield await _local.list(uid, list);
+    yield* query
+        .snapshots(includeMetadataChanges: true)
+        .where((snapshot) => !snapshot.metadata.isFromCache)
+        .asyncMap((snapshot) async {
+          final activities = snapshot.docs.map(_fromDoc).toList();
+          await _local.saveList(uid, list, activities);
+          return activities;
+        });
+  }
+```
+
+As we can see this function actually uses an interesting implementation of concurrency which is discussed in the section **4.1.4**
+
+#### 4.1.1.2 Local Files
+
+The strategy of local files for local storage involves saving app specific files to the phone of the user that can be re-read and used as a method to record and read data. For this implementation we created a `json_file_store.dart` file with the following implementations:
+
+```dart
+
+class JsonFileStore {
+  Future<File> _file(String name) async {
+    final dir = await getApplicationDocumentsDirectory();
+    return File(join(dir.path, name));
+  }
+
+  Future<String?> read(String name) async {
+    final file = await _file(name);
+    if (!await file.exists()) return null;
+    return file.readAsString();
+  }
+
+  Future<void> write(String name, String json) async {
+    final file = await _file(name);
+    await file.parent.create(recursive: true);
+    await file.writeAsString(json);
+  }
+}
+
+
+```
+
+These functions can be accessed by any repository that wants to access the service of files. Of course each repository is in charge of using the file itself differently thus each member could implement a different feature.
+
+- Tomas - Saved user profile with a local file.
+
+The profile of the user is saved offline in a file of the form `me_<uid>.json` where the **uid** simply represents the user id that the user has in the online backend thus making each file unique should two users use the same phone. The file itself contains the JSON representation of the user's dart model which is then the same as the firestore database representation. This file is quite simple as it can actually store the full object since the user doesn't have much information.
+
+The code for the repository use of this strategy is shown below:
+
+```dart
+String _meFile(String uid) => 'me_$uid.json';
 
 
 
+  Future<User?> _readMe(String uid) async {
+    final text = await _files.read(_meFile(uid));
+    if (text == null) return null;
+    try {
+      return User.fromJson(jsonDecode(text) as Map<String, dynamic>);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<User?> currentUser(String uid) async {
+    try {
+      _connectivity.ensureOnline();
+      final doc = await _users
+          .doc(uid)
+          .get(const GetOptions(source: Source.server))
+          .timeout(const Duration(seconds: 8));
+      if (!doc.exists) return null;
+      final user = _getUserFromDoc(uid, doc.data()!);
+      _userCache.put(user);
+      await _saveLocal(user);
+      return user;
+    } catch (_) {
+      final saved = await _readMe(uid);
+      if (saved == null) rethrow;
+      _userCache.put(saved);
+      return saved;
+    }
+  }
+```
+
+
+First the `currentUser()` function asks for online connectivity which when it fails will fallback to the `readMe()` function which will decode the json that comes from reading the user's current file. Should no file exist then the function will throw and the repository will return an error which the VM can notify the view as the fact that the user must connect to see their profile. 
 
 ### 4.1.2 Catching
 
@@ -145,10 +337,137 @@ When it comes to flutter it is a bit complicated to use multithreading in the us
 
 Tomas - Plans file reading isolation 
 
+The local storage strategy used to locally store the plans of the user was of files. However, unlike the files for the user's information, these files have much more information and are generally bigger than the user files I talked about before. For this reason I decided to implement a method in the `plan_repository` which decodes the file for the plans isolated from the main thread. 
+
+The full pipeline works as follows:
+
+The plans VM asks the repository for the plans of the user via the `plansForUserMethod`
+
+```dart
+Stream<List<Plan>> plansForUser(String uid) async* {
+    final file = _plansFile(uid);
+    final saved = await _readPlans(file);
+    if (saved != null) yield saved;
+    yield* _plans
+        .where('participantsIds', arrayContains: uid)
+        .snapshots(includeMetadataChanges: true)
+        .where((snapshot) => !snapshot.metadata.isFromCache)
+        .asyncMap((snapshot) async {
+          final plans = snapshot.docs
+              .map((d) => _fromData(d.id, d.data()))
+              .toList();
+          await _files.write(
+            file,
+            jsonEncode([for (final p in plans) p.toJson()]),
+          );
+          return plans;
+        });
+  }
+
+```
+
+what's important for this strategy is the first two lines which attempt to read the file because of a **Cache first network second** strategy. The second line will call the `_readPlans()` function which looks like this:
+
+```dart
+ Future<List<Plan>?> _readPlans(String name) async {
+    final text = await _files.read(name);
+    if (text == null) return null;
+    try {
+      return await Isolate.run(() => decodePlans(text));
+    } catch (_) {
+      return null;
+    }
+  }
+
+```
+
+In the try block the function will await an Isolate process which runs the function `decodePlans()` which looks like this:
+
+```dart
+List<Plan> decodePlans(String text) => [
+  for (final p in jsonDecode(text) as List)
+    Plan.fromJson(p as Map<String, dynamic>),
+];
+```
+
+The reason that the function `decodePlans()` created and sent on it's own is because if we tried to call the Isolate over the function `readPlans` then dart will send the context of that function which includes the firebase instance which would result in an error. In this case however, only the decoding itself is sent into the Isolate which 'isolates' the CPU heavy decoding process into it's own thread. After the process is done the pipeline goes backwards until the repository is ready to send the information out.
+
 ### 4.1.4 Concurrency
 
-The two ways we handeled Futures (which are dart's representation of a variable or data that is yet to come) are
+In the project there are two ways we handled Futures (which are dart's representation of a variable or data that is yet to come)
 
-1. Async/Await: These reserved words tell dart that the process that is happening within an **Async** function is going to happen asynchronously and that it can continue with other tasks of the app while this one finished. The **await** reserved word can be used to tell a process that we know is asyncronous to wait until it returns so that it can proceed. These words and the use of them is important for things such as db interaction of logic that happens after the user's interaction without the need for an immediate solution viewwise in the app.
+1. Async/Await: These reserved words tell dart that the process that is happening within an **Async** function is going to happen asynchronously and that it can continue with other tasks of the app while this one finished. The **await** reserved word can be used to tell a process that we know is asynchronous to wait until it returns so that it can proceed. These words and the use of them is important for things such as db interaction of logic that happens after the user's interaction without the need for an immediate solution viewwise in the app.
 
-2. Handlers:  Handlers in flutter are in practice doing something similar to async await however they are used more like promises in JavaScript with the .then() and .catchError() callers that make them more usefull in scenarios where the Future data needs to be handled immediatly for the return or there is much less asyncronous calls in the functions.
+- Tomas - Plans for user
+
+The repository uses the async/await strategy when asked to give the plans of a certain user. The function is the one I showed previously in the Isolate example:
+
+
+```dart
+Stream<List<Plan>> plansForUser(String uid) async* {
+    final file = _plansFile(uid);
+    final saved = await _readPlans(file);
+    if (saved != null) yield saved;
+    yield* _plans
+        .where('participantsIds', arrayContains: uid)
+        .snapshots(includeMetadataChanges: true)
+        .where((snapshot) => !snapshot.metadata.isFromCache)
+        .asyncMap((snapshot) async {
+          final plans = snapshot.docs
+              .map((d) => _fromData(d.id, d.data()))
+              .toList();
+          await _files.write(
+            file,
+            jsonEncode([for (final p in plans) p.toJson()]),
+          );
+          return plans;
+        });
+  }
+
+```
+
+What it's important for this example however happens after a file is already decoded. The first clues that show that is is a process that is happening asynchronously is the contract itself. The function is going to return a Stream which is is just a many futures over a period of time. Due to the fact that it isn't just one future returning I needed to use async* which basically says to the caller "Expect one or many futures over this connection". After the contract the function does a **Cache then network** strategy by first decoding the local file and **yielding** the result. The concept of **yielding** is the function saying "I am returning this but I am not done" since in this case the connection will remain open after the offline data for if the app has connection the following yield* will return the actual firestore stream that has a connection to the actual firebase collection.
+
+A simple analogy is as if the plans viewmodel created a funnel between themselves and the repository expecting some data over time and will keep it open until the VM itself disposes it. If the repository finds local data it will send through the funnel (yield) the first piece of data which is the offline plans saved on the phone. Later if the phone has connection the funnel will send data for as long as firestore notifies (yield*) or until the funnel itself is closed.
+
+
+2. Handlers:  Handlers in flutter are in practice doing something similar to async await however they are used more like promises in JavaScript with the .then() and .catchError() callers that make them more useful in scenarios where the Future data needs to be handled immediately for the return or there is much less asynchronous calls in the functions.
+
+- Tomas - Like an activity
+
+When the user likes an activity the view tells the viewmodel that it needs to handle that. This is what the view model does:
+
+```dart
+Future<bool> toggleLike() {
+    final liked = !isLiked;
+    final before = activity;
+    final likedBy = List<String>.from(activity.likedBy);
+    liked ? likedBy.add(_uid) : likedBy.remove(_uid);
+    activity = Activity(
+      id: activity.id,
+      name: activity.name,
+      address: activity.address,
+      expectedPrice: activity.expectedPrice,
+      notes: activity.notes,
+      tags: activity.tags,
+      visibility: activity.visibility,
+      ownerId: activity.ownerId,
+      likedBy: likedBy,
+      photoUrl: activity.photoUrl,
+      lat: activity.lat,
+      lng: activity.lng,
+    );
+    notifyListeners();
+
+    return _repository
+        .setLiked(_uid, activity, liked: liked)
+        .then((sent) => !sent)
+        .catchError((_) {
+          activity = before;
+          notifyListeners();
+          return false;
+        });
+  }
+
+```
+
