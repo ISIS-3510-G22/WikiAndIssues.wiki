@@ -26,6 +26,18 @@ Utilities (/utils): Are widgets or functions that many views use and can be recy
 
 1. Tomas: 
 
+2. Maria (Kotlin):
+
+| Field | Description |
+|---|---|
+| **Business question** | What days of the week, months and years do users go out on plans the most? |
+| **Type** | Type 4 (Benefits from data) |
+| **Owner** | Maria Calle |
+| **Rationale** | Knowing when people actually go out helps two groups. Users get a hint in Create Plan about the most popular day, which makes picking a date easier. For PlanSync, this information can be offered to venues and activity partners so they can run promotions on peak days, which supports our commission-on-bookings revenue model. The question is about the date of the outing, not the day the plan was created, because the date is what matters to a venue. |
+| **Data source** | The `date` field of every plan in Firestore, from both the Kotlin and the Flutter apps. It reaches BigQuery through the Firestore BigQuery export (`plansync-bc8f6.firestore_export.plans_raw_latest`), the same pipeline as our other BQs. |
+| **Query** | `analytics/popular_days.sql` returns three rankings (day of the week, month and year), each counting plans in the America/Bogota time zone. |
+| **Where it is shown** | The day-of-the-week ranking is published to the Firestore document `insights/popular_days`. The Create Plan screen reads it through `InsightsRepository` and shows a "most popular day to go out" card. If the phone is offline, the card is filled from the local file `popular_days.json` (see 4.2.1.3). |
+
 ## 3. Eventual connectivity scenarios 
 
 ### 3.1.1 Antipatterns and Test conditions
@@ -64,32 +76,49 @@ Kotlin:
 | Field | Description |
 |---|---|
 | **ID** | 2. Create Plan View |
-| **Event Description** | The user fills in the plan creation form but loses connectivity before tapping Save. |
-| **System response** | Before launching the coroutine, the ViewModel generates a UUID for the plan on the client side. It then queues a `PendingAction.CreatePlan` in `OfflineSyncService`, clears the draft and sets `pendingSync = true` so a banner tells the user the plan will sync later. Once connectivity comes back, `OfflineSyncService.syncNow()` uploads the queued plan. |
+| **Event Description** | The user fills in the plan creation form but loses connectivity before tapping Save (C4), saves while offline and then reconnects (C5), or closes the app with the plan still queued (C6). |
+| **System response** | The screen keeps working offline and shows "You're offline — plan will save when reconnected". The activity picker is filled from the activities saved on the phone, GPS still detects the location, and if the address can't be looked up the coordinates are kept as the location. On Save, the ViewModel generates the plan's UUID on the client and queues a `PendingAction.CreatePlan` in `OfflineSyncService`. It then clears the draft and shows a "Saved offline" dialog, which the user can dismiss to stay on the screen. When the connection returns, `syncNow()` uploads the plan with the same ID (so it can never be created twice) and logs the `plan_created` event, and the pending state is cleared. If the server rejects the plan, a message tells the user which item failed. |
 | **Antipatterns avoided** | 1.1, 2, 3.1, 5.4, 5.5 |
-| **Caching + retrieving** | `PlanDraftRepository` keeps the partially filled form in DataStore Preferences, so the user can leave the screen halfway and pick up where they left off. |
-| **Storage type** | DataStore Preferences and an offline action queue saved as a JSON file through `PendingActionRepository` |
-| **Stored data type** | The plan draft fields, which are name, date, hour, location, activityIds and origin, plus the serialized `CreatePlan` pending action |
+| **Caching + retrieving** | `PlanDraftRepository` saves the form to DataStore Preferences on every change and restores it when the screen opens, so the user can leave halfway and pick up where they left off. |
+| **Storage type** | DataStore Preferences, plus the offline action queue saved as a JSON file through `PendingActionRepository` |
+| **Stored data type** | The draft fields (name, date, hour, minute, location, participant count, visibility, activityIds, origin and sourceId), plus the serialized `CreatePlan` pending action |
 
+<!-- PASTE: GIF or screenshots of Create Plan offline → "Saved offline" dialog → plan appears after reconnecting -->
 | Field | Description |
 |---|---|
 | **ID** | 3. Invite Friends/Groups View |
-| **Event Description** | The user opens the Invite screen with no connection and has never loaded contacts before, or taps Invite while offline. |
-| **System response** | If contacts were never cached, `neverCached = true` in the UiState shows an explicit message saying "You're offline and no contacts are cached yet" instead of a silent empty list. If the user taps Invite while offline, the invite is queued as `PendingAction.SendInvite` and the contact is marked as Invited right away in the UI. When the connection returns, `InviteViewModel` reloads the contact list automatically through `distinctUntilChanged().filter { it }`. |
+| **Event Description** | The user opens the Invite screen offline after having used it before (C1), opens it offline without ever having loaded contacts (C2), or taps Invite while offline and then reconnects (C5). |
+| **System response** | `InviteRepository` asks Firestore with `Source.SERVER` and an 8 second timeout. If that fails, the friends list is read from the local file `contacts_<uid>.json`, so the screen still works offline under the banner "You're offline — invites will sync when reconnected". If there is no file yet, `neverCached = true` shows "You're offline and no contacts are cached yet" instead of a silent empty list. Tapping Invite offline marks the contact as Invited right away, queues a `PendingAction.SendInvite` and shows "Invite queued — will be sent when back online". When the connection returns, `InviteViewModel` runs `syncNow()`, reloads the list and clears the banner. If the server rejects the invite, a Snackbar explains it and the list is reloaded, so the contact no longer shows as Invited. |
 | **Antipatterns avoided** | 1.1, 2, 3.1, 5.4 |
-| **Caching + retrieving** | The ViewModel keeps the contact list in memory. The `neverCached` flag tells apart a user who is offline with nothing cached from a user who simply has no contacts. |
-| **Storage type** | Offline action queue saved as a JSON file through `PendingActionRepository` |
-| **Stored data type** | The serialized `SendInvite` pending action with the planId and contactId |
+| **Caching + retrieving** | Every successful fetch rewrites `contacts_<uid>.json`. The file stores contacts without the plan-specific "invited" mark, because the same friends list is reused across plans. Avatars are cached by Coil (see 4.2.2.2). |
+| **Storage type** | Local JSON file per user, plus the offline action queue saved as a JSON file through `PendingActionRepository` |
+| **Stored data type** | Each contact's id, name, handle and photo URL, plus the serialized `SendInvite` pending action with the planId and contactId |
+
+<!-- PASTE: GIF or screenshots of Invite offline → contacts from the file → invite queued → banner clears after reconnecting -->
 
 | Field | Description |
 |---|---|
 | **ID** | 4. Plan Detail View |
-| **Event Description** | The user opens a plan detail page while offline. |
-| **System response** | `PlanRepository.getPlan()` forces a `Source.SERVER` Firestore fetch with an 8 second timeout on `Dispatchers.IO`. If it times out or fails, it falls back to `roomFallback()`, which reads from the local Room database. If neither source has data, `neverLoaded = true` asks the user to connect. RSVPs made offline are queued as `PendingAction.SetRsvp`. |
+| **Event Description** | The user opens a plan they have seen before while offline (C1), opens a plan that was never loaded on this phone (C2), loses the connection while on the plan (C4), is on Wi-Fi without internet (C7), or answers the RSVP offline and then reconnects (C5). |
+| **System response** | `PlanRepository.getPlan()` asks Firestore with `Source.SERVER` and an 8 second timeout on `Dispatchers.IO`. If it times out or fails, `roomFallback()` reads the plan from the local Room database and the screen shows "You're offline — showing cached data". If Room has nothing either, `neverLoaded = true` shows "Connect to the internet to load this plan." instead of an endless spinner. An RSVP answered offline is queued as `PendingAction.SetRsvp` and the banner "RSVP saved offline — will sync when reconnected" appears. When the connection returns, the ViewModel runs `syncNow()`, reloads the plan and clears the banner. If the server rejects the RSVP, a Snackbar explains it without hiding the plan. |
 | **Antipatterns avoided** | 1.1, 2, 3.1, 5.4 |
-| **Caching + retrieving** | Every successful Firestore fetch writes the plan, its activities and its participants to the `plans`, `plan_activities` and `participants` tables in Room on `Dispatchers.IO`. |
-| **Storage type** | Room, a local SQLite relational database |
-| **Stored data type** | Plan metadata, activity list and participant list |
+| **Caching + retrieving** | Every successful Firestore fetch writes the plan, its activities and its participants to the `plans`, `plan_activities` and `participants` tables in Room on `Dispatchers.IO`. Participant profiles are also kept in an LRU cache and avatars in Coil's cache (see 4.2.2). |
+| **Storage type** | Room, a local SQLite relational database, plus the offline action queue for RSVPs |
+| **Stored data type** | Plan metadata, activity list and participant list, plus the serialized `SetRsvp` pending action |
+
+<!-- PASTE: GIF or screenshots of Plan Detail offline (cached plan) → never-loaded plan → RSVP queued → banner clears after reconnecting -->
+
+| Field | Description |
+|---|---|
+| **ID** | 5. Login View (Kotlin) |
+| **Event Description** | The user opens the app offline while already signed in (C1), opens it offline while signed out (C3), or loses the connection while typing their email and password (C4). |
+| **System response** | If a Firebase session already exists, the app skips Login and opens directly, so the rest of the app can show its saved data. If there is no session, Login needs the network: `LoginViewModel` listens to `NetworkMonitor.isOnline` and disables the Log In button while offline, with the banner "You're offline — login requires a connection". Whatever the user typed stays in the fields. When the connection returns, the button turns back on by itself without the user tapping anything. |
+| **Antipatterns avoided** | 1.1, 2, 3.1, 5.4, 5.5 |
+| **Caching + retrieving** | N/A. Credentials are never stored by the app; the existing Firebase session is what lets a signed-in user in offline. |
+| **Storage type** | N/A |
+| **Stored data type** | N/A |
+
+<!-- PASTE: GIF or screenshots of Login offline (button disabled) → button re-enables after reconnecting -->
 
 ## 4. Local storage, Catching, Multi-threading, and Concurrency strategies used throughout this sprint.
 
@@ -774,15 +803,48 @@ Kotlin:
 
 - Maria - Plan Detail through Room
 
-I used Room 2.7.1 with KSP as a local relational database so Plan Detail data is available offline. The schema has three tables.
+I used Room 2.7.1 with KSP as a local relational database, so Plan Detail can be opened without a connection. The schema has three tables, and both child tables point to their plan through `planId`.
+
+```mermaid
+erDiagram
+    plans ||--o{ plan_activities : "planId"
+    plans ||--o{ participants : "planId"
+    plans {
+        TEXT id PK
+        TEXT name
+        TEXT date
+        INTEGER costPerPerson
+        TEXT status
+        TEXT category
+    }
+    plan_activities {
+        TEXT id PK
+        TEXT planId FK
+        TEXT name
+        TEXT category
+        TEXT description
+        TEXT address
+        TEXT iconType
+        INTEGER price
+    }
+    participants {
+        TEXT id PK
+        TEXT planId FK
+        TEXT initials
+        INTEGER avatarColorIndex
+        TEXT photoUrl
+    }
+```
 
 | Table | Contents |
 |---|---|
-| `plans` | Plan id, title, date, cost per person, status and category |
-| `plan_activities` | Activities that belong to a plan, linked through `planId` |
-| `participants` | Participants of a plan, linked through `planId` |
+| `plans` | Plan id, name, date, cost per person, status and category |
+| `plan_activities` | The activities of a plan: name, category, description, address, icon and price |
+| `participants` | The people going to a plan: initials, avatar colour and photo URL |
 
-The DAO defines upsert and delete operations, so a fresh Firestore fetch replaces the stale cached version in one go.
+I chose a relational database here because a plan is naturally three related lists: one plan, many activities, many participants. Storing them in separate tables lets me replace just the activities or just the participants of one plan, without rewriting everything else on the phone.
+
+The DAO reads each table by `planId` and uses upserts, so a fresh fetch from Firestore replaces the old copy instead of adding duplicates:
 
 ```kotlin
 @Dao
@@ -793,21 +855,26 @@ interface PlanDao {
     @Query("SELECT * FROM plan_activities WHERE planId = :planId")
     suspend fun getActivities(planId: String): List<PlanActivityEntity>
 
-    @Upsert
-    suspend fun upsertPlan(plan: PlanEntity)
+    @Query("SELECT * FROM participants WHERE planId = :planId")
+    suspend fun getParticipants(planId: String): List<ParticipantEntity>
 
-    @Upsert
-    suspend fun upsertActivities(activities: List<PlanActivityEntity>)
+    @Upsert suspend fun upsertPlan(plan: PlanEntity)
+    @Upsert suspend fun upsertActivities(activities: List<PlanActivityEntity>)
+    @Upsert suspend fun upsertParticipants(participants: List<ParticipantEntity>)
 
     @Query("DELETE FROM plan_activities WHERE planId = :planId")
     suspend fun deleteActivities(planId: String)
+
+    @Query("DELETE FROM participants WHERE planId = :planId")
+    suspend fun deleteParticipants(planId: String)
 }
 ```
 
-`PlanRepository.getPlan()` follows a write-through strategy. After every successful Firestore fetch it updates Room, and whenever Firestore can't be reached it calls `roomFallback()` without the user noticing anything.
+`PlanDatabase` is a singleton (`PlanDatabase.get(context)`), so the whole app shares one connection to the database file.
+
+`PlanRepository.getPlan()` writes through to Room. After every successful Firestore fetch it updates the three tables on the IO thread. Activities and participants are deleted first and then inserted again, so someone who left the plan or an activity that was removed doesn't stay in the local copy:
 
 ```kotlin
-// After a successful Firestore fetch, write to Room on the IO thread
 planDao?.let { dao ->
     withContext(Dispatchers.IO) {
         dao.upsertPlan(plan.toEntity())
@@ -819,11 +886,13 @@ planDao?.let { dao ->
 }
 ```
 
+When Firestore can't be reached, `roomFallback()` rebuilds the plan from these three tables. If the plan was never saved on the phone, it returns `connect_to_load`, which the screen turns into the "Connect to the internet to load this plan." message.
+
 #### 4.2.1.2 DataStore Preferences for Plan Drafts
 
 - Maria - Create Plan draft
 
-`PlanDraftRepository` uses Jetpack DataStore Preferences to keep the Create Plan form between sessions. Every field change calls `saveDraft()`, so the user never loses a half-filled form after leaving the screen or getting interrupted.
+`PlanDraftRepository` uses Jetpack DataStore Preferences to keep the Create Plan form between sessions. I used key-value storage here because a draft is a small, fixed set of fields that is always read and written as a whole, so a database table would be more than it needs. Every field change calls `saveDraft()`, so the user never loses a half-filled form when they leave the screen, get a call or lose connection.
 
 ```kotlin
 suspend fun save(draft: Draft) {
@@ -842,18 +911,47 @@ suspend fun save(draft: Draft) {
 }
 ```
 
-When the screen opens, `CreatePlanViewModel` calls `loadDraft()`. This restores every field and matches the saved activity IDs against the live activity list, so the activities the user had picked still show as selected after the list reloads from Firestore.
+When the screen opens, `CreatePlanViewModel` calls `loadDraft()`. It restores every field and matches the saved activity IDs against the activity list, so the activities the user had picked still show as selected. The draft is cleared once the plan is saved, whether it was sent right away or queued offline.
 
-#### 4.2.1.3 Local JSON File for the Insights Cache
+#### 4.2.1.3 Local JSON Files
+
+- Maria - Invite contacts file
+
+`InviteRepository` saves the user's friends list to a file called `contacts_<uid>.json`. The uid in the name keeps the lists of two accounts apart if they share a phone. The file stores each contact's id, name, handle and photo URL. It doesn't store whether the contact was invited, because that depends on the plan and the same friends list is reused for every plan.
+
+```kotlin
+suspend fun getSuggestedContacts(planId: String): List<Contact> {
+    val uid = auth.currentUser?.uid ?: return emptyList()
+
+    val fresh: List<Contact>? = try {
+        withTimeout(8_000) { fetchFromFirestore(uid, planId) }
+    } catch (_: Exception) { null }
+
+    if (fresh != null) {
+        contactsFile()?.let { file ->
+            storage.write(file, fresh.map { it.copy(isInvited = false) }.toJsonString { it.toJson() })
+        }
+        return fresh
+    }
+
+    // Offline: serve from own JSON file
+    val file = contactsFile() ?: return emptyList()
+    return storage.read(file).toJsonList { it.toContact() }
+}
+```
+
+All Firestore reads inside `fetchFromFirestore()` use `Source.SERVER`, and any failure throws an exception instead of returning an empty list. That way, the file is only rewritten after a real answer from the server, and a failed request can never overwrite the saved list with an empty one.
 
 - Maria - Most popular day insight
 
-`InsightsRepository` reads the `insights/popular_days` document from Firestore and writes the sorted result to `popular_days.json` on the device. If the read fails because the phone is offline or the request times out, it reads from that file instead. This feeds the "Most popular day" card in the Create Plan screen without needing a live connection.
+`InsightsRepository` reads the `insights/popular_days` document (the result of my BQ, see section 2) with `Source.SERVER` and an 8 second timeout. It saves the sorted result to `popular_days.json`, and if the request fails or times out it reads that file instead. This keeps the "most popular day to go out" card in Create Plan working without a connection.
 
 ```kotlin
 suspend fun getPopularDays(): List<PopularDay> {
     return try {
-        val doc = db.collection("insights").document("popular_days").get().await()
+        val doc = withTimeout(8_000) {
+            db.collection("insights").document("popular_days").get(Source.SERVER).await()
+        }
         if (!doc.exists()) return readFromCache()
         val raw = (doc.get("days") as? Map<*, *>) ?: return readFromCache()
         val days = raw.mapNotNull { (k, v) ->
@@ -869,13 +967,23 @@ suspend fun getPopularDays(): List<PopularDay> {
 }
 ```
 
+I used plain files for these two cases because each one is a single list that is always read and written as a whole, so it doesn't need queries or relations.
+
 ### 4.2.2 Caching
 
 #### 4.2.2.1 LRU Cache for User Profiles
 
 - Maria - Participant profiles in Plan Detail
 
-I implemented `UserProfileCache` with Android's `android.util.LruCache` to cache the participant profiles fetched from Firestore. The cache holds up to 200 entries, and on top of the usual size-based LRU eviction I added a time-based eviction. Entries older than 10 minutes count as stale and force a fresh Firestore fetch.
+`UserProfileCache` uses Android's `android.util.LruCache` to keep the participant profiles fetched from Firestore in memory.
+
+| Parameter | Value | Why |
+|---|---|---|
+| Key | The user's uid | It's the same id Firestore uses, so a hit maps straight to one user document. |
+| Value | `Pair<Participant, Long>` | The profile plus the time it was saved, which the time-to-live check needs. |
+| `maxSize` | 200 entries | `sizeOf` returns 1, so the limit counts profiles. A profile is only a few strings, so 200 of them take very little memory but cover everyone in a typical user's plans. |
+| Eviction | Least recently used | When the 201st profile comes in, the one that has gone longest without being read is dropped. |
+| Time-to-live | 10 minutes | My customization, explained below. |
 
 ```kotlin
 object UserProfileCache {
@@ -900,28 +1008,30 @@ object UserProfileCache {
 }
 ```
 
-In `PlanRepository.fetchGoingParticipants()`, a cache hit skips the Firestore round-trip completely. Only the UIDs that miss the cache are batched into a Firestore `whereIn` query.
+The customization is the time-based eviction on top of the usual size-based one. A plain LRU only drops an entry when the cache is full, so a profile could stay in memory for the whole session even after that person changed their name or photo. With the time-to-live, an entry older than 10 minutes is removed the next time it's read, and the profile is fetched again. Ten minutes is long enough to skip the round-trip while the user moves between Plan Detail, My Plans and back, but short enough that a changed profile shows up soon. Stale entries are not served offline because, when there is no connection, the participants already come from the Room copy of the plan (4.2.1.1).
+
+In `PlanRepository.fetchGoingParticipants()`, a cache hit skips Firestore completely. Only the uids that miss the cache are fetched, in batches of 10 through a `whereIn` query (the Firestore limit), and each result is put back into the cache:
 
 ```kotlin
 goingIds.forEach { uid ->
     val cached = UserProfileCache.get(uid)
     if (cached != null) participants.add(cached) else uncachedIds.add(uid)
 }
-// Only uncachedIds hit Firestore
+// Only uncachedIds hit Firestore, 10 per whereIn query
 ```
 
-#### 4.2.2.2 Two-Level Image Cache with Coil
+#### 4.2.2.2 Image Cache with Coil
 
 - Maria - Contact and participant avatars
 
-Contact and participant avatars use Coil's `AsyncImage` with both the memory and disk cache keys set to the user's ID. This gives a two-level cache that checks RAM first, then disk, then the network, so avatars load instantly when the user comes back to a screen and still survive the app being killed.
+The avatars in Plan Detail and Invite use Coil's `AsyncImage`. Coil checks its memory cache first, then its disk cache, and only then the network, so an avatar that was already loaded appears instantly when the user returns to the screen and is still there after the app is closed or the phone is offline.
 
 ```kotlin
 AsyncImage(
     model = ImageRequest.Builder(LocalContext.current)
         .data(contact.photoUrl)
-        .memoryCacheKey(contact.id)
-        .diskCacheKey(contact.id)
+        .memoryCacheKey(contact.photoUrl)
+        .diskCacheKey(contact.photoUrl)
         .crossfade(true)
         .build(),
     contentScale = ContentScale.Crop,
@@ -929,15 +1039,32 @@ AsyncImage(
 )
 ```
 
+I set both cache keys to the photo URL on purpose. When a user changes their photo, the URL changes, so the new key misses the cache and the new photo is downloaded instead of the old one being shown forever. If a user has no photo, or the image can't load offline, their initials are drawn underneath, so the avatar is never empty.
+
 ### 4.2.3 Multithreading
 
 - Maria - Plan Detail loading
 
-I used Kotlin coroutine dispatchers to send each kind of work to the thread pool that fits it.
+I used Kotlin coroutine dispatchers to send each kind of work to the thread pool that suits it.
 
-1. `Dispatchers.IO` handles all Room reads and writes and all Firestore fetches, through `withContext(Dispatchers.IO)` in `PlanDetailViewModel.loadPlan()` and in every `PlanRepository` database operation. This keeps blocking I/O off the Main thread.
-2. `Dispatchers.Default` handles the CPU-bound cost aggregation in `PlanRepository.getPlan()`, which sums the activity prices and divides them by the number of participants.
-3. The activities of a plan are fetched in parallel with `async` and `awaitAll`. Instead of waiting for n round-trips one after the other, the screen waits roughly as long as the slowest single fetch.
+1. `Dispatchers.Main` updates the UI state. `loadPlan()` starts explicitly on Main, so every `_uiState.update` runs on the thread that draws the screen.
+2. `Dispatchers.IO` handles everything that waits on the network or the disk: the Firestore fetches and every Room read and write. This keeps blocking work off the Main thread, so the screen never freezes while a plan loads.
+
+```kotlin
+fun loadPlan(planId: String) {
+    viewModelScope.launch(Dispatchers.Main) {
+        _uiState.update { it.copy(isLoading = true, errorMessage = null, neverLoaded = false) }
+
+        // IO: Firestore fetch, or the Room fallback when offline
+        val result = withContext(Dispatchers.IO) { repository.getPlan(planId) }
+
+        // Back on Main: publish the result to the screen
+        result.onSuccess { plan -> _uiState.update { it.copy(isLoading = false, plan = plan) } }
+    }
+}
+```
+
+3. Inside `getPlan()`, the activities of a plan are fetched as nested coroutines on IO, all at the same time, with `async` and `awaitAll`. Instead of waiting for one round-trip after another, the screen waits about as long as the slowest single fetch, and `awaitAll` keeps the activities in their original order.
 
 ```kotlin
 val activities = coroutineScope {
@@ -947,30 +1074,87 @@ val activities = coroutineScope {
 }.filterNotNull()
 ```
 
-### 4.2.4 Concurrency
-
-1. StateFlow and collectAsStateWithLifecycle as the Observer pattern. Every ViewModel exposes a single `uiState: StateFlow<UiState>` that the Composable collects with `collectAsStateWithLifecycle()`. This way the UI only reacts to state changes while its lifecycle is at least STARTED, which avoids updating composables that are off screen and prevents memory leaks.
+4. `Dispatchers.Default` handles the cost per person, which is pure calculation (adding the activity prices and dividing by the number of people going), so it goes to the pool meant for CPU work rather than the IO pool.
 
 ```kotlin
-val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+val costPerPerson = withContext(Dispatchers.Default) {
+    val total = activities.sumOf { it.price.toDouble() }
+    if (goingIds.isNotEmpty() && total > 0) (total / goingIds.size).toInt() else 0
+}
 ```
 
-2. Auto-refresh on reconnect. Both `InviteViewModel` and `CreatePlanViewModel` listen to `NetworkMonitor.isOnline` with `distinctUntilChanged().filter { it }`, so data only reloads on the switch from offline to online and there are no redundant fetches.
+### 4.2.4 Concurrency
+
+1. Syncing on reconnect. `PlanDetailViewModel`, `InviteViewModel` and `CreatePlanViewModel` all listen to `NetworkMonitor.isOnline`. When the phone comes back online, each one sends the queued actions, reloads its data and checks whether anything is still waiting, which is what clears the "will sync" banners.
 
 ```kotlin
 viewModelScope.launch {
     networkMonitor.isOnline
         .distinctUntilChanged()
         .filter { it }
-        .collect { currentPlanId?.let { id -> loadContacts(id) } }
+        .collect {
+            OfflineSyncService.syncNow()
+            currentPlanId?.let { id -> loadPlan(id) }
+            _uiState.update { it.copy(pendingSync = OfflineSyncService.hasPendingActions()) }
+        }
 }
 ```
 
-`distinctUntilChanged()` makes the flow emit only when connectivity actually changes, and `filter { it }` drops the offline events so the block only runs when the phone comes back online.
+`distinctUntilChanged()` only lets a value through when connectivity actually changes, and `filter { it }` drops the offline events, so the block only runs on the switch from offline to online.
 
-3. Idempotent offline writes. `CreatePlanViewModel` generates the `planId` as a UUID before launching the save coroutine. The same ID is used whether the write goes through right away or gets queued for later, so replaying the queued action can never create a duplicate plan.
+2. One sync at a time. My three ViewModels can all call `syncNow()` at the same moment when the connection returns. This is safe because `syncNow()` is guarded by a `Mutex` (added by Valentina in `OfflineSyncService`), so only one coroutine goes through the queue at a time and the same queued action is never uploaded twice. My part inside it is the line that reports rejected actions through `_syncErrors`, explained in point 3.
+
+```kotlin
+suspend fun syncNow() = mutex.withLock {
+    for (action in pendingActions.getAll()) {
+        val ok = upload(action)
+        if (ok) {
+            pendingActions.remove(action.id)
+        } else if (NetworkMonitor.get(appContext).isCurrentlyOnline()) {
+            _syncErrors.trySend("Sync failed: ${actionLabel(action)} was rejected by the server.")
+            pendingActions.remove(action.id)
+        } else {
+            break // went offline mid-sync; retry on the next reconnect
+        }
+    }
+}
+```
+
+3. Passing sync errors between coroutines with a `Channel`. The sync runs in the background, but the error has to reach whichever screen is open. `syncErrors` is a buffered `Channel`, so a message waits until a ViewModel collects it instead of getting lost when no screen is listening, and each message is delivered only once. Plan Detail and Invite show it in a Snackbar, and Create Plan in its error dialog.
+
+```kotlin
+private val _syncErrors = Channel<String>(Channel.BUFFERED)
+val syncErrors: Flow<String> = _syncErrors.receiveAsFlow()
+```
+
+4. Idempotent offline writes. `CreatePlanViewModel` generates the `planId` as a UUID before launching the save coroutine. The same ID is used whether the plan is sent right away or queued, and the plan is written with `set()` on that ID instead of `add()`, so sending a queued plan twice can never create a duplicate.
 
 ```kotlin
 val planId = UUID.randomUUID().toString()
-// planId passed to both OfflineSyncService.createPlanOffline() and planRepository.createPlan()
+// The same planId goes to OfflineSyncService.createPlanOffline() and to planRepository.createPlan()
 ```
+
+## 5. Implemented features
+
+Kotlin:
+
+| Feature | Owner | Sprint | Strategies used |
+|---|---|---|---|
+| Login | Maria | 2, 3 | EC: Log In disabled offline with its own message, input kept, re-enables by itself; an existing session skips Login (Andrea's session check) |
+| Plan Detail | Maria | 2, 3 | EC: Room fallback, "never loaded" state, auto-refresh; local storage: Room; caching: LRU for profiles and Coil for avatars; multithreading: Main + IO, parallel `async` on IO, Default for cost |
+| RSVP dialog | Maria | 2, 3 | EC: RSVP queued offline with a banner, synced on reconnect, Snackbar if rejected |
+| Create Plan (GPS location, live cost per person) | Maria | 2, 3 | EC: client-side ID, queued create, offline activity picker, coordinates kept if the address can't load; local storage: DataStore draft |
+| Most popular day card (Type 4 BQ) | Maria | 3 | Pipeline: Firestore → BigQuery; local storage: `popular_days.json` fallback |
+| Invite friends to a plan | Maria | 2, 3 | EC: queued invites, banner, auto-refresh; local storage: `contacts_<uid>.json`; caching: Coil for avatars |
+| Connectivity foundation (`NetworkMonitor`, offline banner, sync error messages) | Maria | 3 | EC: shared by the whole Kotlin app; concurrency: `Channel` for sync errors |
+
+## 6. Contributions
+
+- Maria Calle's contributions (Kotlin)
+  - Implemented eventual connectivity on Login, Plan Detail, RSVP, Create Plan and Invite (`LoginViewModel`, `PlanDetailViewModel`, `CreatePlanViewModel`, `InviteViewModel` and their screens).
+  - Implemented the Room database for Plan Detail (`PlanDatabase.kt`, `PlanDao.kt`, `PlanEntity.kt`), the DataStore draft (`PlanDraftRepository.kt`) and the local files `contacts_<uid>.json` and `popular_days.json` (`InviteRepository.kt`, `InsightsRepository.kt`).
+  - Implemented the LRU profile cache with time-to-live (`UserProfileCache.kt`) and Coil caching for avatars.
+  - Implemented the multithreading in Plan Detail (`PlanDetailViewModel.kt`, `PlanRepository.kt`), the sync-on-reconnect flow in my ViewModels and the sync-error `Channel` (`OfflineSyncService.kt`).
+  - Implemented `NetworkMonitor.kt` and the offline sync for queued plans, invites and RSVPs.
+  - Implemented the Type 4 BQ (`analytics/popular_days.sql`, `InsightsRepository.kt`, the card in `CreatePlanScreen.kt`).
+  - Wrote sections 2 (Maria), 3.1.2 scenarios 2–5, 4.2, 5 (Maria's features) and 6 (Maria) of this wiki.
