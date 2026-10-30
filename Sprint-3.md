@@ -93,6 +93,39 @@ Before the full list of features used in this sprint we will present the strateg
 
 Flutter:
 
+### 4.0.1 Queue for sending data
+
+This is a strategy we used to manage the facts that many requests for our application are user interactible (i.e the plan creation form) thus it was important for us to allow an offline storage of all those request that should resolve once the connection comes back on. The implementation of this strategy was two abstract classes `WriteQueue` and `PendingWrite`. 
+
+The `PendingWrite` abstract class is basically an entry of the queue looks like this:
+
+```dart
+class PendingWrite<K extends Enum> {
+  final int? id;
+  final K kind;
+  final String docId;
+  final Map<String, dynamic> payload;
+
+  const PendingWrite({
+    this.id,
+    required this.kind,
+    required this.docId,
+    required this.payload,
+  });
+}
+```
+
+It holds and `id` which is the identifier of that entry in the queue. `kind` which is an abstract enum allowing for the event to have a specific action (write, like, delete, etc). `docId` which is the document id of firebase and finally the payload which can basically be any json by transforming a map into it.
+
+With this the `WriteQueue` abstract class then has 4 important methods.
+
+1. `start()`: This method starts the queue and listens to the connectivity repository for changes in the connectivity status of the application to call the `flush() method`
+2. `flush()`: This calls the method `send()` for all the enqueued PendingWrites.
+3. `sumbit()`: This method queues another PendingWrite to the queue.
+4. `send()`: Sends the PendingWrite 
+
+What this abstraction lets us do 
+ 
 ### 4.1.1 Local Storage
 
 For local storage we used various strategies that helped solve different features throughout the app.
