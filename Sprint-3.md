@@ -568,6 +568,8 @@ Future<bool> toggleLike() {
   }
 ```
 
+It first get the activity that the viewmodel is currently holding and sets the like value to the opposite of the current (like/unlike) then it amends the list of likedBy to add the user that just liked the activity and then creates the new activity and saves it as the VM's new parameter and notifies. This first notification is an optimistic update as it tells the view "Hey update your view the like is good" however then the handler actually requests the repository to make the change via `setLiked()` then the handler says return the opposite of sent which really tells the viewmodel: Was the like queued offline or sent online? So that the view can act accordingly. The rest of the handler catches the error and falls back to the activity before the like accordingly and notifies the view.
+
 Kotlin:
 
 ### 4.2.1 Local Storage
