@@ -427,6 +427,70 @@ String _meFile(String uid) => 'me_$uid.json';
 
 First the `currentUser()` function asks for online connectivity which when it fails will fallback to the `readMe()` function which will decode the json that comes from reading the user's current file. Should no file exist then the function will throw and the repository will return an error which the VM can notify the view as the fact that the user must connect to see their profile. 
 
+- Anais - Friend requests, group invites, and plan invite suggestions
+
+*Friend Requests*
+friend_repository.dart stores incoming requests with the requester’s basic display details and outgoing requests as JSON in friend_requests_<uid>.json:
+
+```dart
+final contents = jsonEncode({
+  'incoming': incoming.map((request) {
+    final requester = requesters[request.fromUserId];
+    return {
+      ..._requestToJson(request),
+      'requester': requester == null
+          ? null
+          : {
+              'id': requester.id,
+              'name': requester.name,
+              'lastName': requester.lastName,
+              'username': requester.username,
+              'photoUrl': requester.photoUrl,
+            },
+    };
+  }).toList(),
+  'outgoing': outgoing.map(_requestToJson).toList(),
+});
+
+_files.write('friend_requests_$uid.json', contents);
+```
+
+The requester details let the incoming-request list show names and photos from saved data. The outgoing list also supports offline duplicate-request checks. Writes are chained through _requestFileWrite, so if several request updates happen close together, they are written in order instead of an older snapshot finishing last and overwriting newer data.
+
+*Group Invitations*
+
+group_repository.dart saves each pending invitation together with its group details in group_invites_<uid>.json:
+
+```dart
+final cached = invitations
+    .where((invitation) => groupsById.containsKey(invitation.groupId))
+    .map((invitation) => CachedGroupInvitation(
+          invitation: invitation,
+          group: groupsById[invitation.groupId]!,
+        ))
+    .map((entry) => entry.toJson())
+    .toList();
+
+final contents = jsonEncode(cached);
+_files.write('group_invites_$uid.json', contents);
+```
+
+Including the group data means the offline screen can display the group name without needing to fetch that group from Firestore. The cachedInvitationsForUser method reads and decodes this file when needed.
+
+*Plan Invite Suggestions*
+plan_repository.dart saves suggestions from the analytics result in invite_suggestions_<uid>.json:
+
+```dart
+Future<void> saveInviteSuggestions(
+  String uid,
+  InviteSuggestionIds suggestions,
+) => _files.write(
+  _inviteSuggestionsFile(uid),
+  jsonEncode(suggestions.toJson()),
+);
+```
+The model’s toJson and fromJson methods serialize and restore the suggestion IDs. In plan_detail_viewmodel.dart, loadSuggestions() fetches and saves suggestions online, then reads the saved file offline or after a fetch failure. If neither source has suggestions, it sets the connection-required state.
+
 ### 4.1.2 Caching
 
 #### 4.1.2.1 Least Recently Used cache (LRU)
