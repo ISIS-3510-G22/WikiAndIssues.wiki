@@ -22,6 +22,10 @@ Views (/views): These are going to be Flutter widgets that serve as the UI the u
 
 Utilities (/utils): Are widgets or functions that many views use and can be recycled and unified for less repetitive code.
 
+## 2. Implemented business questions
+
+1. Tomas: 
+
 ## 3. Eventual connectivity scenarios 
 
 ### 3.1.1 Antipatterns and Test conditions
