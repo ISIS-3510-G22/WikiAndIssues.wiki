@@ -56,16 +56,32 @@ In order to protect our app's views from loosing functionality due to a loss in 
 | **Storage type** | N/A |
 | **Stored data type** | N/A |
 
-## 4. Catching, Multi-threading, Concurrency, and local storage strategies used throughout this sprint.
+## 4. Local storage, Catching, Multi-threading, and Concurrency strategies used throughout this sprint.
 
-Before the full list of features used in this sprint we will present the strategies used by each team member for their deliverable.
+Before the full list of features used in this sprint we will present the strategies used by each team member for their deliverable. In this list we will present the definition of each strategy and an exploration of one place that they were used on the app. However, in the feature table on section **5.** below we will document the full use of these strategies on each feature.
+
 Flutter:
 
-### 4.1.1 Catching
+### 4.1.1 Local Storage
 
-#### 4.1.1.1 Least Recently Used cache (LRU)
+For local storage we used various strategies that helped solve different features throughout the app.
 
-The LRU was used as a means to cache different data in PlanSync. As flutter has no specific implementation of the LRU and also the fact that we as a team wanted to earn the maximum amount of points for this implementation we each implemented a version of the cache as a **Class** object which ownes an _entries LinkedHashMap (flutter's representation of a map) object to represent the queue. The object will basically have two functions which are **put** and **get** which each team member implemented for their views' own necesities, as well as define other tailored parameters (eviction rules, size, etc) for their own cache functionality.
+#### 4.1.1.1 Local Relational Database
+
+PlanSync used a local relational database for doing local storage of certain data used in the app such as activities, .... . The initialization of the local storage db took place in the `local_database.dart` file where the tables of the database where instantiated. The reason we made this a single shared file was so that the app didn't have to use multiple instances of the db singleton and the shared logic stayed in a single file. As the name of the strategy states this is basically a second backend for the application in where there is stored data and the repositories can access them through the local_store repositories instead of the usual firebase backend when needed.
+
+1. Tomas - Activities through local relational database
+
+In order to protect the features relating to activities with a local db the following tables were created 
+
+
+
+
+### 4.1.2 Catching
+
+#### 4.1.2.1 Least Recently Used cache (LRU)
+
+The LRU was used as a means to cache different data in PlanSync. As flutter has no specific implementation of the LRU and also the fact that we as a team wanted to earn the maximum amount of points for this implementation we each implemented a version of the cache as a **Class** object which owns an _entries LinkedHashMap (flutter's representation of a map) object to represent the queue. The object will basically have two functions which are **put** and **get** which each team member implemented for their views' own necesities, as well as define other tailored parameters (eviction rules, size, etc) for their own cache functionality.
 
 - Tomas: Place Search Cache
 
@@ -119,15 +135,17 @@ In the repository itself the search now first involves the LRU and then should t
   }
 ```
 
-#### 4.1.1.2
+#### 4.1.1.3
 
-### 4.1.2 Multithreading
+### 4.1.3 Multithreading
 
 When it comes to flutter it is a bit complicated to use multithreading in the usual format as flutter's applications run on a single thread and prevent branches for parallelism. However there are certain features that model mutlithreading with flutter's own limitations. The ones used are:
 
-1. Isolate: This method allows flutter to create a separate process from the main application to work on a specific task. This is usefull when flutter might need to leave a heavy background process running while also allowing the user to proceed with their use of the app.
+1. Isolate: This method allows flutter to create a separate process from the main application to work on a specific task. This is useful when flutter might need to leave a heavy background process running while also allowing the user to proceed with their use of the app.
 
-### 4.1.3 Concurrency
+Tomas - Plans file reading isolation 
+
+### 4.1.4 Concurrency
 
 The two ways we handeled Futures (which are dart's representation of a variable or data that is yet to come) are
 
