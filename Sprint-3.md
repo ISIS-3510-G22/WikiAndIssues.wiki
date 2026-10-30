@@ -26,6 +26,15 @@ Utilities (/utils): Are widgets or functions that many views use and can be recy
 
 1. Tomas: 
 
+| Field | Description |
+|---|---|
+| **Business question** | What's the distribution of places where plans take place? |
+| **Type** | Type 4 (Benefits from data) |
+| **Owner** | Tomas Sierra |
+| **Rationale** | This is a new **Type 4** business question that we created after the implementation of the sprint 2. We believe this was an important business question to have as the app loads the coordinates of the activites of each plan thanks to the GEOAPIFY connection feature. In that sense we believed our rationale was that for other businessess it would be very valuable to have a visualization of the distributions of places in a map. As an example Uber could see the solution to this BQ and tell their drivers to move towards places with a bigger number of plans in a certain range of dates to have a bigger chance of securing a ride. |
+| **Data source** | The coordinates of each activity crossed with each plan of plasync loaded into BigQuery via the export |
+| **Where it is shown** | You can see the result in the [flutter analytics LookerStudio board](https://datastudio.google.com/reporting/3b5907d5-73fa-4b0f-ada5-f51c795835b2) |
+
 2. Maria (Kotlin):
 
 | Field | Description |
@@ -35,7 +44,6 @@ Utilities (/utils): Are widgets or functions that many views use and can be recy
 | **Owner** | Maria Calle |
 | **Rationale** | Knowing when people actually go out helps two groups. Users get a hint in Create Plan about the most popular day, which makes picking a date easier. For PlanSync, this information can be offered to venues and activity partners so they can run promotions on peak days, which supports our commission-on-bookings revenue model. The question is about the date of the outing, not the day the plan was created, because the date is what matters to a venue. |
 | **Data source** | The `date` field of every plan in Firestore, from both the Kotlin and the Flutter apps. It reaches BigQuery through the Firestore BigQuery export (`plansync-bc8f6.firestore_export.plans_raw_latest`), the same pipeline as our other BQs. |
-| **Query** | `analytics/popular_days.sql` returns three rankings (day of the week, month and year), each counting plans in the America/Bogota time zone. |
 | **Where it is shown** | The day-of-the-week ranking is published to the Firestore document `insights/popular_days`. The Create Plan screen reads it through `InsightsRepository` and shows a "most popular day to go out" card. If the phone is offline, the card is filled from the local file `popular_days.json` (see 4.2.1.3). |
 
 ## 3. Eventual connectivity scenarios 
