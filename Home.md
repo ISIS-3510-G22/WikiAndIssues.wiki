@@ -12,4 +12,4 @@ Please navigate the wiki using the table of contents in the sidebar on the right
 ## [MS6](../wiki/MS6)
 ## [MS7](../wiki/MS7)
 
-#[Sprint 3](../wiki/Sprint-3)
+# [Sprint 3](../wiki/Sprint-3)
