@@ -72,15 +72,15 @@ The LRU was used as a means to cache different data in PlanSync. As flutter has 
 <img width="693" height="657" alt="image" src="https://github.com/user-attachments/assets/0400b9c8-4b24-4484-aff8-31aba98294ec" />
 
 
-#### 2.1.1.2
+#### 4.1.1.2
 
-### 2.1.2 Multithreading
+### 4.1.2 Multithreading
 
 When it comes to flutter it is a bit complicated to use multithreading in the usual format as flutter's applications run on a single thread and prevent branches for parallelism. However there are certain features that model mutlithreading with flutter's own limitations. The ones used are:
 
 1. Isolate: This method allows flutter to create a separate process from the main application to work on a specific task. This is usefull when flutter might need to leave a heavy background process running while also allowing the user to proceed with their use of the app.
 
-### 2.1.3 Concurrency
+### 4.1.3 Concurrency
 
 The two ways we handeled Futures (which are dart's representation of a variable or data that is yet to come) are
 
