@@ -529,6 +529,35 @@ Future<void> saveInviteSuggestions(
 ```
 The model’s toJson and fromJson methods serialize and restore the suggestion IDs. In plan_detail_viewmodel.dart, loadSuggestions() fetches and saves suggestions online, then reads the saved file offline or after a fetch failure. If neither source has suggestions, it sets the connection-required state.
 
+#### 4.1.1.3 Save preferences
+
+This is a simple local storage in that the phone stores key value infomation for specific in-app persistent use cases.
+
+- Tomas - Theme repository 
+
+The themes repository uses an instance of the SharedPreferences of the app and either loads or saves the preference with key `themePreference` and the value is what the user choose (i.e light, dark, auto)
+
+```dart
+class ThemeRepository {
+  static const _prefsKey = 'themePreference';
+
+  final _prefs = SharedPreferencesAsync();
+  final _sensor = LightSensorService();
+
+  Future<ThemePreference> loadPreference() async {
+    final saved = await _prefs.getString(_prefsKey);
+    return ThemePreference.values.asNameMap()[saved] ?? ThemePreference.system;
+  }
+
+  Future<void> savePreference(ThemePreference preference) =>
+      _prefs.setString(_prefsKey, preference.name);
+
+  Stream<int> get lux => _sensor.lux;
+}
+
+```
+ 
+
 ### 4.1.2 Caching
 
 #### 4.1.2.1 Least Recently Used cache (LRU)
