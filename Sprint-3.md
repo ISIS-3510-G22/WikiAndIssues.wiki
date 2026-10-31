@@ -732,7 +732,34 @@ The allowStale: !online argument is the key line. While online, an expired profi
 
 Finally, when a profile or photo is updated, the cached copy would be wrong, so those methods call invalidate before writing to Firestore. The next getUser for that user is then a cache miss and loads the updated data. Methods like createUser, saveProfile and currentUser instead call put directly so the new data is available immediately.
 
-#### 4.1.1.3
+#### 4.1.2.2 Image cache
+
+The image cache was used to cache images throughout the application such as profile pictures, avatars, activities, among others.
+
+- Tomas - User profile picture
+
+```dart
+Future<bool> savePhoto(String uid, String pickedPath) async {
+    final path = await _uploads.save('profile_$uid.jpg', pickedPath);
+    return _queue.submit(
+      PendingWrite(
+        kind: WriteKind.profilePhoto,
+        docId: uid,
+        payload: {'path': path},
+      ),
+    );
+  }
+```
+
+The user repository stores the image itself to the queue for when the connection resumes. However from the view uses the library `CachedNetworkImage` with the URL that the viewmodel provides and shows the cached value, if there is no cache then the view defaults to an icon.
+
+```dart
+Image(
+  image: CachedNetworkImageProvider(
+  vm.user.photoUrl!,),
+  fit: BoxFit.cover,
+  errorBuilder: (_, _, _) => placeholder,
+```
 
 ### 4.1.3 Multithreading
 
