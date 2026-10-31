@@ -2348,3 +2348,5 @@ The contributions to the subteams can be found in the group's [project](https://
 # 8. App Release 
 
 Flutter: https://appdistribution.firebase.google.com/testerapps/1:580156532608:android:0d64372da7f06ffa0e0365/releases/5e1a2tbpopk68?utm_source=firebase-console
+
+Kotlin: https://appdistribution.firebase.google.com/testerapps/1:580156532608:android:588cf6852e7e6e540e0365/releases/01khg8ls7doeo?utm_source=firebase-console
