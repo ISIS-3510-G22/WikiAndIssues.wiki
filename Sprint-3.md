@@ -1597,7 +1597,7 @@ suspend fun flush(reviewRepository: ReviewRepository): Result<Unit> {
 | Nearby friends alert | This feature allows users to share live location with their friends. The feature doesn't show the actual location, but it alerts friends when they are nearby (1-2 km radius) | Anais | Context aware feature | N/A | N/A | N/A |
  
  
-### 5.2 Kotlin
+## 5.2 Kotlin
  
 | Name | Description | Person | Sprint 2 Characteristics | Multithread/Con. | Local Storage | Cache |
 |---|---|---|---|---|---|---|
@@ -1637,3 +1637,9 @@ suspend fun flush(reviewRepository: ReviewRepository): Result<Unit> {
 | Most liked activity types | With the analytics pipeline, the app recommends public activities with tags that match the ones the user has liked, and shows them as suggestions when the user creates a plan. | Valentina | BQ Type 2 feature | N/A | N/A | N/A |
 | Leave a Review | Leaves a rating and message review on a past plan, also while offline. | Andrea | Simple feature | The queued reviews are sent in order when My Plans detects the reconnection and when the review screen opens online. | The reviews are queued in a local file. | N/A |
 | Rating by plan type | Calculates the average rating of each type of plan from the reviews of the plans the user took part in. | Andrea | BQ Type 2 feature | The reviews of each past plan are read in parallel with async on Dispatchers.IO and the grouping by tag runs on Dispatchers.Default. | N/A | N/A |
+
+# 6. Ethics video
+
+The ethics video for the sprint can be found in this youtube link: https://youtu.be/nDQrHyzPKwg
+
+# 7. Collaboration
