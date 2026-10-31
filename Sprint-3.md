@@ -1271,6 +1271,58 @@ suspend fun getGroups(uid: String): List<CrewGroupEntity>
 ```
  
 The view model saves the groups and friends after a successful online load, the members after their profiles arrive and the friends again after their photos arrive. Nothing is saved from fallback data. When the phone is offline the view model reads these tables instead of asking Firestore.
+
+- Valentina - Activities using Room
+
+I used a Room database called activities.db for the Activities, Activity Detail and Create Activity views. It has three tables and every row has a cachedFor column with the id of the user, which is part of each primary key so another account on the same phone never sees these rows.
+
+| Table | Contents |
+|---|---|
+| activities | Each activity with its name, address, price, visibility, owner, photo URL, coordinates and the position it had on screen |
+| activity_likes | One row per user that liked an activity |
+| activity_tags | One row per tag of an activity, with its position so the tags keep their order |
+
+I chose a relational database because the likes and the tags are lists inside each activity that change on their own. Liking an activity only rewrites its rows in activity_likes, and the tag filters of the All tab can read the tags without rebuilding every activity. Both child tables have a foreign key with cascade, so deleting an activity also deletes its likes and tags:
+
+```kotlin
+@Entity(
+    tableName = "activity_likes",
+    primaryKeys = ["cachedFor", "activityId", "userId"],
+    foreignKeys = [
+        ForeignKey(
+            entity = ActivityEntity::class,
+            parentColumns = ["cachedFor", "id"],
+            childColumns = ["cachedFor", "activityId"],
+            onDelete = ForeignKey.CASCADE
+        )
+    ]
+)
+data class ActivityLikeEntity(
+    val cachedFor: String,
+    val activityId: String,
+    val userId: String
+)
+```
+
+The DAO has two transactions: replaceAll that replaces the whole list of a user after a successful load from Firestore, so the screen never reads half of an old list and half of a new one. save replaces a single activity after it is liked, edited or created offline:
+
+```kotlin
+@Transaction
+suspend fun replaceAll(
+    uid: String,
+    activities: List<ActivityEntity>,
+    likes: List<ActivityLikeEntity>,
+    tags: List<ActivityTagEntity>
+) {
+    deleteActivities(uid)
+    upsertActivities(activities)
+    insertLikes(likes)
+    insertTags(tags)
+}
+```
+
+ActivityRepository reads these tables first when Activities opens, so the list shows right away even without a connection, and writes them again after every successful load.
+
  
 #### 4.2.1.2 DataStore Preferences for Plan Drafts
  
@@ -1312,6 +1364,29 @@ private val Context.crewPrefsStore by preferencesDataStore(name = "crew_prefs")
 The selected tab is saved on the IO thread every time the user taps a tab and restored when the view model starts. A flag stops a late restore from overwriting a tab the user just tapped.
  
 The counters are what makes this store useful for the eventual connectivity scenario. They are read at the start of every load, before any network call, so the saved number is on screen at once and the counter never goes blank. They are saved again after each successful online count. When the phone is offline the friend requests counter shows the saved number minus the number of answers waiting in the queue, so answering a request offline lowers it right away.
+
+- Valentina - Last update time and recommendations in Activities
+
+`ActivityPreferences` uses DataStore Preferences to keep two small values of the Activities view. It is saved as a key-value as each one is a single value that is always read and written whole. The id of the user is part of every key so another account on the same phone never reads them.
+
+| Key | Value | Used for |
+|---|---|---|
+| last_updated_<uid> | Long | The time of the last successful load, shown in the offline banner |
+| recommended_ids_<uid> | String | The ids of the activities recommended by our BigQuery model, so the For You tab still works offline |
+
+```kotlin
+private val Context.activityPreferencesStore by preferencesDataStore(name = "activity_preferences")
+
+suspend fun getLastUpdated(uid: String): Long? = store.data.first()[lastUpdatedKey(uid)]
+
+suspend fun setRecommendedIds(uid: String, ids: List<String>) {
+    store.edit { it[recommendedKey(uid)] = ids.joinToString(",") }
+}
+```
+
+Both values are read at the start of every load, before any network call, and saved again after each successful online load. If the recommendations can't be fetched, the view model uses the saved ids instead.
+
+
  
 #### 4.2.1.3 Local JSON Files
  
@@ -1402,6 +1477,34 @@ suspend fun add(review: PendingReview): Result<Unit> {
 ```
  
 Every function returns a Result so a failure when reading or writing a file is shown as a message and never crashes the screen. I used files instead of Room here as each one is a single list or queue that is always read and written whole.
+
+- Valentina - Offline action queue, Explore plans and profile
+
+I used local files for three things, all are in the LocalStorageProvider, which reads and writes on the IO thread.
+
+1. PendingActionRepository stores every action made without a connection (save, like or delete an activity, edit the profile, add or delete a payment method) as a JSON list. Each action is added and removed with storage.update, so two actions queued at the same time never overwrite each other:
+
+```kotlin
+suspend fun add(action: PendingAction) {
+    val file = fileName() ?: return
+    storage.update(file) { json ->
+        (json.toJsonList { it.toPendingAction() } + action).toJsonString { it.toJson() }
+    }
+}
+```
+
+2. The public plans of Explore, `explore_plans.json`. Firestore is queried, so offline data comes from this file and not from Firebase's own cache. The file is only rewritten after a successful answer from the server:
+```kotlin
+suspend fun getCachedPlans(): List<Plan> =
+    runCatching { storage.read(cacheFile).toJsonList { it.toPlan() } }.getOrDefault(emptyList())
+
+suspend fun cachePlans(plans: List<Plan>) {
+    storage.write(cacheFile, plans.toJsonString { it.toJson() })
+}
+```
+
+3. The profile of the user, `profile_<uid>.json`, used by Profile and Edit Profile when there is no connection. The pending profile edits are applied on top of it, so the user sees their latest changes. Files are used here because each one is a single list or object that is always read and written whole, so it doesn't need queries or relations.
+
  
 ### 4.2.2 Caching
  
