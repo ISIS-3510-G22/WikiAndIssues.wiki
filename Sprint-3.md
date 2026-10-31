@@ -414,12 +414,6 @@ Before the full list of features used in this sprint we will present the strateg
  
 **Flutter:**
  
-## 4. Local storage, Catching, Multi-threading, and Concurrency strategies used throughout this sprint.
- 
-Before the full list of features used in this sprint we will present the strategies used by each team member for their deliverable. In this list we will present the definition of each strategy and an exploration of one place that they were used on the app. However, in the feature table on section **5.** below we will document the full use of these strategies on each feature.
- 
-Flutter:
- 
 ### 4.0.1 Queue for sending data
  
 This is a strategy we used to manage the facts that many requests for our application are user interactible (i.e the plan creation form) thus it was important for us to allow an offline storage of all those request that should resolve once the connection comes back on. The implementation of this strategy was two abstract classes `WriteQueue` and `PendingWrite`. 
