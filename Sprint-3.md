@@ -153,7 +153,6 @@ Kotlin:
 | **Storage type** | DataStore Preferences, plus the offline action queue saved as a JSON file through `PendingActionRepository` |
 | **Stored data type** | The draft fields (name, date, hour, minute, location, participant count, visibility, activityIds, origin and sourceId), plus the serialized `CreatePlan` pending action |
  
-<!-- PASTE: GIF or screenshots of Create Plan offline → "Saved offline" dialog → plan appears after reconnecting -->
 | Field | Description |
 |---|---|
 | **ID** | 3. Invite Friends/Groups View |
@@ -164,7 +163,6 @@ Kotlin:
 | **Storage type** | Local JSON file per user, plus the offline action queue saved as a JSON file through `PendingActionRepository` |
 | **Stored data type** | Each contact's id, name, handle and photo URL, plus the serialized `SendInvite` pending action with the planId and contactId |
  
-<!-- PASTE: GIF or screenshots of Invite offline → contacts from the file → invite queued → banner clears after reconnecting -->
  
 | Field | Description |
 |---|---|
@@ -176,7 +174,6 @@ Kotlin:
 | **Storage type** | Room, a local SQLite relational database, plus the offline action queue for RSVPs |
 | **Stored data type** | Plan metadata, activity list and participant list, plus the serialized `SetRsvp` pending action |
  
-<!-- PASTE: GIF or screenshots of Plan Detail offline (cached plan) → never-loaded plan → RSVP queued → banner clears after reconnecting -->
  
 | Field | Description |
 |---|---|
@@ -188,7 +185,6 @@ Kotlin:
 | **Storage type** | N/A |
 | **Stored data type** | N/A |
  
-<!-- PASTE: GIF or screenshots of Login offline (button disabled) → button re-enables after reconnecting -->
  
 | Field | Description |
 |---|---|
