@@ -1643,3 +1643,5 @@ suspend fun flush(reviewRepository: ReviewRepository): Result<Unit> {
 The ethics video for the sprint can be found in this youtube link: https://youtu.be/nDQrHyzPKwg
 
 # 7. Collaboration
+
+The contributions to the subteams can be found in the group's [project](https://github.com/orgs/ISIS-3510-G22/projects/1) which records every pull request and issue that was tackled by the team. The contributions in both subteams can be seen in their pull requests for [Flutter](https://github.com/ISIS-3510-G22/Flutter/pulls) and [Kotlin](https://github.com/ISIS-3510-G22/Kotlin/pulls).
