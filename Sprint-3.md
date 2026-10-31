@@ -123,7 +123,7 @@ The tables in **3.1.2** will reference both the antipatterns, mentioned in chapt
  
 In order to protect our app's views from loosing functionality due to a loss in connection we defined the following eventual connectivity scenarios for each one. 
  
-Flutter:
+**Flutter:**
  
 | Field | Description |
 |---|---|
@@ -174,8 +174,68 @@ Flutter:
 | **Caching + retrieving** | Image Cache, LRU places cache |
 | **Storage type** | Local Relational Database tables and image cache |
 | **Stored data type** | String, Number, float, File |
- 
-Kotlin:
+
+| Field | Description |
+|---|---|
+| **ID** | 6. Explore, Explore Map and Public Plan Detail |
+| **Event Description** | The user opens Explore, its map or the detail of a public plan without a connection, or loses connectivity while browsing. |
+| **System response** | All three views read the last Explore snapshot saved on the phone: Explore hides plans whose dates have passed, the map shows the saved pins (GPS keeps working), and the detail loads activities from the snapshot and photos from the image cache instead of loading indefinitely. Each view shows an offline banner, e.g. "You're offline. Showing plans from your last visit; dates and ratings may have changed." The views reload when the connection returns or when the user refreshes. If nothing was ever saved, the user sees "Connect to discover plans" or "Connect to see plans near you." |
+| **Antipatterns avoided** | 2, 3.3, 4.1, 4.4, 4.5, 7 |
+| **Caching + retrieving** | Strategy 5 (cache first, then network) + image cache (`CachedNetworkImage`) + map tile cache |
+| **Storage type** | Local file (`explore.json`) + preferences (filters and map radius) |
+| **Stored data type** | JSON files (`ExploreSnapshot`, `List<Activity>`) |
+
+| Field | Description |
+|---|---|
+| **ID** | 7. Plan Route View |
+| **Event Description** | The user opens a plan's route, switches between walking and driving, or reorders the stops while offline. |
+| **System response** | The route is looked up in the LRU cache, then in the file saved for that plan and mode, then on the network (8-second timeout, decoded in an isolate). If none is available, the map draws straight lines with "The real route needs a connection." Map areas already viewed still load. A new stop order is saved in the local copy of the plan, queued, and marked "Waiting to sync" until it reaches the other participants. |
+| **Antipatterns avoided** | 4.1, 4.2, 4.6, 5.4, 7, 9 |
+| **Caching + retrieving** | Custom LRU cache limited by total route points + map tile cache valid for 30 days |
+| **Storage type** | Local file per plan and mode (`routes/<planId>_<mode>.json`) + `split_outbox` write queue |
+| **Stored data type** | JSON files (`PlanRoute`), `List<String>` (stop IDs) |
+
+| Field | Description |
+|---|---|
+| **ID** | 8. Plan Expenses View |
+| **Event Description** | The user opens a plan's expenses or chooses their payment method while offline. |
+| **System response** | The list, the total and each person's payment methods load from the local database, with the banner "You're offline. Showing expenses as last saved." If the plan was never saved, the view shows "Connect to load this plan's expenses." A chosen payment method is saved on the phone, queued, and confirmed to the user with a message. |
+| **Antipatterns avoided** | 2, 3.3, 4.5, 4.6, 7, 9 |
+| **Caching + retrieving** | Local first, then server (only server responses update the local copy, never Firebase's cache) |
+| **Storage type** | Local relational database (SQLite) + `split_outbox` write queue |
+| **Stored data type** | `List<Expense>`, `Map<String, String>` |
+
+| Field | Description |
+|---|---|
+| **ID** | 9. Manage Splits View |
+| **Event Description** | The user opens a plan's splits, or marks a debt as paid or undoes it, while offline. |
+| **System response** | Debts are calculated on the phone with `simplifyDebts` from the local expenses and payments, with the banner "You're offline. Balances use the expenses saved on your phone." A new payment gets an ID generated on the phone, so resending it never duplicates it, and it can be undone even while it is still queued. |
+| **Antipatterns avoided** | 2, 4.5, 4.6, 7, 9 |
+| **Caching + retrieving** | Local first, then server |
+| **Storage type** | Local relational database (SQLite) + `split_outbox` write queue |
+| **Stored data type** | `List<SplitRow>` (calculated), `Settlement` |
+
+| Field | Description |
+|---|---|
+| **ID** | 10. Create/Edit Expense View |
+| **Event Description** | The user saves, edits or deletes an expense while offline, including custom amount splits. |
+| **System response** | The change appears immediately with the label "Waiting to sync" and is queued. The banner reads "You're offline. Expenses you save or delete stay on your phone and sync when you're back online." If the edited expense was deleted by another participant in the meantime, the edit is discarded and the user is notified. |
+| **Antipatterns avoided** | 1, 2, 4.6, 9 |
+| **Caching + retrieving** | N/A |
+| **Storage type** | SQLite + `split_outbox` write queue |
+| **Stored data type** | `Expense` |
+
+| Field | Description |
+|---|---|
+| **ID** | 11. Reset Password View |
+| **Event Description** | The user tries to send the reset email without a connection, or on Wi-Fi without internet access. |
+| **System response** | The send button is disabled and the typed email is kept, with the message "Sending the reset email needs a connection. Your email stays here." The button is enabled again when the connection returns. On Wi-Fi without internet, the request stops after 8 seconds instead of loading indefinitely. |
+| **Antipatterns avoided** | 1.2, 3.1, 7 |
+| **Caching + retrieving** | N/A |
+| **Storage type** | N/A |
+| **Stored data type** | N/A |
+
+**Kotlin:**
 
 | Field | Description |
 |---|---|
