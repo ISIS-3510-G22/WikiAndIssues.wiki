@@ -1646,6 +1646,6 @@ The ethics video for the sprint can be found in this youtube link: https://youtu
 
 The contributions to the subteams can be found in the group's [project](https://github.com/orgs/ISIS-3510-G22/projects/1) which records every pull request and issue that was tackled by the team. The contributions in both subteams can be seen in their pull requests for [Flutter](https://github.com/ISIS-3510-G22/Flutter/pulls) and [Kotlin](https://github.com/ISIS-3510-G22/Kotlin/pulls).
 
-8. App Release 
+# 8. App Release 
 
 Flutter: https://appdistribution.firebase.google.com/testerapps/1:580156532608:android:0d64372da7f06ffa0e0365/releases/5e1a2tbpopk68?utm_source=firebase-console
