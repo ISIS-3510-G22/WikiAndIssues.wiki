@@ -178,7 +178,7 @@ Flutter:
 
 This is a strategy we used to manage the facts that many requests for our application are user interactible (i.e the plan creation form) thus it was important for us to allow an offline storage of all those request that should resolve once the connection comes back on. The implementation of this strategy was two abstract classes `WriteQueue` and `PendingWrite`. 
 
-The `PendingWrite` abstract class is basically an entry of the queue looks like this:
+The `PendingWrite` class is basically an entry of the queue looks like this:
 
 ```dart
 class PendingWrite<K extends Enum> {
@@ -202,10 +202,10 @@ With this the `WriteQueue` abstract class then has 4 important methods.
 
 1. `start()`: This method starts the queue and listens to the connectivity repository for changes in the connectivity status of the application to call the `flush() method`
 2. `flush()`: This calls the method `send()` for all the enqueued PendingWrites.
-3. `sumbit()`: This method queues another PendingWrite to the queue.
+3. `sumbit()`: This method queues another PendingWrite to the queue or sends if online.
 4. `send()`: Sends the PendingWrite 
 
-What this abstraction lets us do 
+What this abstraction lets us implement queues repositories for each function we might need (i.e Edit activity, edit profile, send friend request) and altought itself isn't responsible for the business logic (that's the repositories' job) it will save any type of implementation we give it and take ask the repositories to send the information when the connection allows it.
  
 ### 4.1.1 Local Storage
 
