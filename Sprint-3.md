@@ -1875,6 +1875,42 @@ companion object {
 | Eviction | Least recently used | When the 26th profile comes in, the one that has gone longest without being read is dropped. |
  
 The method that loads users takes the ones already in the cache, asks Firestore only for the missing ones in chunks of 30 (the limit of a whereIn query) and returns them in the order that was requested. If the friends and the group members together are more than 25 different people, the least recently used profiles are evicted while the list loads. The screen still works as anything missing is fetched again. The method that loads one user always goes to Firestore and refreshes the cache entry, so User Detail never shows outdated payment methods. The cache has no expiry so a profile edited elsewhere shows up after the app restarts. LruCache is thread safe by itself so the parallel loads of My Crew can use it.
+
+
+- Valentina - Activities in memory
+
+`ActivityMemoryCache` uses Android's LRU Cache to keep the activities that were opened in memory, so Activity Detail and Create Activity don't have to go to Room or Firestore every time.
+
+| Parameter | Value | Why |
+|---|---|---|
+| Key | The activity id | It is the same id Firestore and Room use, so a hit maps straight to one activity. |
+| Value | `Activity` | The full activity the screens need, with its likes and tags. |
+| `maxSize` | 50 entries | LruCache counts entries here. |
+| Eviction | Least recently used | When the 51st activity tries to be saved, the one that has gone longest without being read is dropped. |
+
+```kotlin
+object ActivityMemoryCache {
+    private const val MAX_ACTIVITIES = 50
+
+    private val cache = LruCache<String, Activity>(MAX_ACTIVITIES)
+
+    fun get(activityId: String): Activity? = cache.get(activityId)
+
+    fun put(activity: Activity) {
+        cache.put(activity.id, activity)
+    }
+
+    fun refresh(activities: List<Activity>) {
+        val cachedIds = cache.snapshot().keys
+        activities.filter { it.id in cachedIds }.forEach(::put)
+    }
+
+    fun clear() = cache.evictAll()
+}
+```
+
+When the full list arrives from Firestore, only the activities that are already in the cache are updated, so the cache never shows an old version of an activity but it also doesn't fill up with activities the user never opened. `getCachedActivity()` checks memory first, then the database, and puts the result back in memory. It is cleared when a user signs out.
+
  
 #### 4.2.2.2 Image Cache with Coil
  
@@ -1896,6 +1932,28 @@ AsyncImage(
  
 I set both cache keys to the photo URL on purpose. When a user changes their photo, the URL changes, so the new key misses the cache and the new photo is downloaded instead of the old one being shown forever. If a user has no photo, or the image can't load offline, their initials are drawn underneath, so the avatar is never empty.
  
+- Valentina - Activity and profile photos
+
+The photos of Activities, Activity Detail, Profile and Edit Profile use a `CachedImage` composable with a Coil `ImageLoader`.
+
+```kotlin
+private fun build(context: Context) = ImageLoader.Builder(context)
+    .memoryCache { MemoryCache.Builder(context).maxSizePercent(MEMORY_PERCENT).build() }
+    .diskCache {
+        DiskCache.Builder()
+            .directory(context.cacheDir.resolve("image_cache"))
+            .maxSizeBytes(DISK_SIZE_BYTES)
+            .build()
+    }
+    .respectCacheHeaders(false)
+    .crossfade(true)
+    .build()
+```
+
+
+The loader is created once and shared by every screen. If a photo can't load, the placeholder is shown so the card is never empty.
+
+
 #### 4.2.2.3 ArrayMap Cache for the Weather Forecast
  
 - Andrea - Rain forecast in My Plans
@@ -1917,6 +1975,24 @@ companion object {
 ```
  
 The method that gets the forecast follows three steps. First it returns the cache if it is fresh. If it is not, it fetches the forecast and replaces the cache. If the fetch fails and there is an old copy, it returns the old copy instead of an error so the rain information still shows when the connection is bad.
+
+- Valentina - Google Places search in Create Activity
+
+`CreateActivityViewModel` keeps the results of the Google Places address search in an ArrayMap. I chose an ArrayMap because it holds at most 30 searches and it uses less memory than a HashMap. The key is the query in lowercase and without spaces at the ends.
+
+```kotlin
+private const val MAX_CACHED_SEARCHES = 30
+private val searchCache = ArrayMap<String, List<PlaceResult>>()
+
+private fun rememberSearch(query: String, results: List<PlaceResult>) {
+    if (searchCache.size >= MAX_CACHED_SEARCHES) searchCache.removeAt(0)
+    searchCache[query] = results
+}
+```
+
+Before calling the API, the view model checks the map. When there is an identical search to a previous one, the suggestions show right away and the API is not called, which saves requests when the user deletes and retypes part of the address. When the map is full, one entry is removed before adding the new one, so it never goes past 30 searches.
+
+
  
 ### 4.2.3 Multithreading
  
@@ -2004,6 +2080,53 @@ val filtered = withContext(Dispatchers.Default) {
     plansForTab(current.allPlans, current.selectedTab)
 }
 ```
+
+- Valentina - Activities loading and sharing an activity
+
+1. Coroutines with IO. When Activities loads, the activities, the recommendations from BigQuery and the location of the user are three independent tasks, so they start at the same time with `async` inside `withContext(Dispatchers.IO)`. The screen waits about as long as the slowest one instead of the sum of the three. 
+
+```kotlin
+val (result, recommended, location) = withContext(Dispatchers.IO) {
+    val activities = async { if (isOnline) fetchAndCache() else Result.success(cached) }
+    val recommended = async { if (isOnline) fetchRecommended() else cachedRecommended }
+    val location = async { locationService.currentLocation() }
+    Triple(activities.await(), recommended.await(), location.await())
+}
+```
+
+2. `Dispatchers.Default`. Calculating the distance to every activity and filtering and sorting the list by tab and tags runs on the pool, so the screen doesn't freeze when the list is long.
+
+```kotlin
+val (distances, filtered) = withContext(Dispatchers.Default) {
+    val distances = location?.let {
+        current.allActivities
+            .filter { it.lat != null && it.lng != null }
+            .associate { activity -> activity.id to locationService.distanceKm(location, activity.lat!!, activity.lng!!) }
+    }.orEmpty()
+    distances to filterFor(current, distances)
+}
+```
+
+3. IO then Main when sharing an activity. Sharing an activity downloads the photo of the activity to a file, so it starts on `Dispatchers.IO`. Opening the share sheet for the activity happens on the Main thread, so it switches with `withContext(Dispatchers.Main)`.
+
+```kotlin
+viewModelScope.launch(Dispatchers.IO) {
+    val imageUri = try {
+        if (isOnline) downloadPhoto(activity) else null
+    } catch (e: IOException) {
+        null
+    }
+
+    withContext(Dispatchers.Main) {
+        _uiState.update { it.copy(isSharing = false) }
+        getApplication<Application>().startActivity(shareIntent(activity, imageUri))
+    }
+}
+```
+If there is no connection or the download fails, the activity is shared as text only, so the functionality always works.
+
+
+
  
 ### 4.2.4 Concurrency
  
@@ -2082,6 +2205,58 @@ suspend fun flush(reviewRepository: ReviewRepository): Result<Unit> {
  
 7. Timeouts when the phone says it is online but the connection does not work. A Firestore write only completes when the server confirms it, so with a bad connection a button would wait forever. The loads and the friend answers run inside withTimeoutOrNull(8_000) and fall back to the saved data or to the queue. The counters in My Crew use a shorter limit of 2 seconds as nobody should wait for a secondary number. On timeout the saved number stays and no message is shown.
 8. Safe writes to the same file. The two queues are edited with storage.update, which reads and writes under one mutex. If the user answers two friend requests quickly each coroutine waits for its turn and neither answer is lost.
+
+9. One sync at a time for the offline queue. `OfflineSyncService` uploads the queue of offline actions. Only one coroutine goes through the queue at a time, the actions are uploaded in the order they were made, and the same action is never uploaded twice. If the phone goes offline in the middle, the loop stops and the remaining actions wait for the next reconnect.
+
+10. Cancelling actions that never reached the server. If the user creates an activity offline and then deletes it before reconnecting, there is nothing to delete on the server. `deleteActivityOffline` removes the queued save and likes of that activity and only queues a delete if the activity was already uploaded to Firestore:
+
+```kotlin
+suspend fun deleteActivityOffline(activity: Activity) {
+    val related = pendingActions.getAll().filter {
+        (it is PendingAction.SaveActivity && it.activityId == activity.id) ||
+            (it is PendingAction.SetLiked && it.activityId == activity.id)
+    }
+    val neverUploaded = related.any { it is PendingAction.SaveActivity && it.isNew }
+    related.forEach { pendingActions.remove(it.id) }
+    if (!neverUploaded) pendingActions.add(PendingAction.DeleteActivity(activity.id, activity.photoUrl))
+    activityRepository.removeCachedActivity(activity.id)
+}
+```
+
+11. `CreateActivityViewModel` gets the id of a new activity from Firestore (`activities.document().id`) before saving, which doesn't need a connection. The same id is used whether the activity is sent right away or queued, and uploading a queued activity twice can never create a duplicate.
+
+12. Every letter typed in the address field cancels the previous search job and starts a new one after 300 ms. Only the last search uses the Places API:
+
+```kotlin
+searchJob?.cancel()
+searchJob = viewModelScope.launch {
+    delay(300)
+    val results = placesRepository.search(value.trim(), locationService.currentLocation())
+        .onSuccess { rememberSearch(query, it) }
+        .getOrDefault(emptyList())
+    _uiState.update { it.copy(placeSuggestions = results) }
+}
+```
+
+13. Ignoring results that are no longer needed. The filtering of Activities uses `Dispatchers.Default`. If the user changes tab or tags while it runs, the result of the old filter is dropped instead of replacing the new one:
+
+```kotlin
+_uiState.update {
+    if (it.selectedTab != current.selectedTab || it.selectedTags != current.selectedTags) it
+    else it.copy(distancesKm = distances, filteredActivities = filtered)
+}
+```
+
+14. The Activities, Activity Detail, Explore and Profile view models use `NetworkMonitor.isOnline` and compare the new value with the saved one. Only the change from offline to online sends the queue and reloads the screen.
+
+```kotlin
+networkMonitor.isOnline.collect { online ->
+    val reconnected = online && !_uiState.value.isOnline
+    _uiState.update { it.copy(isOnline = online) }
+    if (reconnected) loadActivities()
+}
+```
+
 # 5. List of implemented features
  
 ## 5.1 Flutter
