@@ -1144,6 +1144,8 @@ val planId = UUID.randomUUID().toString()
 
 # 5. List of implemented features
 
+## 5.1 Flutter
+
 | Name | Short description | Person in charge | Sprint 2 Characteristics | Multithread/Con. | Local Storage | Cache |
 |------|-------------------|------------------|--------------------------|------------------|---------------|-------|
 | Login | This feature allows the user to be authenticated into PlanSync via the Firebase Authentication service. | Tomas | Authentication feature | N/A | N/A | N/A |
@@ -1171,7 +1173,7 @@ val planId = UUID.randomUUID().toString()
 | Nearby friends alert | This feature allows users to share live location with their friends. The feature doesn't show the actual location, but it alerts friends when they are nearby (1-2 km radius) | Anais | Context aware feature | N/A | N/A | N/A |
 
 
-### 4.2 Kotlin
+### 5.2 Kotlin
 
 | Name | Description | Person | Sprint 2 Characteristics | Multithread/Con. | Local Storage | Cache |
 |---|---|---|---|---|---|---|
