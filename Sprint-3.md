@@ -1,29 +1,29 @@
 # Sprint 3
-
+ 
 ## 1. Corrections from VV Sprint 2
-
+ 
 Flutter:
-
+ 
 During the Viva Voce of the Sprint 2 we had a important note from Camilo with regards to the separation of concerns regarding the MVVM pattern more specifically with the model of the application. Before we had the model be singular entities which were the dart equivalent repreesentation of the entities of the backend. Moreover, we had our repositories, functions and services in the root directory of the application doing the functions specified in the previous sprint. Camilo taugh us that it was important to have all of those separate concerns in a singular **Model** folder and that those other folders should be held within it. 
-
+ 
 With that in mind our root folder now looks like this:
-
+ 
 Model (/model): The model for the MVVM pattern which will hold the business logic of the application
-
+ 
 Data repositories (/model/data): This is the intermediary layer between the ViewModel and the entities. These repositories are going to be in the /data subfolder of the model and they are going to be the ones in charge of connecting to the database and creating the respective models.
-
+ 
 Services (/model/services): These are going to be app wide services exposed to repositories that can be reused on different parts of the application and implement a specialized service that the app needs. 
-
+ 
 ViewModels (/viewmodels): The ViewModels are going to manage view specific logic as well as the state of their assigned views with the use of Flutter's built in ChangeNotifiers. We chose not to introduce a separate domain layer for the ViewModels as between the repositories, services and the ViewModels' logic the full domain layer is already covered, and in favor of keeping the logic lean we chose to skip it.
-
+ 
 Global ViewModels (/viewmodels/global): These special viewmodels with manage app wide logic and state that many views can access to get information not unique to a certain view such as the app's theme or as we will explain further down the offline connectivity state of the app.
-
+ 
 Views (/views): These are going to be Flutter widgets that serve as the UI the user sees and interacts with.
-
+ 
 Utilities (/utils): Are widgets or functions that many views use and can be recycled and unified for less repetitive code.
-
+ 
 ## 2. Implemented business questions
-
+ 
 1. Tomas: 
 
 | Field | Description |
@@ -56,13 +56,24 @@ Utilities (/utils): Are widgets or functions that many views use and can be recy
 | **Rationale** | We believe this is an important business question because PlanSync's value depends on users completing a few key steps while using the app, such as adding friends, creating plans and adding the information of a reimbursement method so the expense split works. If a step has a low completion rate, that step has friction, which means that it could be hard to find or confusing to users, and users who skip these steps are not using the app to its fullest potential. If we know which steps users tend to complete the least, this could help the team decide what to improve. |
 | **Data source** | The users, friend_requests, activities and plans collections that are in Firestore are loaded into BigQuery. The, there is a firestore_export.onboarding_steps view that identifies each step in the app and it marks whether the user completed it. |
 | **Where it is shown** | You can see the result in the [Kotlin analytics LookerStudio board](https://datastudio.google.com/reporting/dd569d13-70e3-4cc0-b493-70ae132e0fd8). This report shows us that, as of October 30, the step that has the least completion rate in PlanSync is the "Connect a payment method", where only 16.67% of users complete it. |
+ 
+4. Andrea (Kotlin)
 
+| Field | Description |
+|---|---|
+| **Business question** | What is the distribution of Android OS versions on which our app is installed? |
+| **Type** | Type 1 (Telemetry) |
+| **Owner** | Andrea Davila |
+| **Rationale** | We believe this is an important business question as the Android version decides which features the app can safely use and which phones we have to keep supporting. If most of our users are on recent versions the team can adopt newer APIs with confidence. If a large share is still on old versions we know that dropping support for them would leave many users out. It also helps with testing as it tells us which versions are worth checking on a real phone before a release. |
+| **Data source** | The Firebase Analytics SDK in the Kotlin app sends the automatic events (first_open, screen_view, user_engagement) with the device information. The daily export of Firebase Analytics to BigQuery loads them into an analytics dataset of the project plansync-bc8f6. The query counts the distinct users grouped by the operating system version of the device and keeps only the events whose app id is exactly com.example.plansync. The exact match is needed as the Flutter app of the team has the package com.example.plansync.flutter and it is exported to the same dataset. |
+| **Where it is shown** | In the Kotlin analytics LookerStudio board, connected live to the BigQuery export. |
+ 
 ## 3. Eventual connectivity scenarios 
-
+ 
 ### 3.1.1 Antipatterns and Test conditions
-
+ 
 The tables in **3.1.2** will reference both the antipatterns, mentioned in chapter 10 of the book. As well as some test conditions defined below in the following table:
-
+ 
 | # | Condition | How to reproduce on a real phone |
 |---|---|---|
 | C1 | Offline at launch, used before | Use the view online → airplane mode → force-stop → open |
@@ -73,13 +84,13 @@ The tables in **3.1.2** will reference both the antipatterns, mentioned in chapt
 | C6 | App killed with queued items | Airplane mode → act → force-stop → airplane mode off → open |
 | C7 | Wi-Fi without internet | Join the hotspot of a phone with mobile data off (exercises the 8 s timeouts) |
 | C-BT | Bluetooth with no internet | Both phones in airplane mode with Bluetooth turned back on |
-
+ 
 ### 3.1.2 Eventual Connectivity scenarios
-
+ 
 In order to protect our app's views from loosing functionality due to a loss in connection we defined the following eventual connectivity scenarios for each one. 
-
+ 
 Flutter:
-
+ 
 | Field | Description |
 |---|---|
 | **ID** | 1. Login View |
@@ -89,7 +100,7 @@ Flutter:
 | **Caching + retrieving** | N/A |
 | **Storage type** | N/A |
 | **Stored data type** | N/A |
-
+ 
 | Field | Description |
 |---|---|
 | **ID** | 2. Plan View |
@@ -99,7 +110,7 @@ Flutter:
 | **Caching + retrieving** | N/A |
 | **Storage type** | File local storage when offline defaulting to network when online. Queued editions|
 | **Stored data type** | JSON files |
-
+ 
 | Field | Description |
 |---|---|
 | **ID** | 3. My Profile View |
@@ -109,7 +120,7 @@ Flutter:
 | **Caching + retrieving** | N/A |
 | **Storage type** | File local storage when offline defaulting to network when online. Queued editions |
 | **Stored data type** | JSON files |
-
+ 
 | Field | Description |
 |---|---|
 | **ID** | 4. My activities view |
@@ -119,7 +130,7 @@ Flutter:
 | **Caching + retrieving** | N/A |
 | **Storage type** | Local Relational Database tables |
 | **Stored data type** | String, Number, float |
-
+ 
 | Field | Description |
 |---|---|
 | **ID** | 5. Create/Edit activities |
@@ -129,9 +140,9 @@ Flutter:
 | **Caching + retrieving** | Image Cache, LRU places cache |
 | **Storage type** | Local Relational Database tables and image cache |
 | **Stored data type** | String, Number, float, File |
-
+ 
 Kotlin:
-
+ 
 | Field | Description |
 |---|---|
 | **ID** | 2. Create Plan View |
@@ -141,7 +152,7 @@ Kotlin:
 | **Caching + retrieving** | `PlanDraftRepository` saves the form to DataStore Preferences on every change and restores it when the screen opens, so the user can leave halfway and pick up where they left off. |
 | **Storage type** | DataStore Preferences, plus the offline action queue saved as a JSON file through `PendingActionRepository` |
 | **Stored data type** | The draft fields (name, date, hour, minute, location, participant count, visibility, activityIds, origin and sourceId), plus the serialized `CreatePlan` pending action |
-
+ 
 <!-- PASTE: GIF or screenshots of Create Plan offline → "Saved offline" dialog → plan appears after reconnecting -->
 | Field | Description |
 |---|---|
@@ -152,9 +163,9 @@ Kotlin:
 | **Caching + retrieving** | Every successful fetch rewrites `contacts_<uid>.json`. The file stores contacts without the plan-specific "invited" mark, because the same friends list is reused across plans. Avatars are cached by Coil (see 4.2.2.2). |
 | **Storage type** | Local JSON file per user, plus the offline action queue saved as a JSON file through `PendingActionRepository` |
 | **Stored data type** | Each contact's id, name, handle and photo URL, plus the serialized `SendInvite` pending action with the planId and contactId |
-
+ 
 <!-- PASTE: GIF or screenshots of Invite offline → contacts from the file → invite queued → banner clears after reconnecting -->
-
+ 
 | Field | Description |
 |---|---|
 | **ID** | 4. Plan Detail View |
@@ -164,9 +175,9 @@ Kotlin:
 | **Caching + retrieving** | Every successful Firestore fetch writes the plan, its activities and its participants to the `plans`, `plan_activities` and `participants` tables in Room on `Dispatchers.IO`. Participant profiles are also kept in an LRU cache and avatars in Coil's cache (see 4.2.2). |
 | **Storage type** | Room, a local SQLite relational database, plus the offline action queue for RSVPs |
 | **Stored data type** | Plan metadata, activity list and participant list, plus the serialized `SetRsvp` pending action |
-
+ 
 <!-- PASTE: GIF or screenshots of Plan Detail offline (cached plan) → never-loaded plan → RSVP queued → banner clears after reconnecting -->
-
+ 
 | Field | Description |
 |---|---|
 | **ID** | 5. Login View (Kotlin) |
@@ -176,28 +187,68 @@ Kotlin:
 | **Caching + retrieving** | N/A. Credentials are never stored by the app; the existing Firebase session is what lets a signed-in user in offline. |
 | **Storage type** | N/A |
 | **Stored data type** | N/A |
-
+ 
 <!-- PASTE: GIF or screenshots of Login offline (button disabled) → button re-enables after reconnecting -->
-
+ 
+| Field | Description |
+|---|---|
+| **ID** | 6. My Plans View |
+| **Event Description** | The user is on the my plans view and the connection of the phone was lost, or the user opens the view while the phone is offline |
+| **System response** | The NetworkMonitor of the application will identify that the connection was lost and the view model will fallback to showing the plans saved in a local file along with an offline banner, so the user can remain on PlanSync even when offline. If the phone says it is online but the request does not answer in 8 seconds the saved plans are shown too. If the user answers an invitation while offline the answer is queued and the plan moves to upcoming right away. The queue is sent and the view refreshes as soon as connection is back |
+| **Antipatterns avoided** | 1.1, 2, 3.1, 4.3, 4.6, 7 |
+| **Caching + retrieving** | Weather ArrayMap cache |
+| **Storage type** | File local storage when offline defaulting to network when online. Queued answers to invitations |
+| **Stored data type** | JSON files |
+ 
+| Field | Description |
+|---|---|
+| **ID** | 7. My Crew View |
+| **Event Description** | The user is on the my crew view and the phone stops receiving connectivity, or the user opens the view while the phone is offline |
+| **System response** | The app will show the user a banner of the connection loss. And the view model, now knowing that the connection was lost, will default to the local db for the groups and friends and to the saved values for the tab and the counters, so that the user can remain in the page. The buttons to create groups and to see group invites are disabled while offline and the banner tells the user that group functionalities are not available. If the phone says it is online but the request does not answer in 8 seconds the saved crew is shown too. After the connection is back the view model will redirect to the firestore backend |
+| **Antipatterns avoided** | 1.1, 2, 3.1, 4.3, 4.6, 7 |
+| **Caching + retrieving** | Users LRU cache |
+| **Storage type** | Local Relational Database tables and Preferences |
+| **Stored data type** | String, Number, Boolean |
+ 
+| Field | Description |
+|---|---|
+| **ID** | 8. Leave a Review |
+| **Event Description** | The user is writing a review of a past plan when suddenly the connection of the phone stopped |
+| **System response** | The app will notify the user of the loss of connection and save the review in a queue in a local file instead of sending it. The screen closes so the button does not hang and if the user opens the review again it shows what they wrote. When the connection comes back the queue is sent and the review is saved in the server |
+| **Antipatterns avoided** | 1.1, 2, 3.1, 4.3, 4.4, 4.6, 5.4 |
+| **Caching + retrieving** | N/A |
+| **Storage type** | File local storage. Queued reviews |
+| **Stored data type** | JSON files |
+ 
+| Field | Description |
+|---|---|
+| **ID** | 9. Friend Requests View |
+| **Event Description** | The user is trying to accept or deny a friend request when suddenly the connection of the phone stopped, or the user opens the view while the phone is offline |
+| **System response** | The view will show an offline banner and the list of requests will fallback to the saved list in a local file. When the user accepts or denies a request the answer is queued, the request disappears from the list and the counter in my crew goes down. If the phone says it is online but the answer does not complete in 8 seconds the answer is queued too. When the connection comes back the queue is sent and the new friend shows in my friends |
+| **Antipatterns avoided** | 1.1, 2, 3.1, 4.3, 4.4, 4.6, 5.4 |
+| **Caching + retrieving** | N/A |
+| **Storage type** | File local storage when offline defaulting to network when online. Queued answers |
+| **Stored data type** | JSON files |
+ 
 ## 4. Local storage, Catching, Multi-threading, and Concurrency strategies used throughout this sprint.
-
+ 
 Before the full list of features used in this sprint we will present the strategies used by each team member for their deliverable. In this list we will present the definition of each strategy and an exploration of one place that they were used on the app. However, in the feature table on section **5.** below we will document the full use of these strategies on each feature.
-
+ 
 Flutter:
-
+ 
 ### 4.0.1 Queue for sending data
-
+ 
 This is a strategy we used to manage the facts that many requests for our application are user interactible (i.e the plan creation form) thus it was important for us to allow an offline storage of all those request that should resolve once the connection comes back on. The implementation of this strategy was two abstract classes `WriteQueue` and `PendingWrite`. 
-
+ 
 The `PendingWrite` class is basically an entry of the queue looks like this:
-
+ 
 ```dart
 class PendingWrite<K extends Enum> {
   final int? id;
   final K kind;
   final String docId;
   final Map<String, dynamic> payload;
-
+ 
   const PendingWrite({
     this.id,
     required this.kind,
@@ -206,30 +257,28 @@ class PendingWrite<K extends Enum> {
   });
 }
 ```
-
+ 
 It holds and `id` which is the identifier of that entry in the queue. `kind` which is an abstract enum allowing for the event to have a specific action (write, like, delete, etc). `docId` which is the document id of firebase and finally the payload which can basically be any json by transforming a map into it.
-
+ 
 With this the `WriteQueue` abstract class then has 4 important methods.
-
+ 
 1. `start()`: This method starts the queue and listens to the connectivity repository for changes in the connectivity status of the application to call the `flush() method`
 2. `flush()`: This calls the method `send()` for all the enqueued PendingWrites.
 3. `sumbit()`: This method queues another PendingWrite to the queue or sends if online.
 4. `send()`: Sends the PendingWrite 
-
 What this abstraction lets us implement queues repositories for each function we might need (i.e Edit activity, edit profile, send friend request) and altought itself isn't responsible for the business logic (that's the repositories' job) it will save any type of implementation we give it and take ask the repositories to send the information when the connection allows it.
  
 ### 4.1.1 Local Storage
-
+ 
 For local storage we used various strategies that helped solve different features throughout the app.
-
+ 
 #### 4.1.1.1 Local Relational Database
-
+ 
 PlanSync used a local relational database for doing local storage of certain data used in the app such as activities, .... . The initialization of the local storage db took place in the `local_database.dart` file where the tables of the database where instantiated. The reason we made this a single shared file was so that the app didn't have to use multiple instances of the db singleton and the shared logic stayed in a single file. As the name of the strategy states this is basically a second backend for the application in where there is stored data and the repositories can access them through the local_store repositories instead of the usual firebase backend when needed.
-
+ 
 - Tomas - Activities through local relational database
-
 In order to protect the features relating to activities with a local db the following tables were created:
-
+ 
 ```mermaid
 erDiagram
     activities ||--o{ activity_lists : "activityId"
@@ -254,9 +303,9 @@ erDiagram
         INTEGER position
     }
 ```
-
+ 
 **`activities`**
-
+ 
 | Column | Type | Constraint |
 |---|---|---|
 | `id` | TEXT | PRIMARY KEY |
@@ -271,50 +320,50 @@ erDiagram
 | `photoUrl` | TEXT | nullable |
 | `lat` | REAL | nullable |
 | `lng` | REAL | nullable |
-
+ 
 **`activity_lists`**
-
+ 
 | Column | Type | Constraint |
 |---|---|---|
 | `uid` | TEXT | NOT NULL, PK |
 | `list` | TEXT | NOT NULL, PK (`owned` / `liked` / `recommended`) |
 | `activityId` | TEXT | NOT NULL, PK, REFERENCES `activities(id)` |
 | `position` | INTEGER | NOT NULL |
-
+ 
 #### Example
-
+ 
 `activities`
-
+ 
 | id | ownerId | name | expectedPrice | tags | visibility | likedBy |
 |---|---|---|---|---|---|---|
 | `a1` | `u_tomas` | Picnic in Simón Bolívar | 0 | `["outdoors","free"]` | public | `["u_tomas"]` |
 | `a2` | `u_anais` | Andrés Carne de Res | 120000 | `["food","night"]` | public | `["u_tomas","u_amelia"]` |
 | `a3` | `u_amelia` | Monserrate hike | 30000 | `["outdoors"]` | public | `[]` |
-
+ 
 `activity_lists`
-
+ 
 | uid | list | activityId | position |
 |---|---|---|---|
 | `u_tomas` | owned | `a1` | 0 |
 | `u_tomas` | liked | `a1` | 0 |
 | `u_tomas` | liked | `a2` | 1 |
 | `u_tomas` | recommended | `a3` | 0 |
-
+ 
 Reading the **Liked** tab:
-
+ 
 ```sql
 SELECT a.* FROM activities a
 JOIN activity_lists l ON l.activityId = a.id
 WHERE l.uid = 'u_tomas' AND l.list = 'liked'
 ORDER BY l.position
 ```
-
+ 
 → `a1` (Picnic in Simón Bolívar), `a2` (Andrés Carne de Res)
-
+ 
 The reasoning for this design was to allow the local backend to maintain the existing relationship of the activities as they can be (liked, private, or recommended) while simplifying the need to make query of filtering a single table to diferentiate the three tabs and thus a second auxiliary table activities_list was used.
-
+ 
 Other than this I had to define the queries which were going to be used by the activity repository one of them being the list which uses the query above to return the list of activities of a certain tab:
-
+ 
 ```dart
 Future<List<Activity>> list(String uid, ActivityList list) async {
     final db = await LocalDatabase.instance;
@@ -329,9 +378,9 @@ Future<List<Activity>> list(String uid, ActivityList list) async {
     );
     return rows.map(_fromRow).toList();
 ```
-
+ 
 In the repository itself uses this implementation in the _savedThenServer function which is an auxiliary functions to other methods of the repository:
-
+ 
 ```dart
 Stream<List<Activity>> _savedThenServer(
     String uid,
@@ -349,16 +398,14 @@ Stream<List<Activity>> _savedThenServer(
         });
   }
 ```
-
+ 
 As we can see this function actually uses an interesting implementation of concurrency which is discussed in the section **4.1.4**
-
+ 
 - Anais - Crew through local relational database
-
 The crew schema has three main tables:
 - people stores person details, with id as the primary key.
 - crew_groups stores group details, also keyed by id.
 - group_members links people to groups. Its composite primary key prevents duplicate rows for the same person and group. Its status distinguishes actual members from invitees.
-
 ```SQL
 CREATE TABLE group_members (
   groupId TEXT NOT NULL REFERENCES crew_groups(id),
@@ -367,11 +414,11 @@ CREATE TABLE group_members (
   PRIMARY KEY (groupId, userId)
 )
 ```
-
+ 
 This relationship lets the app query group membership without copying a full person or group into each membership row.
-
+ 
 In crew_local_store.dart, friends() reads only rows marked as friends:
-
+ 
 ```dart
 final rows = await db.query(
   'people',
@@ -379,9 +426,9 @@ final rows = await db.query(
   orderBy: 'name COLLATE NOCASE, lastName COLLATE NOCASE',
 );
 ```
-
+ 
 When saving the friend list, the store uses a transaction: it clears the prior friend flags, writes the new friend details, then marks that a result has been saved. The transaction keeps these related updates together.
-
+ 
 ```dart
 await db.transaction((txn) async {
   await txn.update('people', {
@@ -390,7 +437,7 @@ await db.transaction((txn) async {
     'phone': null,
     'methods': null,
   });
-
+ 
   for (final friend in friends) {
     await _saveUser(
       txn,
@@ -399,19 +446,19 @@ await db.transaction((txn) async {
       includePrivateFields: true,
     );
   }
-
+ 
   await txn.insert('crew_cache_state', {
     'cacheKey': 'friends_saved',
     'value': 1,
   }, conflictAlgorithm: ConflictAlgorithm.replace);
 });
 ```
-
+ 
 _saveUser stores email, phone, and reimbursement methods only when includePrivateFields is true. This is how the directory can keep basic profile details while contact details are kept for friends.
-
-
+ 
+ 
 saveGroups() writes group records and their membership rows in a transaction. Membership rows use status = 'member'; invited users are stored separately with status = 'invited'.
-
+ 
 ```dart
 await txn.insert('group_members', {
   'groupId': group.id,
@@ -419,9 +466,9 @@ await txn.insert('group_members', {
   'status': 'member',
 }, conflictAlgorithm: ConflictAlgorithm.replace);
 ```
-
+ 
 The groups() query joins the group and membership tables, returning only groups where the user is an accepted member:
-
+ 
 ```SQL
 SELECT DISTINCT g.id, g.name, g.description
 FROM crew_groups AS g
@@ -429,40 +476,40 @@ INNER JOIN group_members AS gm ON gm.groupId = g.id
 WHERE gm.status = 'member'
 ORDER BY g.name COLLATE NOCASE
 ```
-
+ 
 This is a good example of why the data is relational: the app can combine the group and membership records using a SQL join.
-
+ 
 memberCounts() groups membership rows by group ID and counts only accepted members. Invited users do not inflate the count.
-
+ 
 ```SQL
 SELECT groupId, COUNT(*) AS memberCount
 FROM group_members
 WHERE status = 'member'
 GROUP BY groupId
 ```
-
+ 
 This lets the app calculate all saved counts in one local query rather than making a separate server count request for each group.
-
+ 
 crew_cache_state records whether a friends or groups result has been saved. That lets the UI distinguish “the saved list is empty” from “this device has never loaded the list,” which supports the different empty and connection-required messages.
-
-
+ 
+ 
 #### 4.1.1.2 Local Files
-
+ 
 The strategy of local files for local storage involves saving app specific files to the phone of the user that can be re-read and used as a method to record and read data. For this implementation we created a `json_file_store.dart` file with the following implementations:
-
+ 
 ```dart
 class JsonFileStore {
   Future<File> _file(String name) async {
     final dir = await getApplicationDocumentsDirectory();
     return File(join(dir.path, name));
   }
-
+ 
   Future<String?> read(String name) async {
     final file = await _file(name);
     if (!await file.exists()) return null;
     return file.readAsString();
   }
-
+ 
   Future<void> write(String name, String json) async {
     final file = await _file(name);
     await file.parent.create(recursive: true);
@@ -470,18 +517,17 @@ class JsonFileStore {
   }
 }
 ```
-
+ 
 These functions can be accessed by any repository that wants to access the service of files. Of course each repository is in charge of using the file itself differently thus each member could implement a different feature.
-
+ 
 - Tomas - Saved user profile with a local file.
-
 The profile of the user is saved offline in a file of the form `me_<uid>.json` where the **uid** simply represents the user id that the user has in the online backend thus making each file unique should two users use the same phone. The file itself contains the JSON representation of the user's dart model which is then the same as the firestore database representation. This file is quite simple as it can actually store the full object since the user doesn't have much information.
-
+ 
 The code for the repository use of this strategy is shown below:
-
+ 
 ```dart
 String _meFile(String uid) => 'me_$uid.json';
-
+ 
   Future<User?> _readMe(String uid) async {
     final text = await _files.read(_meFile(uid));
     if (text == null) return null;
@@ -491,7 +537,7 @@ String _meFile(String uid) => 'me_$uid.json';
       return null;
     }
   }
-
+ 
   Future<User?> currentUser(String uid) async {
     try {
       _connectivity.ensureOnline();
@@ -512,14 +558,13 @@ String _meFile(String uid) => 'me_$uid.json';
     }
   }
 ```
-
+ 
 First the `currentUser()` function asks for online connectivity which when it fails will fallback to the `readMe()` function which will decode the json that comes from reading the user's current file. Should no file exist then the function will throw and the repository will return an error which the VM can notify the view as the fact that the user must connect to see their profile. 
-
+ 
 - Anais - Friend requests, group invites, and plan invite suggestions
-
 *Friend Requests*
 friend_repository.dart stores incoming requests with the requester’s basic display details and outgoing requests as JSON in friend_requests_<uid>.json:
-
+ 
 ```dart
 final contents = jsonEncode({
   'incoming': incoming.map((request) {
@@ -539,16 +584,16 @@ final contents = jsonEncode({
   }).toList(),
   'outgoing': outgoing.map(_requestToJson).toList(),
 });
-
+ 
 _files.write('friend_requests_$uid.json', contents);
 ```
-
+ 
 The requester details let the incoming-request list show names and photos from saved data. The outgoing list also supports offline duplicate-request checks. Writes are chained through _requestFileWrite, so if several request updates happen close together, they are written in order instead of an older snapshot finishing last and overwriting newer data.
-
+ 
 *Group Invitations*
-
+ 
 group_repository.dart saves each pending invitation together with its group details in group_invites_<uid>.json:
-
+ 
 ```dart
 final cached = invitations
     .where((invitation) => groupsById.containsKey(invitation.groupId))
@@ -558,17 +603,17 @@ final cached = invitations
         ))
     .map((entry) => entry.toJson())
     .toList();
-
+ 
 final contents = jsonEncode(cached);
 _files.write('group_invites_$uid.json', contents);
 ```
-
+ 
 Including the group data means the offline screen can display the group name without needing to fetch that group from Firestore. The cachedInvitationsForUser method reads and decodes this file when needed.
-
+ 
 *Plan Invite Suggestions*
-
+ 
 plan_repository.dart saves suggestions from the analytics result in invite_suggestions_<uid>.json:
-
+ 
 ```dart
 Future<void> saveInviteSuggestions(
   String uid,
@@ -579,63 +624,61 @@ Future<void> saveInviteSuggestions(
 );
 ```
 The model’s toJson and fromJson methods serialize and restore the suggestion IDs. In plan_detail_viewmodel.dart, loadSuggestions() fetches and saves suggestions online, then reads the saved file offline or after a fetch failure. If neither source has suggestions, it sets the connection-required state.
-
+ 
 #### 4.1.1.3 Save preferences
-
+ 
 This is a simple local storage in that the phone stores key value infomation for specific in-app persistent use cases.
-
+ 
 - Tomas - Theme repository 
-
 The themes repository uses an instance of the SharedPreferences of the app and either loads or saves the preference with key `themePreference` and the value is what the user choose (i.e light, dark, auto)
-
+ 
 ```dart
 class ThemeRepository {
   static const _prefsKey = 'themePreference';
-
+ 
   final _prefs = SharedPreferencesAsync();
   final _sensor = LightSensorService();
-
+ 
   Future<ThemePreference> loadPreference() async {
     final saved = await _prefs.getString(_prefsKey);
     return ThemePreference.values.asNameMap()[saved] ?? ThemePreference.system;
   }
-
+ 
   Future<void> savePreference(ThemePreference preference) =>
       _prefs.setString(_prefsKey, preference.name);
-
+ 
   Stream<int> get lux => _sensor.lux;
 }
-
+ 
 ```
  
-
+ 
 ### 4.1.2 Caching
-
+ 
 #### 4.1.2.1 Least Recently Used cache (LRU)
-
+ 
 The LRU was used as a means to cache different data in PlanSync. As flutter has no specific implementation of the LRU and also the fact that we as a team wanted to earn the maximum amount of points for this implementation we each implemented a version of the cache as a **Class** object which owns an _entries LinkedHashMap (flutter's representation of a map) object to represent the queue. The object will basically have two functions which are **put** and **get** which each team member implemented for their views' own necesities, as well as define other tailored parameters (eviction rules, size, etc) for their own cache functionality.
-
+ 
 - Tomas - Place Search Cache
-
 When creating or editing an activity the user is able to connect to the GEOAPIFY API to search for a specific address they might to input into the system. More over when using this system by default the app is able to enrich the activity location with coordinates to do all sorts of stuff. The problem with this connection however is the fact that it needs an internet connection to work. The LRU solves this necessity by storing the last 20 results that GEOAPI gave the app while online and stores them so that if the connection when off while editing the app it is highly likely that the user is still goin to be able to fill the address with the GEOAPIFY details.
-
+ 
 The LRU object looks like this:
-
+ 
 ```dart
 import 'package:plansync/model/models/place.dart';
-
+ 
 class PlaceSearchCache {
   static const capacity = 20;
   static const evictionWindow = 5;
-
+ 
   final _entries = <String, List<Place>>{};
-
+ 
   List<Place>? get(String query) {
     final places = _entries.remove(query);
     if (places != null) _entries[query] = places;
     return places;
   }
-
+ 
   void put(String query, List<Place> places) {
     _entries.remove(query);
     _entries[query] = places;
@@ -648,13 +691,13 @@ class PlaceSearchCache {
   }
 }
 ```
-
+ 
 The _entries object itself is the same as explained above and the customization has a capacity of 20 which means it can store at most 20 results at a time and should the queue be full as seen in like **19** the eviction window will take the 5 oldest entries and replace them with new ones.
-
+ 
 The way the map itself works to get the cache data as seen in the **get()** function is tot ask for the query itself. So a query of "El Corral" might bring 10 possible "El Corral" restaurants and they will become the cached suggestions.
-
+ 
 In the repository itself the search now first involves the LRU and then should the phone be online asks queries the API itself and the cycle continues:
-
+ 
 ```dart
  Future<List<Place>> search(String query) async {
     final key = query.trim().toLowerCase();
@@ -666,24 +709,23 @@ In the repository itself the search now first involves the LRU and then should t
     return places;
   }
 ```
-
+ 
 - Anais - User Profile Cache
-
 When a screen needs a user’s profile (a name, a photo, a crew member in a list), UserRepository would normally have to read the user’s document from Firestore every time. To avoid that, and to keep profiles visible when the connection drops, the repository keeps an LRU cache of the last 50 user profiles it has seen. Each entry also expires after 10 minutes, so the app doesn’t keep showing outdated data for long while online.
-
+ 
 The LRU object looks like this:
-
+ 
 ```dart
 class UserCache {
   UserCache({
     this.capacity = 50,
     this.timeToLive = const Duration(minutes: 10),
   });
-
+ 
   final int capacity;
   final Duration timeToLive;
   final _entries = <String, _CachedUser>{};
-
+ 
   User? get(String id, {bool allowStale = false}) {
     final entry = _entries.remove(id);
     if (entry == null) return null;
@@ -693,7 +735,7 @@ class UserCache {
     }
     return entry.user;
   }
-
+ 
   void put(User user) {
     _entries.remove(user.id);
     _entries[user.id] = _CachedUser(user, DateTime.now());
@@ -703,20 +745,20 @@ class UserCache {
   }
 }
 ```
-
+ 
 The _entries object is a regular Dart map, which keeps insertion order, so the first key is always the least recently used entry and the last key is the most recently used. Both get and put remove the entry and insert it again, which moves it to the end of the map. When put pushes the cache over its capacity of 50, the first key is removed, so the user who has gone the longest without being read or saved is the one that disappears. Unlike the place search cache, which evicts several entries at once, this one evicts exactly one at a time.
-
+ 
 What makes this cache different is the time-to-live. Each entry is wrapped in a _CachedUser that stores the user together with the moment it was saved. When get finds an entry older than 10 minutes it returns null, which tells the caller to fetch a fresh copy. The allowStale flag skips that age check, and an expired entry is not deleted when it is read, which is what makes the offline fallback possible.
-
+ 
 The repository’s getUser is where the cache and the network come together. It first asks the LRU, allowing stale entries only when the phone is offline. If it finds something it returns it right away. If the phone is offline and nothing is cached it returns null. Otherwise it queries Firestore, stores the result with put and returns it. If the document no longer exists, the cached entry is removed. If the connection drops mid-request, it falls back to the stale entry, and any other error is rethrown.
-
+ 
 ```dart
 Future<User?> getUser(String id) async {
   final online = _connectivity.isOnline;
   final cached = _userCache.get(id, allowStale: !online);
   if (cached != null) return cached;
   if (!online) return null;
-
+ 
   try {
     _connectivity.ensureOnline();
     final doc = await _users
@@ -738,17 +780,16 @@ Future<User?> getUser(String id) async {
   }
 }
 ```
-
+ 
 The allowStale: !online argument is the key line. While online, an expired profile is refetched; while offline, there is nothing to refetch from, so showing a slightly old profile is better than showing nothing.
-
+ 
 Finally, when a profile or photo is updated, the cached copy would be wrong, so those methods call invalidate before writing to Firestore. The next getUser for that user is then a cache miss and loads the updated data. Methods like createUser, saveProfile and currentUser instead call put directly so the new data is available immediately.
-
+ 
 #### 4.1.2.2 Image cache
-
+ 
 The image cache was used to cache images throughout the application such as profile pictures, avatars, activities, among others.
-
+ 
 - Tomas - User profile picture
-
 ```dart
 Future<bool> savePhoto(String uid, String pickedPath) async {
     final path = await _uploads.save('profile_$uid.jpg', pickedPath);
@@ -761,9 +802,9 @@ Future<bool> savePhoto(String uid, String pickedPath) async {
     );
   }
 ```
-
+ 
 The user repository stores the image itself to the queue for when the connection resumes. However from the view uses the library `CachedNetworkImage` with the URL that the viewmodel provides and shows the cached value, if there is no cache then the view defaults to an icon.
-
+ 
 ```dart
 Image(
   image: CachedNetworkImageProvider(
@@ -771,21 +812,19 @@ Image(
   fit: BoxFit.cover,
   errorBuilder: (_, _, _) => placeholder,
 ```
-
+ 
 ### 4.1.3 Multithreading
-
+ 
 When it comes to flutter it is a bit complicated to use multithreading in the usual format as flutter's applications run on a single thread and prevent branches for parallelism. However there are certain features that model mutlithreading with flutter's own limitations. The ones used are:
-
+ 
 1. Isolate: This method allows flutter to create a separate process from the main application to work on a specific task. This is useful when flutter might need to leave a heavy background process running while also allowing the user to proceed with their use of the app.
-
 - Tomas - Plans file reading isolation 
-
 The local storage strategy used to locally store the plans of the user was of files. However, unlike the files for the user's information, these files have much more information and are generally bigger than the user files I talked about before. For this reason I decided to implement a method in the `plan_repository` which decodes the file for the plans isolated from the main thread. 
-
+ 
 The full pipeline works as follows:
-
+ 
 The plans VM asks the repository for the plans of the user via the `plansForUserMethod`
-
+ 
 ```dart
 Stream<List<Plan>> plansForUser(String uid) async* {
     final file = _plansFile(uid);
@@ -807,9 +846,9 @@ Stream<List<Plan>> plansForUser(String uid) async* {
         });
   }
 ```
-
+ 
 what's important for this strategy is the first two lines which attempt to read the file because of a **Cache first network second** strategy. The second line will call the `_readPlans()` function which looks like this:
-
+ 
 ```dart
  Future<List<Plan>?> _readPlans(String name) async {
     final text = await _files.read(name);
@@ -821,28 +860,26 @@ what's important for this strategy is the first two lines which attempt to read 
     }
   }
 ```
-
+ 
 In the try block the function will await an Isolate process which runs the function `decodePlans()` which looks like this:
-
+ 
 ```dart
 List<Plan> decodePlans(String text) => [
   for (final p in jsonDecode(text) as List)
     Plan.fromJson(p as Map<String, dynamic>),
 ];
 ```
-
+ 
 The reason that the function `decodePlans()` created and sent on it's own is because if we tried to call the Isolate over the function `readPlans` then dart will send the context of that function which includes the firebase instance which would result in an error. In this case however, only the decoding itself is sent into the Isolate which 'isolates' the CPU heavy decoding process into it's own thread. After the process is done the pipeline goes backwards until the repository is ready to send the information out.
-
+ 
 ### 4.1.4 Concurrency
-
+ 
 In the project there are two ways we handled Futures (which are dart's representation of a variable or data that is yet to come)
-
+ 
 1. Async/Await: These reserved words tell dart that the process that is happening within an **Async** function is going to happen asynchronously and that it can continue with other tasks of the app while this one finished. The **await** reserved word can be used to tell a process that we know is asynchronous to wait until it returns so that it can proceed. These words and the use of them is important for things such as db interaction of logic that happens after the user's interaction without the need for an immediate solution viewwise in the app.
-
 - Tomas - Plans for user
-
 The repository uses the async/await strategy when asked to give the plans of a certain user. The function is the one I showed previously in the Isolate example:
-
+ 
 ```dart
 Stream<List<Plan>> plansForUser(String uid) async* {
     final file = _plansFile(uid);
@@ -864,17 +901,15 @@ Stream<List<Plan>> plansForUser(String uid) async* {
         });
   }
 ```
-
+ 
 What it's important for this example however happens after a file is already decoded. The first clues that show that is is a process that is happening asynchronously is the contract itself. The function is going to return a Stream which is is just a many futures over a period of time. Due to the fact that it isn't just one future returning I needed to use async* which basically says to the caller "Expect one or many futures over this connection". After the contract the function does a **Cache then network** strategy by first decoding the local file and **yielding** the result. The concept of **yielding** is the function saying "I am returning this but I am not done" since in this case the connection will remain open after the offline data for if the app has connection the following yield* will return the actual firestore stream that has a connection to the actual firebase collection.
-
+ 
 A simple analogy is as if the plans viewmodel created a funnel between themselves and the repository expecting some data over time and will keep it open until the VM itself disposes it. If the repository finds local data it will send through the funnel (yield) the first piece of data which is the offline plans saved on the phone. Later if the phone has connection the funnel will send data for as long as firestore notifies (yield*) or until the funnel itself is closed.
-
+ 
 2. Handlers: Handlers in flutter are in practice doing something similar to async await however they are used more like promises in JavaScript with the .then() and .catchError() callers that make them more useful in scenarios where the Future data needs to be handled immediately for the return or there is much less asynchronous calls in the functions.
-
 - Tomas - Like an activity
-
 When the user likes an activity the view tells the viewmodel that it needs to handle that. This is what the view model does:
-
+ 
 ```dart
 Future<bool> toggleLike() {
     final liked = !isLiked;
@@ -896,7 +931,7 @@ Future<bool> toggleLike() {
       lng: activity.lng,
     );
     notifyListeners();
-
+ 
     return _repository
         .setLiked(_uid, activity, liked: liked)
         .then((sent) => !sent)
@@ -907,19 +942,18 @@ Future<bool> toggleLike() {
         });
   }
 ```
-
+ 
 It first get the activity that the viewmodel is currently holding and sets the like value to the opposite of the current (like/unlike) then it amends the list of likedBy to add the user that just liked the activity and then creates the new activity and saves it as the VM's new parameter and notifies. This first notification is an optimistic update as it tells the view "Hey update your view the like is good" however then the handler actually requests the repository to make the change via `setLiked()` then the handler says return the opposite of sent which really tells the viewmodel: Was the like queued offline or sent online? So that the view can act accordingly. The rest of the handler catches the error and falls back to the activity before the like accordingly and notifies the view.
-
+ 
 Kotlin:
-
+ 
 ### 4.2.1 Local Storage
-
+ 
 #### 4.2.1.1 Local Relational Database with Room
-
+ 
 - Maria - Plan Detail through Room
-
 I used Room 2.7.1 with KSP as a local relational database, so Plan Detail can be opened without a connection. The schema has three tables, and both child tables point to their plan through `planId`.
-
+ 
 ```mermaid
 erDiagram
     plans ||--o{ plan_activities : "planId"
@@ -950,45 +984,45 @@ erDiagram
         TEXT photoUrl
     }
 ```
-
+ 
 | Table | Contents |
 |---|---|
 | `plans` | Plan id, name, date, cost per person, status and category |
 | `plan_activities` | The activities of a plan: name, category, description, address, icon and price |
 | `participants` | The people going to a plan: initials, avatar colour and photo URL |
-
+ 
 I chose a relational database here because a plan is naturally three related lists: one plan, many activities, many participants. Storing them in separate tables lets me replace just the activities or just the participants of one plan, without rewriting everything else on the phone.
-
+ 
 The DAO reads each table by `planId` and uses upserts, so a fresh fetch from Firestore replaces the old copy instead of adding duplicates:
-
+ 
 ```kotlin
 @Dao
 interface PlanDao {
     @Query("SELECT * FROM plans WHERE id = :planId")
     suspend fun getPlan(planId: String): PlanEntity?
-
+ 
     @Query("SELECT * FROM plan_activities WHERE planId = :planId")
     suspend fun getActivities(planId: String): List<PlanActivityEntity>
-
+ 
     @Query("SELECT * FROM participants WHERE planId = :planId")
     suspend fun getParticipants(planId: String): List<ParticipantEntity>
-
+ 
     @Upsert suspend fun upsertPlan(plan: PlanEntity)
     @Upsert suspend fun upsertActivities(activities: List<PlanActivityEntity>)
     @Upsert suspend fun upsertParticipants(participants: List<ParticipantEntity>)
-
+ 
     @Query("DELETE FROM plan_activities WHERE planId = :planId")
     suspend fun deleteActivities(planId: String)
-
+ 
     @Query("DELETE FROM participants WHERE planId = :planId")
     suspend fun deleteParticipants(planId: String)
 }
 ```
-
+ 
 `PlanDatabase` is a singleton (`PlanDatabase.get(context)`), so the whole app shares one connection to the database file.
-
+ 
 `PlanRepository.getPlan()` writes through to Room. After every successful Firestore fetch it updates the three tables on the IO thread. Activities and participants are deleted first and then inserted again, so someone who left the plan or an activity that was removed doesn't stay in the local copy:
-
+ 
 ```kotlin
 planDao?.let { dao ->
     withContext(Dispatchers.IO) {
@@ -1000,15 +1034,71 @@ planDao?.let { dao ->
     }
 }
 ```
-
+ 
 When Firestore can't be reached, `roomFallback()` rebuilds the plan from these three tables. If the plan was never saved on the phone, it returns `connect_to_load`, which the screen turns into the "Connect to the internet to load this plan." message.
-
+ 
+- Andrea - My Crew through Room
+For My Crew I used a second Room database called crew.db so the database of Plan Detail is not touched and there is no migration risk for it. It has three tables and every row has a cachedFor column with the id of the user. That column is part of each primary key so another account on the same phone never sees these rows.
+ 
+```mermaid
+erDiagram
+    crew_groups ||--o{ crew_members : "groupId"
+    crew_groups {
+        TEXT cachedFor PK
+        TEXT id PK
+        TEXT name
+        TEXT description
+        INTEGER position
+    }
+    crew_friends {
+        TEXT cachedFor PK
+        TEXT id PK
+        TEXT name
+        TEXT email
+        INTEGER avatarColorIndex
+        TEXT photoUrl
+        INTEGER position
+    }
+    crew_members {
+        TEXT cachedFor PK
+        TEXT groupId PK
+        TEXT userId PK
+        INTEGER position
+        BOOLEAN hasProfile
+        TEXT name
+        TEXT lastName
+        TEXT photoUrl
+    }
+```
+ 
+| Table | Contents |
+|---|---|
+| `crew_groups` | The groups of the user: id, name, description and the position they had on screen |
+| `crew_friends` | The friends of the user: id, name, email, avatar color, photo URL and position |
+| `crew_members` | The members of each group. Name, last name and photo are stored only for the first 3 members of each group, as the card only shows 3 avatars |
+ 
+I chose a relational database because the groups, the friends and the members are lists that change independently. A new photo for a friend should not force the groups to be rewritten. The position column keeps the order in which the lists were shown.
+ 
+Each save replaces the rows of one user inside a single transaction, so the screen never reads half of an old list and half of a new one:
+ 
+```kotlin
+@Transaction
+suspend fun replaceGroups(uid: String, groups: List<CrewGroupEntity>) {
+    deleteGroups(uid)
+    insertGroups(groups)
+}
+ 
+@Query("SELECT * FROM crew_groups WHERE cachedFor = :uid ORDER BY position")
+suspend fun getGroups(uid: String): List<CrewGroupEntity>
+```
+ 
+The view model saves the groups and friends after a successful online load, the members after their profiles arrive and the friends again after their photos arrive. Nothing is saved from fallback data. When the phone is offline the view model reads these tables instead of asking Firestore.
+ 
 #### 4.2.1.2 DataStore Preferences for Plan Drafts
-
+ 
 - Maria - Create Plan draft
-
 `PlanDraftRepository` uses Jetpack DataStore Preferences to keep the Create Plan form between sessions. I used key-value storage here because a draft is a small, fixed set of fields that is always read and written as a whole, so a database table would be more than it needs. Every field change calls `saveDraft()`, so the user never loses a half-filled form when they leave the screen, get a call or lose connection.
-
+ 
 ```kotlin
 suspend fun save(draft: Draft) {
     store.edit { prefs ->
@@ -1025,42 +1115,57 @@ suspend fun save(draft: Draft) {
     }
 }
 ```
-
+ 
 When the screen opens, `CreatePlanViewModel` calls `loadDraft()`. It restores every field and matches the saved activity IDs against the activity list, so the activities the user had picked still show as selected. The draft is cleared once the plan is saved, whether it was sent right away or queued offline.
-
+ 
+- Andrea - My Crew tab and counters
+The CrewPreferencesRepository uses Jetpack DataStore Preferences to keep three small values of My Crew. I used key value storage as each value is a single text or number that is always read and written whole, so a database table would be more than it needs. The id of the user is part of every key name so another account on the same phone never reads them.
+ 
+| Key | Value | Used for |
+|---|---|---|
+| tab | groups or friends | The tab that was selected when the user left, restored when My Crew opens |
+| friend requests count | Int | The last known number of friend requests received |
+| group invites count | Int | The last known number of group invitations received |
+ 
+```kotlin
+private val Context.crewPrefsStore by preferencesDataStore(name = "crew_prefs")
+```
+ 
+The selected tab is saved on the IO thread every time the user taps a tab and restored when the view model starts. A flag stops a late restore from overwriting a tab the user just tapped.
+ 
+The counters are what makes this store useful for the eventual connectivity scenario. They are read at the start of every load, before any network call, so the saved number is on screen at once and the counter never goes blank. They are saved again after each successful online count. When the phone is offline the friend requests counter shows the saved number minus the number of answers waiting in the queue, so answering a request offline lowers it right away.
+ 
 #### 4.2.1.3 Local JSON Files
-
+ 
 - Maria - Invite contacts file
-
 `InviteRepository` saves the user's friends list to a file called `contacts_<uid>.json`. The uid in the name keeps the lists of two accounts apart if they share a phone. The file stores each contact's id, name, handle and photo URL. It doesn't store whether the contact was invited, because that depends on the plan and the same friends list is reused for every plan.
-
+ 
 ```kotlin
 suspend fun getSuggestedContacts(planId: String): List<Contact> {
     val uid = auth.currentUser?.uid ?: return emptyList()
-
+ 
     val fresh: List<Contact>? = try {
         withTimeout(8_000) { fetchFromFirestore(uid, planId) }
     } catch (_: Exception) { null }
-
+ 
     if (fresh != null) {
         contactsFile()?.let { file ->
             storage.write(file, fresh.map { it.copy(isInvited = false) }.toJsonString { it.toJson() })
         }
         return fresh
     }
-
+ 
     // Offline: serve from own JSON file
     val file = contactsFile() ?: return emptyList()
     return storage.read(file).toJsonList { it.toContact() }
 }
 ```
-
+ 
 All Firestore reads inside `fetchFromFirestore()` use `Source.SERVER`, and any failure throws an exception instead of returning an empty list. That way, the file is only rewritten after a real answer from the server, and a failed request can never overwrite the saved list with an empty one.
-
+ 
 - Maria - Most popular day insight
-
 `InsightsRepository` reads the `insights/popular_days` document (the result of my BQ, see section 2) with `Source.SERVER` and an 8 second timeout. It saves the sorted result to `popular_days.json`, and if the request fails or times out it reads that file instead. This keeps the "most popular day to go out" card in Create Plan working without a connection.
-
+ 
 ```kotlin
 suspend fun getPopularDays(): List<PopularDay> {
     return try {
@@ -1081,17 +1186,52 @@ suspend fun getPopularDays(): List<PopularDay> {
     }
 }
 ```
-
+ 
 I used plain files for these two cases because each one is a single list that is always read and written as a whole, so it doesn't need queries or relations.
-
+ 
+- Andrea - Saved plans, saved friend requests and the two answer queues
+I used local files for four things in my views: the saved plans of My Plans, the saved list of Friend Requests, the queued reviews and the queued friend answers. Each file is named with the id of the user so two accounts on the same phone are kept apart. All of them are written through the LocalStorageProvider of the team, which reads and writes on the IO thread and protects the files with a mutex, and the JSON is built with the helpers in LocalJson.
+ 
+The PlanSnapshotRepository saves and reads the plans of My Plans:
+ 
+```kotlin
+suspend fun getPlans(): Result<List<Plan>> {
+    val uid = auth.currentUser?.uid
+        ?: return Result.failure(Exception("No active session."))
+    return runCatching { storage.read(fileName(uid)).toJsonList { it.toPlan() } }
+}
+ 
+suspend fun savePlans(plans: List<Plan>): Result<Unit> {
+    val uid = auth.currentUser?.uid
+        ?: return Result.failure(Exception("No active session."))
+    return runCatching { storage.write(fileName(uid), plans.toJsonString { it.toJson() }) }
+}
+```
+ 
+The two queues are separate from the pending action list of the team, as that list belongs to a teammate. The review queue edits its file with storage.update, which reads and writes under one mutex, so two writes at the same time cannot overwrite each other. It keeps one entry per plan and a second review for the same plan replaces the first:
+ 
+```kotlin
+suspend fun add(review: PendingReview): Result<Unit> {
+    val uid = auth.currentUser?.uid
+        ?: return Result.failure(Exception("No active session."))
+    return runCatching {
+        storage.update(fileName(uid)) { text ->
+            val others = text.toJsonList { it.toPendingReview() }.filter { it.planId != review.planId }
+            (others + review).toJsonString { it.toJson() }
+        }
+    }
+}
+```
+ 
+Every function returns a Result so a failure when reading or writing a file is shown as a message and never crashes the screen. I used files instead of Room here as each one is a single list or queue that is always read and written whole.
+ 
 ### 4.2.2 Caching
-
+ 
 #### 4.2.2.1 LRU Cache for User Profiles
-
+ 
 - Maria - Participant profiles in Plan Detail
-
 `UserProfileCache` uses Android's `android.util.LruCache` to keep the participant profiles fetched from Firestore in memory.
-
+ 
 | Parameter | Value | Why |
 |---|---|---|
 | Key | The user's uid | It's the same id Firestore uses, so a hit maps straight to one user document. |
@@ -1099,19 +1239,19 @@ I used plain files for these two cases because each one is a single list that is
 | `maxSize` | 200 entries | `sizeOf` returns 1, so the limit counts profiles. A profile is only a few strings, so 200 of them take very little memory but cover everyone in a typical user's plans. |
 | Eviction | Least recently used | When the 201st profile comes in, the one that has gone longest without being read is dropped. |
 | Time-to-live | 10 minutes | My customization, explained below. |
-
+ 
 ```kotlin
 object UserProfileCache {
     private const val TTL_MS = 10 * 60 * 1000L
-
+ 
     private val cache = object : LruCache<String, Pair<Participant, Long>>(200) {
         override fun sizeOf(key: String, value: Pair<Participant, Long>) = 1
     }
-
+ 
     fun put(uid: String, participant: Participant) {
         cache.put(uid, Pair(participant, System.currentTimeMillis()))
     }
-
+ 
     fun get(uid: String): Participant? {
         val entry = cache.get(uid) ?: return null
         if (System.currentTimeMillis() - entry.second > TTL_MS) {
@@ -1122,11 +1262,11 @@ object UserProfileCache {
     }
 }
 ```
-
+ 
 The customization is the time-based eviction on top of the usual size-based one. A plain LRU only drops an entry when the cache is full, so a profile could stay in memory for the whole session even after that person changed their name or photo. With the time-to-live, an entry older than 10 minutes is removed the next time it's read, and the profile is fetched again. Ten minutes is long enough to skip the round-trip while the user moves between Plan Detail, My Plans and back, but short enough that a changed profile shows up soon. Stale entries are not served offline because, when there is no connection, the participants already come from the Room copy of the plan (4.2.1.1).
-
+ 
 In `PlanRepository.fetchGoingParticipants()`, a cache hit skips Firestore completely. Only the uids that miss the cache are fetched, in batches of 10 through a `whereIn` query (the Firestore limit), and each result is put back into the cache:
-
+ 
 ```kotlin
 goingIds.forEach { uid ->
     val cached = UserProfileCache.get(uid)
@@ -1134,13 +1274,30 @@ goingIds.forEach { uid ->
 }
 // Only uncachedIds hit Firestore, 10 per whereIn query
 ```
-
+ 
+- Andrea - Users in My Crew
+The CrewRepository keeps the profiles it already fetched in an android.util.LruCache with 25 entries. The cache is in the companion object so it survives each view model creating a new repository.
+ 
+```kotlin
+companion object {
+    private val userCache = LruCache<String, User>(25)
+}
+```
+ 
+| Parameter | Value | Why |
+|---|---|---|
+| Key | The uid of the user | It is the id Firestore uses so a hit maps straight to one user document. |
+| Value | User | The profile that My Crew and User Detail need. |
+| maxSize | 25 entries | LruCache counts entries here, not bytes. A crew is a handful of people so 25 covers what one screen needs without keeping many profiles in memory. |
+| Eviction | Least recently used | When the 26th profile comes in, the one that has gone longest without being read is dropped. |
+ 
+The method that loads users takes the ones already in the cache, asks Firestore only for the missing ones in chunks of 30 (the limit of a whereIn query) and returns them in the order that was requested. If the friends and the group members together are more than 25 different people, the least recently used profiles are evicted while the list loads. The screen still works as anything missing is fetched again. The method that loads one user always goes to Firestore and refreshes the cache entry, so User Detail never shows outdated payment methods. The cache has no expiry so a profile edited elsewhere shows up after the app restarts. LruCache is thread safe by itself so the parallel loads of My Crew can use it.
+ 
 #### 4.2.2.2 Image Cache with Coil
-
+ 
 - Maria - Contact and participant avatars
-
 The avatars in Plan Detail and Invite use Coil's `AsyncImage`. Coil checks its memory cache first, then its disk cache, and only then the network, so an avatar that was already loaded appears instantly when the user returns to the screen and is still there after the app is closed or the phone is offline.
-
+ 
 ```kotlin
 AsyncImage(
     model = ImageRequest.Builder(LocalContext.current)
@@ -1153,34 +1310,53 @@ AsyncImage(
     modifier = Modifier.fillMaxSize()
 )
 ```
-
+ 
 I set both cache keys to the photo URL on purpose. When a user changes their photo, the URL changes, so the new key misses the cache and the new photo is downloaded instead of the old one being shown forever. If a user has no photo, or the image can't load offline, their initials are drawn underneath, so the avatar is never empty.
-
+ 
+#### 4.2.2.3 ArrayMap Cache for the Weather Forecast
+ 
+- Andrea - Rain forecast in My Plans
+The WeatherRepository keeps the chance of rain for the next 16 days in an android.util.ArrayMap inside the companion object. I chose an ArrayMap as the map is small (one entry per day) and it uses less memory than a HashMap for a few entries. It has a time to live of 3 hours as the forecast does not change much in that time and the Open-Meteo API does not need to be called every time My Plans opens. Access is wrapped in synchronized as the map can be read and written from different coroutines.
+ 
+```kotlin
+private fun readCache(onlyIfFresh: Boolean): Map<String, Int>? = synchronized(rainCache) {
+    if (rainCache.isEmpty()) return null
+    val age = System.currentTimeMillis() - loadedAt
+    if (onlyIfFresh && age > CACHE_TTL_MS) return null
+    rainCache.toMap()
+}
+ 
+companion object {
+    private const val CACHE_TTL_MS = 3 * 60 * 60 * 1000L
+    private val rainCache = ArrayMap<String, Int>(16)
+    private var loadedAt = 0L
+}
+```
+ 
+The method that gets the forecast follows three steps. First it returns the cache if it is fresh. If it is not, it fetches the forecast and replaces the cache. If the fetch fails and there is an old copy, it returns the old copy instead of an error so the rain information still shows when the connection is bad.
+ 
 ### 4.2.3 Multithreading
-
+ 
 - Maria - Plan Detail loading
-
 I used Kotlin coroutine dispatchers to send each kind of work to the thread pool that suits it.
-
+ 
 1. `Dispatchers.Main` updates the UI state. `loadPlan()` starts explicitly on Main, so every `_uiState.update` runs on the thread that draws the screen.
 2. `Dispatchers.IO` handles everything that waits on the network or the disk: the Firestore fetches and every Room read and write. This keeps blocking work off the Main thread, so the screen never freezes while a plan loads.
-
 ```kotlin
 fun loadPlan(planId: String) {
     viewModelScope.launch(Dispatchers.Main) {
         _uiState.update { it.copy(isLoading = true, errorMessage = null, neverLoaded = false) }
-
+ 
         // IO: Firestore fetch, or the Room fallback when offline
         val result = withContext(Dispatchers.IO) { repository.getPlan(planId) }
-
+ 
         // Back on Main: publish the result to the screen
         result.onSuccess { plan -> _uiState.update { it.copy(isLoading = false, plan = plan) } }
     }
 }
 ```
-
+ 
 3. Inside `getPlan()`, the activities of a plan are fetched as nested coroutines on IO, all at the same time, with `async` and `awaitAll`. Instead of waiting for one round-trip after another, the screen waits about as long as the slowest single fetch, and `awaitAll` keeps the activities in their original order.
-
 ```kotlin
 val activities = coroutineScope {
     activityIds.map { actId ->
@@ -1188,20 +1364,67 @@ val activities = coroutineScope {
     }.awaitAll()
 }.filterNotNull()
 ```
-
+ 
 4. `Dispatchers.Default` handles the cost per person, which is pure calculation (adding the activity prices and dividing by the number of people going), so it goes to the pool meant for CPU work rather than the IO pool.
-
 ```kotlin
 val costPerPerson = withContext(Dispatchers.Default) {
     val total = activities.sumOf { it.price.toDouble() }
     if (goingIds.isNotEmpty() && total > 0) (total / goingIds.size).toInt() else 0
 }
 ```
-
+ 
+- Andrea - My Plans and My Crew loading
+I used the same coroutine dispatchers as Maria in My Plans and My Crew and added work that runs at the same time.
+ 
+1. Dispatchers.IO launches the loading and withContext(Dispatchers.Main) is used every time the UI state is updated, so the screen is always drawn from the Main thread.
+2. In My Plans the load function starts three independent loads. The plans, the rain forecast and the best rated plan type do not wait for each other. The plans show and the loading indicator ends as soon as the plans arrive and the other two fill their own fields later.
+```kotlin
+fun loadPlans() {
+    val online = networkMonitor.isCurrentlyOnline()
+    if (online) {
+        loadRainForecast()
+        loadBestRatedTag()
+    }
+    viewModelScope.launch(Dispatchers.IO) {
+        withContext(Dispatchers.Main) {
+            _uiState.update { it.copy(isLoading = true, errorMessage = null) }
+        }
+        // plans are loaded here and then published on Main
+    }
+}
+```
+ 
+3. Nested coroutines with IO. The method that gets the ratings by tag reads the reviews of each past plan with async(Dispatchers.IO) inside coroutineScope, so all the reads happen in parallel instead of one after another. A failed read comes back as a Result failure and not as an exception, so one failure does not cancel the other reads.
+```kotlin
+val ratingsByPlan = coroutineScope {
+    goingPlans.map { planDoc ->
+        async(Dispatchers.IO) { getRatings(planDoc.id) }
+    }.awaitAll()
+}
+```
+ 
+4. In My Crew the groups and the friends are fetched at the same time with two async(Dispatchers.IO), each one inside withTimeoutOrNull(8_000). The two counters are started with launch in parallel too, so a slow counter never delays the lists.
+```kotlin
+val groupsJob = async(Dispatchers.IO) {
+    withTimeoutOrNull(8_000) { repository.getGroups() }
+        ?: Result.failure(Exception("Loading groups timed out."))
+}
+val friendsJob = async(Dispatchers.IO) {
+    withTimeoutOrNull(8_000) { repository.getFriends() }
+        ?: Result.failure(Exception("Loading friends timed out."))
+}
+```
+ 
+5. Dispatchers.Default is used only for CPU work: filtering and sorting the plans by tab, grouping the ratings by tag and picking the best rated tag. These loops do no waiting so they go to the pool meant for computation.
+```kotlin
+val filtered = withContext(Dispatchers.Default) {
+    plansForTab(current.allPlans, current.selectedTab)
+}
+```
+ 
 ### 4.2.4 Concurrency
-
+ 
 1. Syncing on reconnect. `PlanDetailViewModel`, `InviteViewModel` and `CreatePlanViewModel` all listen to `NetworkMonitor.isOnline`. When the phone comes back online, each one sends the queued actions, reloads its data and checks whether anything is still waiting, which is what clears the "will sync" banners.
-
 ```kotlin
 viewModelScope.launch {
     networkMonitor.isOnline
@@ -1214,11 +1437,10 @@ viewModelScope.launch {
         }
 }
 ```
-
+ 
 `distinctUntilChanged()` only lets a value through when connectivity actually changes, and `filter { it }` drops the offline events, so the block only runs on the switch from offline to online.
-
+ 
 2. One sync at a time. My three ViewModels can all call `syncNow()` at the same moment when the connection returns. This is safe because `syncNow()` is guarded by a `Mutex` (added by Valentina in `OfflineSyncService`), so only one coroutine goes through the queue at a time and the same queued action is never uploaded twice. My part inside it is the line that reports rejected actions through `_syncErrors`, explained in point 3.
-
 ```kotlin
 suspend fun syncNow() = mutex.withLock {
     for (action in pendingActions.getAll()) {
@@ -1234,25 +1456,53 @@ suspend fun syncNow() = mutex.withLock {
     }
 }
 ```
-
+ 
 3. Passing sync errors between coroutines with a `Channel`. The sync runs in the background, but the error has to reach whichever screen is open. `syncErrors` is a buffered `Channel`, so a message waits until a ViewModel collects it instead of getting lost when no screen is listening, and each message is delivered only once. Plan Detail and Invite show it in a Snackbar, and Create Plan in its error dialog.
-
 ```kotlin
 private val _syncErrors = Channel<String>(Channel.BUFFERED)
 val syncErrors: Flow<String> = _syncErrors.receiveAsFlow()
 ```
-
+ 
 4. Idempotent offline writes. `CreatePlanViewModel` generates the `planId` as a UUID before launching the save coroutine. The same ID is used whether the plan is sent right away or queued, and the plan is written with `set()` on that ID instead of `add()`, so sending a queued plan twice can never create a duplicate.
-
 ```kotlin
 val planId = UUID.randomUUID().toString()
 // The same planId goes to OfflineSyncService.createPlanOffline() and to planRepository.createPlan()
 ```
-
+ 
+5. Sending the queues on reconnect. The My Plans view model collects NetworkMonitor.isOnline and compares each value with the previous one. Only the change from offline to online sends the queued reviews and reloads the plans, so there is no double load when the screen opens already online. My Crew does the same with the queue of friend answers before loading the crew, so the new friend shows up.
+```kotlin
+viewModelScope.launch {
+    var wasOnline: Boolean? = null
+    networkMonitor.isOnline.collect { online ->
+        _uiState.update { it.copy(isOnline = online) }
+        if (wasOnline == false && online) {
+            sendQueuedReviews()
+            loadPlans()
+        }
+        wasOnline = online
+    }
+}
+```
+ 
+6. Sending a queue in order. The flush goes through the queued items one by one, removes each one only after the server accepted it and stops at the first failure. The failed items stay queued for the next try. Sending the same item twice is harmless as it writes the same document.
+```kotlin
+suspend fun flush(reviewRepository: ReviewRepository): Result<Unit> {
+    val pending = getAll().getOrElse { return Result.failure(it) }
+    for (review in pending) {
+        reviewRepository.saveReview(review.planId, review.rating, review.comment)
+            .getOrElse { return Result.failure(it) }
+        remove(review.planId).getOrElse { return Result.failure(it) }
+    }
+    return Result.success(Unit)
+}
+```
+ 
+7. Timeouts when the phone says it is online but the connection does not work. A Firestore write only completes when the server confirms it, so with a bad connection a button would wait forever. The loads and the friend answers run inside withTimeoutOrNull(8_000) and fall back to the saved data or to the queue. The counters in My Crew use a shorter limit of 2 seconds as nobody should wait for a secondary number. On timeout the saved number stays and no message is shown.
+8. Safe writes to the same file. The two queues are edited with storage.update, which reads and writes under one mutex. If the user answers two friend requests quickly each coroutine waits for its turn and neither answer is lost.
 # 5. List of implemented features
-
+ 
 ## 5.1 Flutter
-
+ 
 | Name | Short description | Person in charge | Sprint 2 Characteristics | Multithread/Con. | Local Storage | Cache |
 |------|-------------------|------------------|--------------------------|------------------|---------------|-------|
 | Login | This feature allows the user to be authenticated into PlanSync via the Firebase Authentication service. | Tomas | Authentication feature | N/A | N/A | N/A |
@@ -1278,10 +1528,10 @@ val planId = UUID.randomUUID().toString()
 | Change application contrast with low light | This feature allows the app to change contrast when in automatic contrast mode by analysing the light emissions it receives in the front camera sensor. | Tomas | Context aware feature | N/A | N/A | N/A |
 | Notifications | This feature sends notifications when a user receives a friend request or a group invite. It uses Firebase Cloud Messaging to deliver the messages. | Anais | External API feature | N/A | This feature saves the user's constrast change preferences for later use. | N/A |
 | Nearby friends alert | This feature allows users to share live location with their friends. The feature doesn't show the actual location, but it alerts friends when they are nearby (1-2 km radius) | Anais | Context aware feature | N/A | N/A | N/A |
-
-
+ 
+ 
 ### 5.2 Kotlin
-
+ 
 | Name | Description | Person | Sprint 2 Characteristics | Multithread/Con. | Local Storage | Cache |
 |---|---|---|---|---|---|---|
 | Login | Authenticates the user via Firebase Auth. Coral background, white card, underline text fields. | Maria | Authentication feature | N/A | N/A | N/A |
@@ -1289,10 +1539,10 @@ val planId = UUID.randomUUID().toString()
 | Session persistence | A user with an active session goes straight into the app when it opens, without logging in again. | Andrea | Authentication feature | N/A | N/A | N/A |
 | Explore page | Shows a feed of public plans and activities from Firestore. | Valentina | Simple feature | N/A | N/A | N/A |
 | Plan Detail | Shows the full detail of a plan: activity timeline, participants, cost and status. | Maria | Simple feature | N/A | N/A | N/A |
-| My Plans | Shows plans in three tabs: Upcoming, Pending Invites and Past, fetched from Firestore by user ID. Invitations can be accepted or declined from the Pending Invites tab. | Andrea | Simple feature | N/A | N/A | N/A |
+| My Plans | Shows plans in three tabs: Upcoming, Pending Invites and Past, fetched from Firestore by user ID. Invitations can be accepted or declined from the Pending Invites tab, also while offline. | Andrea | Simple feature | The plans, the rain forecast and the best rated plan type load in parallel on Dispatchers.IO and the state is updated on Main. Sorting by tab runs on Dispatchers.Default. The reconnection is handled by comparing the previous and the current connection state. | The plans are saved in a local file for offline use and the answers to invitations are queued with the pending action list of the team. | The weather forecast is kept in an ArrayMap (see 4.2.2.3). |
 | Shake to refresh | In My Plans, the phone's accelerometer detects a shake and reloads the plans and invitations without pressing any button. | Andrea | Sensor feature | N/A | N/A | N/A |
 | Starting tab by state | When My Plans opens, it starts on Pending Invites if the user has pending invitations and on Upcoming otherwise. | Andrea | Context Aware feature | N/A | N/A | N/A |
-| Weather forecast | Adds the chance of rain to the date text of the upcoming plans, using the free Open-Meteo API with the coordinates of Bogota. | Andrea | External API feature | N/A | N/A | N/A |
+| Weather forecast | Adds the chance of rain to the date text of the upcoming plans, using the free Open-Meteo API with the coordinates of Bogota. | Andrea | External API feature | The forecast is requested on Dispatchers.IO and does not delay the plans. | N/A | ArrayMap with a time to live of 3 hours and the old copy is used if the request fails. |
 | Manage Splits | Shows what the user owes to each person in a past plan, with a switch to mark each debt as paid. | Andrea | Simple feature | N/A | N/A | N/A |
 | RSVP flow | Auto-triggers an RSVP dialog on invited plans. Logs each response to Firestore to feed the RSVP rate BQ. | Maria | BQ type 2 feature | N/A | N/A | N/A |
 | Create Plan | Creates a plan with name, date, time, visibility, activities and participant count. GPS pre-fills the location. Cost per person updates live. | Maria | Sensor feature, smart feature | N/A | N/A | N/A |
@@ -1301,15 +1551,15 @@ val planId = UUID.randomUUID().toString()
 | My Activities | Lists the user's activities with options to view detail or create new ones. | Valentina | Simple feature | N/A | N/A | N/A |
 | Activity Detail | Shows full activity detail with options to edit or add to a plan. | Valentina | Simple feature | N/A | N/A | N/A |
 | Add to Plan | Attaches an activity to an existing plan and updates Firestore. | Valentina | Simple feature | N/A | N/A | N/A |
-| My Crew | Shows groups and friends in two tabs, fetched from Firestore. Avatars show the profile photo when the person has one and their initials otherwise. | Andrea | Simple feature | N/A | N/A | N/A |
+| My Crew | Shows groups and friends in two tabs, fetched from Firestore. Avatars show the profile photo when the person has one and their initials otherwise. It also works offline with the saved crew, the saved counters and the last selected tab. | Andrea | Simple feature | The groups and friends are fetched in parallel with async on Dispatchers.IO inside coroutineScope. The counters, the members and the photos load as independent child coroutines. | Groups, friends and members are saved in Room (crew.db). The selected tab and the two counters are saved in DataStore Preferences. | The profiles of friends and members are kept in an LruCache of 25 entries (see 4.2.2.1). |
 | Add Friend | Searches users by username and sends them a friend request. | Andrea | Simple feature | N/A | N/A | N/A |
-| Friend Requests | Lists the friend requests the user received and lets them accept or deny each one. | Andrea | Simple feature | N/A | N/A | N/A |
-| User Detail | Shows a friend's profile with their reimbursement methods and a button to copy each one. | Andrea | Simple feature | N/A | N/A | N/A |
+| Friend Requests | Lists the friend requests the user received and lets them accept or deny each one, also while offline. | Andrea | Simple feature | The queue is sent in order with a timeout of 8 seconds and it is sent again when the connection returns. | The list is saved in a local file and the answers are queued in another local file. | N/A |
+| User Detail | Shows a friend profile with their reimbursement methods and a button to copy each one. | Andrea | Simple feature | N/A | N/A | The profile refreshes the entry of the LruCache of users (see 4.2.2.1). |
 | Create Group | Creates a new group with a name and a description. Members are invited afterwards from the group detail screen. | Andrea | Simple feature | N/A | N/A | N/A |
 | Group Overview | Shows a group's name, description, number of members and the members themselves, with a tile to invite more friends. | Andrea | Simple feature | N/A | N/A | N/A |
 | Invite to Group | Lists the friends who can still be invited to a group and sends the invitation. | Andrea | Simple feature | N/A | N/A | N/A |
 | Friend ranking when inviting | When inviting friends to a group, the list is sorted by how many plans the user has shared with each friend, so the most frequent ones appear first. | Andrea | Smart feature | N/A | N/A | N/A |
-| Group Invites | Lists the group invitations the user received and lets them join or deny each one. | Andrea | Simple feature | N/A | N/A | N/A |
+| Group Invites | Lists the group invitations the user received and lets them join or deny each one. Offline it shows a message and the buttons are disabled. | Andrea | Simple feature | N/A | N/A | N/A |
 | Profile | Shows profile information and navigates to the edit screen. | Valentina | Simple feature | N/A | N/A | N/A |
 | Edit Profile/Profile Picture | Updates user’s information in their profile. Uses the phone’s camera to change the profile picture or the user can select a photo from their library. | Valentina | Sensor feature | N/A | N/A | N/A |
 | Add Payment Method | Adds a reimbursement method to the user's Firestore document. | Valentina | Simple feature | N/A | N/A | N/A |
@@ -1318,5 +1568,5 @@ val planId = UUID.randomUUID().toString()
 | Recommends activities based on how close they are to them | When a user is browsing activities on the app, the activities closest to their location will appear first and it also shows them how far they are, if they agree to sharing their location. | Valentina | Context Aware feature | N/A | N/A | N/A |
 | Places API | The app is connected to and uses the Google Places API to suggest nearby places when the user types an address, and it can autofill the activity's name, address and exact location. | Valentina | External API feature | N/A | N/A | N/A |
 | Most liked activity types | With the analytics pipeline, the app recommends public activities with tags that match the ones the user has liked, and shows them as suggestions when the user creates a plan. | Valentina | BQ Type 2 feature | N/A | N/A | N/A |
-| Leave a Review | Leaves a rating and message review on a past plan. | Andrea | Simple feature | N/A | N/A | N/A |
-| Rating by plan type | Calculates the average rating of each type of plan from the reviews of the plans the user took part in. | Andrea | BQ Type 2 feature | N/A | N/A | N/A |
+| Leave a Review | Leaves a rating and message review on a past plan, also while offline. | Andrea | Simple feature | The queued reviews are sent in order when My Plans detects the reconnection and when the review screen opens online. | The reviews are queued in a local file. | N/A |
+| Rating by plan type | Calculates the average rating of each type of plan from the reviews of the plans the user took part in. | Andrea | BQ Type 2 feature | The reviews of each past plan are read in parallel with async on Dispatchers.IO and the grouping by tag runs on Dispatchers.Default. | N/A | N/A |
