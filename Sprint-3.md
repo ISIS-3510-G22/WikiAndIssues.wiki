@@ -414,6 +414,12 @@ Before the full list of features used in this sprint we will present the strateg
  
 Flutter:
  
+## 4. Local storage, Catching, Multi-threading, and Concurrency strategies used throughout this sprint.
+ 
+Before the full list of features used in this sprint we will present the strategies used by each team member for their deliverable. In this list we will present the definition of each strategy and an exploration of one place that they were used on the app. However, in the feature table on section **5.** below we will document the full use of these strategies on each feature.
+ 
+Flutter:
+ 
 ### 4.0.1 Queue for sending data
  
 This is a strategy we used to manage the facts that many requests for our application are user interactible (i.e the plan creation form) thus it was important for us to allow an offline storage of all those request that should resolve once the connection comes back on. The implementation of this strategy was two abstract classes `WriteQueue` and `PendingWrite`. 
@@ -444,7 +450,61 @@ With this the `WriteQueue` abstract class then has 4 important methods.
 2. `flush()`: This calls the method `send()` for all the enqueued PendingWrites.
 3. `sumbit()`: This method queues another PendingWrite to the queue or sends if online.
 4. `send()`: Sends the PendingWrite 
+
 What this abstraction lets us implement queues repositories for each function we might need (i.e Edit activity, edit profile, send friend request) and altought itself isn't responsible for the business logic (that's the repositories' job) it will save any type of implementation we give it and take ask the repositories to send the information when the connection allows it.
+
+##### Amelia - SplitOutboxRepository (write queue)
+
+**What it does:** Every change I make to expenses, payments, payment methods and route order goes through this queue. If the phone is online, the write is sent right away; if not, it is saved on the phone and sent later, in the same order it was made (FIFO), once the connection returns.
+
+**Where it is:** `model/data/split_outbox_repository.dart`
+
+**Why this strategy:** My queue extends the shared base class `WriteQueue`, which follows the Template Method pattern: the base class saves, sends or queues, retries and empties the queue, and my subclass only defines its write kinds, how each one is sent (`send`) and what to tell the user when a write has to be discarded (`describeDropped`). This way the whole team reuses the same retry logic instead of each of us writing our own.
+
+* Writes are stored in the `split_outbox` table (`id`, `kind`, `docId`, `payload`), with the kinds saved by name: `expenseSave`, `expenseDelete`, `settlementAdd`, `settlementRemove`, `paymentChoose` and `planReorder`.
+* The `docId` has the form `<planId>/<id>`, so the app can tell whether a plan has pending writes without querying the database.
+* IDs are generated on the phone with `doc().id` and written with `set`, so sending the same write twice never creates a duplicate.
+* Edits use `update`: if another participant deleted the expense in the meantime, the edit fails with `not-found` and is discarded with a notice to the user.
+* The queue starts in `AuthGate`, and it is checked and cleared on sign-out in `ProfileViewModel`.
+
+```dart
+class SplitOutboxRepository extends WriteQueue<SplitWriteKind> {
+  SplitOutboxRepository._internal()
+      : super('split_outbox', SplitWriteKind.values);
+  static final instance = SplitOutboxRepository._internal();
+
+  static String docId(String planId, String id) => '$planId/$id';
+
+  bool hasPendingFor(String planId) =>
+      pendingDocIds.any((id) => id.startsWith('$planId/'));
+
+  @override
+  Future<void> send(PendingWrite<SplitWriteKind> write) async {
+    final payload = write.payload;
+    final planId = payload['planId'] as String;
+    await switch (write.kind) {
+      SplitWriteKind.expenseSave => _sendExpense(planId, payload),
+      SplitWriteKind.expenseDelete =>
+          _expenses.delete(planId, payload['expenseId'] as String),
+      // settlementAdd, settlementRemove, paymentChoose, planReorder…
+    };
+  }
+}
+```
+
+The repositories hide the queue completely, so the ViewModels never see a `PendingWrite`:
+
+```dart
+// ExpenseRepository
+Future<bool> save(String planId, Expense expense, {required bool isNew}) async {
+  await _local.saveExpense(planId, expense);
+  return _queue.submit(PendingWrite(
+    kind: SplitWriteKind.expenseSave,
+    docId: SplitOutboxRepository.docId(planId, expense.id),
+    payload: {'planId': planId, 'isNew': isNew, 'expense': expense.toJson()},
+  ));
+}
+```
  
 ### 4.1.1 Local Storage
  
@@ -454,7 +514,8 @@ For local storage we used various strategies that helped solve different feature
  
 PlanSync used a local relational database for doing local storage of certain data used in the app such as activities, .... . The initialization of the local storage db took place in the `local_database.dart` file where the tables of the database where instantiated. The reason we made this a single shared file was so that the app didn't have to use multiple instances of the db singleton and the shared logic stayed in a single file. As the name of the strategy states this is basically a second backend for the application in where there is stored data and the repositories can access them through the local_store repositories instead of the usual firebase backend when needed.
  
-- Tomas - Activities through local relational database
+##### Tomas - Activities through local relational database
+
 In order to protect the features relating to activities with a local db the following tables were created:
  
 ```mermaid
@@ -508,7 +569,7 @@ erDiagram
 | `activityId` | TEXT | NOT NULL, PK, REFERENCES `activities(id)` |
 | `position` | INTEGER | NOT NULL |
  
-#### Example
+###### Example
  
 `activities`
  
@@ -579,11 +640,13 @@ Stream<List<Activity>> _savedThenServer(
  
 As we can see this function actually uses an interesting implementation of concurrency which is discussed in the section **4.1.4**
  
-- Anais - Crew through local relational database
+##### Anais - Crew through local relational database
+
 The crew schema has three main tables:
 - people stores person details, with id as the primary key.
 - crew_groups stores group details, also keyed by id.
 - group_members links people to groups. Its composite primary key prevents duplicate rows for the same person and group. Its status distinguishes actual members from invitees.
+
 ```SQL
 CREATE TABLE group_members (
   groupId TEXT NOT NULL REFERENCES crew_groups(id),
@@ -634,7 +697,6 @@ await db.transaction((txn) async {
  
 _saveUser stores email, phone, and reimbursement methods only when includePrivateFields is true. This is how the directory can keep basic profile details while contact details are kept for friends.
  
- 
 saveGroups() writes group records and their membership rows in a transaction. Membership rows use status = 'member'; invited users are stored separately with status = 'invited'.
  
 ```dart
@@ -669,7 +731,52 @@ GROUP BY groupId
 This lets the app calculate all saved counts in one local query rather than making a separate server count request for each group.
  
 crew_cache_state records whether a friends or groups result has been saved. That lets the UI distinguish “the saved list is empty” from “this device has never loaded the list,” which supports the different empty and connection-required messages.
- 
+
+##### Amelia - Expenses, payments and people in SQLite
+
+**What it does:** Stores each plan's expenses, settlements (payments between participants) and people with their payment methods, so the Plan Expenses, Manage Splits and Create/Edit Expense views work without a connection.
+
+**Where it is:** `model/services/local/split_local_store.dart` and `model/services/local/local_database.dart`
+
+**Why this strategy:** Expenses, payments and people are related through the plan, and the debts come from crossing them. A relational database fits that structure; keeping them in a file would force me to rewrite the whole list on every change.
+
+* Tables: `expenses`, `settlements`, `plan_people` (payment methods stored as JSON plus `chosen_method_id`), `split_saved` and `split_outbox`.
+* `split_saved` distinguishes "never saved" (`null`, which shows "Connect to load this plan's expenses.") from "no expenses yet" (`[]`). It is written in the same transaction as the list.
+* Versions: my tables were added in v6, `split_outbox` in v7, and the `split_method` and `custom_amounts` columns in v9, through `ALTER TABLE` migrations in `_onUpgrade`.
+* Debts are calculated offline with `simplifyDebts` over the local expenses and settlements; custom amount splits add each person's own amount.
+
+```sql
+CREATE TABLE expenses (
+  id TEXT PRIMARY KEY, plan_id TEXT NOT NULL, name TEXT NOT NULL,
+  value REAL NOT NULL, paid_by_id TEXT NOT NULL, created_at INTEGER NOT NULL,
+  split_among TEXT NOT NULL,
+  split_method TEXT NOT NULL DEFAULT 'equal',   -- v9
+  custom_amounts TEXT NOT NULL DEFAULT '{}'     -- v9
+)
+
+CREATE TABLE split_saved (plan_id TEXT NOT NULL, list TEXT NOT NULL,
+  PRIMARY KEY (plan_id, list))
+```
+
+The expenses stream emits the local copy first and then the server's data. While the plan has pending writes in the queue, the local copy wins:
+
+```dart
+Stream<List<Expense>?> expensesForPlan(String planId) async* {
+  yield await _local.expenses(planId); // null = never saved
+  yield* _expenses(planId)
+      .orderBy('createdAt', descending: true)
+      .snapshots(includeMetadataChanges: true)
+      .where((s) => !s.metadata.isFromCache) // never Firebase's cache
+      .asyncMap((s) async {
+        final expenses = s.docs.map(_fromDoc).toList();
+        if (_queue.hasPendingFor(planId)) {
+          return await _local.expenses(planId) ?? expenses;
+        }
+        await _local.saveExpenses(planId, expenses);
+        return expenses;
+      });
+}
+```
  
 #### 4.1.1.2 Local Files
  
@@ -698,7 +805,8 @@ class JsonFileStore {
  
 These functions can be accessed by any repository that wants to access the service of files. Of course each repository is in charge of using the file itself differently thus each member could implement a different feature.
  
-- Tomas - Saved user profile with a local file.
+##### Tomas - Saved user profile with a local file.
+
 The profile of the user is saved offline in a file of the form `me_<uid>.json` where the **uid** simply represents the user id that the user has in the online backend thus making each file unique should two users use the same phone. The file itself contains the JSON representation of the user's dart model which is then the same as the firestore database representation. This file is quite simple as it can actually store the full object since the user doesn't have much information.
  
 The code for the repository use of this strategy is shown below:
@@ -739,8 +847,10 @@ String _meFile(String uid) => 'me_$uid.json';
  
 First the `currentUser()` function asks for online connectivity which when it fails will fallback to the `readMe()` function which will decode the json that comes from reading the user's current file. Should no file exist then the function will throw and the repository will return an error which the VM can notify the view as the fact that the user must connect to see their profile. 
  
-- Anais - Friend requests, group invites, and plan invite suggestions
+##### Anais - Friend requests, group invites, and plan invite suggestions
+
 *Friend Requests*
+
 friend_repository.dart stores incoming requests with the requester’s basic display details and outgoing requests as JSON in friend_requests_<uid>.json:
  
 ```dart
@@ -801,13 +911,36 @@ Future<void> saveInviteSuggestions(
   jsonEncode(suggestions.toJson()),
 );
 ```
+
 The model’s toJson and fromJson methods serialize and restore the suggestion IDs. In plan_detail_viewmodel.dart, loadSuggestions() fetches and saves suggestions online, then reads the saved file offline or after a fetch failure. If neither source has suggestions, it sets the connection-required state.
+
+##### Amelia - Explore snapshot and saved routes
+
+**What it does:** Saves two kinds of files on the phone. `explore.json` holds a complete snapshot of Explore (public plans with their activities and ratings, public activities and recommended IDs), used by Explore, the Explore map and the public plan detail. `routes/<planId>_<mode>.json` holds one route per plan and travel mode.
+
+**Where it is:** `model/data/explore_repository.dart` and `model/data/saved_route_repository.dart`
+
+**Why this strategy:** The Explore snapshot is always read and written as a whole, so a single file is simpler than a table. I use Strategy 5 (cache first, then network) even when the phone is online, because Explore opens instantly instead of waiting for a ratings query per plan. Each saved route is stored with its `stopsKey`; if the stops change, the saved route no longer applies.
+
+```dart
+Stream<ExploreSnapshot> snapshot(String uid) async* {
+  final saved = await savedSnapshot();
+  if (saved != null) yield saved;
+  try {
+    _connectivity.ensureOnline();
+    final fresh = await _snapshotFromServer(uid);
+    await _files.write(_snapshotFile, jsonEncode(fresh.toJson()));
+    yield fresh;
+  } catch (_) {}
+}
+```
  
 #### 4.1.1.3 Save preferences
  
 This is a simple local storage in that the phone stores key value infomation for specific in-app persistent use cases.
  
-- Tomas - Theme repository 
+##### Tomas - Theme repository 
+
 The themes repository uses an instance of the SharedPreferences of the app and either loads or saves the preference with key `themePreference` and the value is what the user choose (i.e light, dark, auto)
  
 ```dart
@@ -829,7 +962,14 @@ class ThemeRepository {
 }
  
 ```
- 
+
+##### Amelia - Explore filters and map radius
+
+**What it does:** Remembers the user's Explore filters and the search radius of the Explore map between sessions, using the keys `explore_tag`, `explore_date`, `explore_price`, `explore_rating` and `map_radius_km`.
+
+**Where it is:** `model/data/explore_repository.dart`, with `SharedPreferencesAsync`
+
+**Why this strategy:** These are user settings made of small key-value pairs, which is exactly what preferences are meant for. They are read and written by `ExploreRepository`, not by the ViewModel, to keep the separation of concerns.
  
 ### 4.1.2 Caching
  
@@ -837,7 +977,8 @@ class ThemeRepository {
  
 The LRU was used as a means to cache different data in PlanSync. As flutter has no specific implementation of the LRU and also the fact that we as a team wanted to earn the maximum amount of points for this implementation we each implemented a version of the cache as a **Class** object which owns an _entries LinkedHashMap (flutter's representation of a map) object to represent the queue. The object will basically have two functions which are **put** and **get** which each team member implemented for their views' own necesities, as well as define other tailored parameters (eviction rules, size, etc) for their own cache functionality.
  
-- Tomas - Place Search Cache
+##### Tomas - Place Search Cache
+
 When creating or editing an activity the user is able to connect to the GEOAPIFY API to search for a specific address they might to input into the system. More over when using this system by default the app is able to enrich the activity location with coordinates to do all sorts of stuff. The problem with this connection however is the fact that it needs an internet connection to work. The LRU solves this necessity by storing the last 20 results that GEOAPI gave the app while online and stores them so that if the connection when off while editing the app it is highly likely that the user is still goin to be able to fill the address with the GEOAPIFY details.
  
 The LRU object looks like this:
@@ -888,7 +1029,8 @@ In the repository itself the search now first involves the LRU and then should t
   }
 ```
  
-- Anais - User Profile Cache
+##### Anais - User Profile Cache
+
 When a screen needs a user’s profile (a name, a photo, a crew member in a list), UserRepository would normally have to read the user’s document from Firestore every time. To avoid that, and to keep profiles visible when the connection drops, the repository keeps an LRU cache of the last 50 user profiles it has seen. Each entry also expires after 10 minutes, so the app doesn’t keep showing outdated data for long while online.
  
 The LRU object looks like this:
@@ -962,12 +1104,39 @@ Future<User?> getUser(String id) async {
 The allowStale: !online argument is the key line. While online, an expired profile is refetched; while offline, there is nothing to refetch from, so showing a slightly old profile is better than showing nothing.
  
 Finally, when a profile or photo is updated, the cached copy would be wrong, so those methods call invalidate before writing to Firestore. The next getUser for that user is then a cache miss and loads the updated data. Methods like createUser, saveProfile and currentUser instead call put directly so the new data is available immediately.
+
+##### Amelia - RouteCache (custom LRU)
+
+**What it does:** Keeps the most recently used routes in memory so that switching between plans or travel modes does not request the same route again.
+
+**Where it is:** `model/data/cache/route_cache.dart`, held as a `static final` in `RouteRepository`, so it lives while the app is open. The lookup order is LRU, then saved file, then network, then straight lines.
+
+**Why this strategy:** I built it on a `LinkedHashMap`, which keeps insertion order: `get` removes and reinserts the entry so the most recent one is at the end, and eviction starts from the beginning. The customization is that the limit is measured in **total points**, not in number of routes. A long driving route can have 50 times the points of a walking route, so counting entries would let a few long routes take over all the memory. This is the same idea as `LruCache.sizeOf` on Android and `NSCache.totalCostLimit` on iOS.
+
+* `maxPoints = 20000` (about 10 typical routes); a route larger than the limit is not cached.
+* Key: `'$stopsKey|${mode.name}'`, so the same stops and mode return the same route regardless of the plan.
+
+```dart
+void put(String key, PlanRoute route) {
+  final old = _routes.remove(key);
+  if (old != null) _totalPoints -= old.points.length;
+  final cost = route.points.length;
+  if (cost > maxPoints) return;
+  while (_totalPoints + cost > maxPoints) {
+    final oldest = _routes.keys.first;
+    _totalPoints -= _routes.remove(oldest)!.points.length;
+  }
+  _routes[key] = route;
+  _totalPoints += cost;
+}
+```
  
 #### 4.1.2.2 Image cache
  
 The image cache was used to cache images throughout the application such as profile pictures, avatars, activities, among others.
  
-- Tomas - User profile picture
+##### Tomas - User profile picture
+
 ```dart
 Future<bool> savePhoto(String uid, String pickedPath) async {
     final path = await _uploads.save('profile_$uid.jpg', pickedPath);
@@ -990,13 +1159,34 @@ Image(
   fit: BoxFit.cover,
   errorBuilder: (_, _, _) => placeholder,
 ```
+
+##### Amelia - Activity photos and map tiles
+
+**What it does:** `ActivityPhoto` uses `CachedNetworkImage` in its network branch (the local file branch belongs to Tomas), so the photos in the Explore cards and the public plan detail stay available offline once they have been seen.
+
+**Where it is:** `views/widgets/activity_photo.dart`
+
+**Why this strategy:** It relies on the default cache manager of `flutter_cache_manager`, which stores the images as files on disk with an expiration period and a maximum number of objects. As support, both maps share the `flutter_map` tile cache with `overrideFreshAge` set to 30 days, so map areas already viewed can still be displayed offline.
+
+```dart
+final network = url == null
+    ? placeholder
+    : CachedNetworkImage(
+        imageUrl: url!, width: width ?? double.infinity, height: height,
+        fit: BoxFit.cover,
+        placeholder: (_, _) => placeholder,
+        errorWidget: (_, _, _) => placeholder,
+      );
+```
  
 ### 4.1.3 Multithreading
  
 When it comes to flutter it is a bit complicated to use multithreading in the usual format as flutter's applications run on a single thread and prevent branches for parallelism. However there are certain features that model mutlithreading with flutter's own limitations. The ones used are:
  
 1. Isolate: This method allows flutter to create a separate process from the main application to work on a specific task. This is useful when flutter might need to leave a heavy background process running while also allowing the user to proceed with their use of the app.
-- Tomas - Plans file reading isolation 
+
+##### Tomas - Plans file reading isolation 
+
 The local storage strategy used to locally store the plans of the user was of files. However, unlike the files for the user's information, these files have much more information and are generally bigger than the user files I talked about before. For this reason I decided to implement a method in the `plan_repository` which decodes the file for the plans isolated from the main thread. 
  
 The full pipeline works as follows:
@@ -1049,13 +1239,62 @@ List<Plan> decodePlans(String text) => [
 ```
  
 The reason that the function `decodePlans()` created and sent on it's own is because if we tried to call the Isolate over the function `readPlans` then dart will send the context of that function which includes the firebase instance which would result in an error. In this case however, only the decoding itself is sent into the Isolate which 'isolates' the CPU heavy decoding process into it's own thread. After the process is done the pipeline goes backwards until the repository is ready to send the information out.
+
+##### Anais - Friend search ranking
+
+The ranking function is top-level in user_search.dart. It filters and orders users by match quality:
+
+```dart
+List<User> rankUsers(List<User> users, String query) {
+  final normalized = query.trim().replaceFirst(RegExp(r'^@'), '').toLowerCase();
+  if (normalized.isEmpty) return [];
+}
+```
+
+In friend_viewmodel.dart, the ViewModel runs that function with Isolate.run for both online results and the saved offline directory:
+
+```dart
+final users = await _userRepository.storedSearchDirectory();
+_searchResults = await Isolate.run(() => rankUsers(users, normalized));
+```
+
+The reason for this choice is that ranking a large directory is CPU work. Moving that work to an isolate keeps it from blocking the UI isolate while Flutter draws the interface and handles user input. The ViewModel awaits the result before updating the displayed search results.
+
+The search method also uses a generation counter to avoid showing results for an older query if a newer query finishes first:
+
+```dart
+final generation = ++_searchGeneration;
+
+// After awaiting work:
+if (generation != _searchGeneration) return;
+```
+
+Futures with async/await are also used for operations such as Firestore reads, SQLite queries, JSON file access, and write-queue submissions. Those calls let the app wait for I/O without blocking the UI, but they are not the isolate-based CPU parallelism. Friend and invitation data also arrives through streams, so the app can respond to changing server data. For example, friend_repository.dart exposes streams for friends and pending requests.
+
+##### Amelia - Route decoding in an isolate
+
+**What it does:** Decodes the route returned by Geoapify in a separate isolate.
+
+**Where it is:** `model/data/route_repository.dart`
+
+**Why this strategy:** A Geoapify response can contain thousands of coordinates, and decoding that JSON on the main thread freezes the UI. `Isolate.run` moves that work to another isolate. `decodeRoute` is a top-level function because an isolate can only run top-level or static functions. Before the request is sent, `ensureOnline()` prevents it from being sent offline, and an 8-second timeout covers the case of Wi-Fi without internet.
+
+```dart
+PlanRoute? decodeRoute(String body) =>
+    parseGeoapifyRoute(jsonDecode(body) as Map<String, dynamic>);
+
+Future<PlanRoute?> _decodeInIsolate(String body) =>
+    Isolate.run(() => decodeRoute(body));
+```
  
 ### 4.1.4 Concurrency
  
 In the project there are two ways we handled Futures (which are dart's representation of a variable or data that is yet to come)
  
 1. Async/Await: These reserved words tell dart that the process that is happening within an **Async** function is going to happen asynchronously and that it can continue with other tasks of the app while this one finished. The **await** reserved word can be used to tell a process that we know is asynchronous to wait until it returns so that it can proceed. These words and the use of them is important for things such as db interaction of logic that happens after the user's interaction without the need for an immediate solution viewwise in the app.
-- Tomas - Plans for user
+
+##### Tomas - Plans for user
+
 The repository uses the async/await strategy when asked to give the plans of a certain user. The function is the one I showed previously in the Isolate example:
  
 ```dart
@@ -1085,7 +1324,9 @@ What it's important for this example however happens after a file is already dec
 A simple analogy is as if the plans viewmodel created a funnel between themselves and the repository expecting some data over time and will keep it open until the VM itself disposes it. If the repository finds local data it will send through the funnel (yield) the first piece of data which is the offline plans saved on the phone. Later if the phone has connection the funnel will send data for as long as firestore notifies (yield*) or until the funnel itself is closed.
  
 2. Handlers: Handlers in flutter are in practice doing something similar to async await however they are used more like promises in JavaScript with the .then() and .catchError() callers that make them more useful in scenarios where the Future data needs to be handled immediately for the return or there is much less asynchronous calls in the functions.
-- Tomas - Like an activity
+
+##### Tomas - Like an activity
+
 When the user likes an activity the view tells the viewmodel that it needs to handle that. This is what the view model does:
  
 ```dart
@@ -1122,7 +1363,94 @@ Future<bool> toggleLike() {
 ```
  
 It first get the activity that the viewmodel is currently holding and sets the like value to the opposite of the current (like/unlike) then it amends the list of likedBy to add the user that just liked the activity and then creates the new activity and saves it as the VM's new parameter and notifies. This first notification is an optimistic update as it tells the view "Hey update your view the like is good" however then the handler actually requests the repository to make the change via `setLiked()` then the handler says return the opposite of sent which really tells the viewmodel: Was the like queued offline or sent online? So that the view can act accordingly. The rest of the handler catches the error and falls back to the activity before the like accordingly and notifies the view.
- 
+
+##### Anais - Friend search, friend list and requests
+
+Friend search reads the saved directory or fetches users, then waits for the result before updating the search results. The UI can continue responding while those asynchronous operations run.
+
+```dart
+final users = await _userRepository.storedSearchDirectory();
+_searchResults = await Isolate.run(
+  () => rankUsers(users, normalized),
+);
+```
+
+This is from friend_viewmodel.dart. The ranking call itself uses an isolate; the await coordinates when its result is ready.
+
+When the friend list is rebuilt, friend_repository.dart fetches the profiles for several friend IDs concurrently:
+
+```dart
+final docs = await Future.wait(
+  friendIds.map(
+    (id) => _users.doc(id).get(
+      const GetOptions(source: Source.server),
+    ),
+  ),
+);
+```
+
+Because those reads are independent, Future.wait starts them together and waits for all of them before assembling the friends list.
+
+Friend and request lists are exposed as streams. The ViewModel subscribes and updates its state whenever a new snapshot arrives:
+
+```dart
+_requestsSub = _repository
+    .pendingRequestsForUser(_uid)
+    .listen((requests) async {
+  _requests = requests;
+  // Load requester details, save the snapshot, notify the view.
+});
+```
+
+This keeps the UI synchronized with server changes without polling repeatedly. The repository’s stream methods are in friend_repository.dart; the subscriptions are in friend_viewmodel.dart.
+
+The repository chains its friend-list rebuilds so those emissions don’t run overlapping save-and-emit operations:
+
+```dart
+pendingEmission = pendingEmission
+    .then((_) => emit())
+    .catchError((Object _) {});
+```
+
+This queues each emit() after the previous one. Friend-request JSON writes use a similar future chain to keep a slower earlier file write from overwriting a newer snapshot.
+
+If a user types a new query while an older search is still running, the ViewModel checks a generation number before applying results:
+
+```dart
+final generation = ++_searchGeneration;
+
+// After asynchronous work:
+if (generation != _searchGeneration) return;
+```
+
+This prevents results for an old query from replacing the results for the latest query.
+
+##### Amelia - Futures, async/await and streams
+
+**What it does:** Uses a different concurrency tool depending on whether the screen has to wait for the result.
+
+**Where it is:** The ViewModels for expenses, splits, the route and reset password.
+
+**Why this strategy:**
+
+* **Future with handlers:** saves that should not make the screen wait (payment method, mark paid/undo, route order) use `.then` to show whether the change was sent or saved on the phone, and `.catchError` to revert the change and notify the user if saving locally fails.
+* **async/await:** used where the screen does wait, such as saving the expense form, or resetting the password with `try/catch` for `OfflineException` and `TimeoutException`.
+* **Streams:** the Explore snapshot (file, then network) and the expenses (local, then server). The queue emits `changes`, and the ViewModel rereads the local copy and listens to the server again only when the plan has no pending writes.
+* **After `dispose`:** the ViewModels do not notify listeners if the view has already been closed (`_disposed` flag).
+
+```dart
+return _repository
+    .saveStopOrder(_uid, plan)
+    .then((sent) => sent
+        ? 'Route order saved'
+        : "Route order saved on your phone. Everyone sees it when you're back online.")
+    .catchError((Object _) {
+      plan = previousPlan;
+      _setStops(previousStops);
+      loadRoute();
+      return "Couldn't save the new order on your phone. The previous order is back.";
+    });
+```
 Kotlin:
  
 ### 4.2.1 Local Storage
