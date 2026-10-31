@@ -142,6 +142,17 @@ Flutter:
 | **Stored data type** | String, Number, float, File |
  
 Kotlin:
+
+| Field | Description |
+|---|---|
+| **ID** | 1. Explore View |
+| **Event Description** | The user is exploring public plans and the phone loses connection, or opens the view without connection |
+| **System response** | The view shows an offline banner and the plans saved on the phone. Search and filters still work. If nothing was saved, it shows a message asking the user to connect. When the connection comes back, the plans are reloaded |
+| **Antipatterns avoided** | Blocked app, Stuck progress notification, Non-informative message, Lost content, Unavailable functionality after connection recovery |
+| **Caching + retrieving** | Cache then network |
+| **Storage type** | File local storage |
+| **Stored data type** | JSON files |
+
  
 | Field | Description |
 |---|---|
@@ -224,6 +235,66 @@ Kotlin:
 | **Antipatterns avoided** | 1.1, 2, 3.1, 4.3, 4.4, 4.6, 5.4 |
 | **Caching + retrieving** | N/A |
 | **Storage type** | File local storage when offline defaulting to network when online. Queued answers |
+| **Stored data type** | JSON files |
+
+| Field | Description |
+|---|---|
+| **ID** | 10. Activities View |
+| **Event Description** | The user is browsing their activities and the phone loses connection, or opens the view without connection |
+| **System response** | The view shows an offline banner with the time of the last update of the activities shown and keeps showing the activities saved on the phone. Tabs, tag filters and distance sorting still work. If nothing was saved, it shows a message asking the user to connect. When the connection comes back, the queued changes are uploaded and the list is reloaded |
+| **Antipatterns avoided** | Blocked app, Stuck progress notification, Non-informative message, Lost content, Unavailable functionality after connection recovery, Unexpected result from background process |
+| **Caching + retrieving** | Cache then network. LRU cache for single activities |
+| **Storage type** | Room relational database and DataStore Preferences |
+| **Stored data type** | Activities, likes and tags tables. Last update time and recommended ids |
+
+| Field | Description |
+|---|---|
+| **ID** | 11. Activity Detail View |
+| **Event Description** | The user is viewing an activity and wants to like or delete it, but the phone lost connection before the change could be sent to Firestore. |
+| **System response** | The view shows the activity saved on the phone with an offline banner telling the user that likes will sync when the connection comes back. The like or delete is applied on the phone and queued to the server, and a message confirms it. However, changing the activity’s photo is disabled until the connection is reestablished. |
+| **Antipatterns avoided** | Blocked app, Non-informative message, Lost content, Non-existent result notification, Unavailable functionality after connection recovery, Unclear behavior, Unexpected result from background process |
+| **Caching + retrieving** | Cache then network. LRU cache, then Room. Images are cached with Coil |
+| **Storage type** | Room relational database and LRU cache. Queued actions in a local file |
+| **Stored data type** | Activity rows and JSON files |
+
+| Field | Description |
+|---|---|
+| **ID** | 12. Create Activity View |
+| **Event Description** | The user is creating or editing an activity, but the phone lost connection before the user could send it to the DB. |
+| **System response** | The view shows an offline banner telling the user to type the address manually and that the activity will upload when the connection comes back. When the user taps “Save”, the activity is stored on the phone and queued to the server with an ID generated on the phone, so it is never created twice. A message confirms it was saved on the phone |
+| **Antipatterns avoided** | Blocked app, Non-informative message, Non-existent result notification, Unavailable functionality after connection recovery, Unclear behavior, Unexpected result from background process |
+| **Caching + retrieving** | Cache, falling back to network for the place search using an ArrayMap |
+| **Storage type** | ArrayMap in memory and Room. Queued activity in a local file |
+| **Stored data type** | Place search results, activity rows and JSON files |
+
+| Field | Description |
+|---|---|
+| **ID** | 13. My Profile View |
+| **Event Description** | The user is viewing their profile without connection, or tries to log out with changes that were not sent to the server |
+| **System response** | The view shows an offline banner and the profile saved on the phone, including the changes that are still queued. If the user logs out with pending changes, an alert warns them that those changes will sync the next time they log in with internet |
+| **Antipatterns avoided** | Blocked app, Non-informative message, Lost content, Unavailable functionality after connection recovery, Unexpected result from background process |
+| **Caching + retrieving** | Network falling back to cache |
+| **Storage type** | File local storage when offline, defaulting to network when online |
+| **Stored data type** | JSON files |
+
+| Field | Description |
+|---|---|
+| **ID** | 14. Edit Profile View |
+| **Event Description** | The user is trying to edit their profile or delete a payment method yet the phone lost connection before the user could send the edit to the server |
+| **System response** | The view shows an offline banner telling the user that the changes will be stored on the phone until the connection comes back, and queues the edit to the server. A message confirms it was saved offline. Changing the photo is disabled until the connection comes back |
+| **Antipatterns avoided** | Blocked app, Non-informative message, Non-existent result notification, Unavailable functionality after connection recovery, Unclear behavior, Unexpected result from background process |
+| **Caching + retrieving** | Network falling back to cache |
+| **Storage type** | File local storage. Queued edits |
+| **Stored data type** | JSON files |
+
+| Field | Description |
+|---|---|
+| **ID** | 15. Add Payment Method View |
+| **Event Description** | The user is adding a payment method, but the phone lost connection before the user could send it to the server |
+| **System response** | The view shows an offline banner telling the user that the account will be saved on the phone and synced when the connection comes back. The account is queued to the server and shows up in the profile right away. A message confirms it was saved on the phone. |
+| **Antipatterns avoided** | Blocked app, Non-informative message, Non-existent result notification, Unexpected result from background process |
+| **Caching + retrieving** | N/A |
+| **Storage type** | Queued edits in a local file |
 | **Stored data type** | JSON files |
  
 ## 4. Local storage, Catching, Multi-threading, and Concurrency strategies used throughout this sprint.
