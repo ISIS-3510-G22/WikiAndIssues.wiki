@@ -148,7 +148,7 @@ In order to protect our app's views from loosing functionality due to a loss in 
 | **Event Description** | While in the login view of the application the user will fill out their information yet the app will loose connectivity at some point between the user filling in the text and clicking the log in button |
 | **System response** | The application will disable the log in button and will show a message that the connection has been lost and that the user will have to wait for the connection to go back up if they want to log into PlanSync |
 | **Antipatterns avoided** | 1.1, 2, 3.1, 5.4, 5.5 |
-| **Caching + retrieving** | N/A |
+| **Caching + retrieving** | Network Only |
 | **Storage type** | N/A |
 | **Stored data type** | N/A |
  
@@ -158,7 +158,7 @@ In order to protect our app's views from loosing functionality due to a loss in 
 | **Event Description** | The user is on the 'my plans' view and the phone's connection was lost |
 | **System response** | The application's ConnectivityService will identify that the connection was lost and the plan's repository will fallback to showing the file local storage and an offline banner of the plans to allow the user to remain on plansync even when offline. The view will refresh as soon as connection is back|
 | **Antipatterns avoided** | 1.1, 2, 3.1, 4.3, 4.6, 7|
-| **Caching + retrieving** | N/A |
+| **Caching + retrieving** | Cache local storage, falling back to network  |
 | **Storage type** | File local storage when offline defaulting to network when online. Queued editions|
 | **Stored data type** | JSON files |
  
@@ -168,7 +168,7 @@ In order to protect our app's views from loosing functionality due to a loss in 
 | **Event Description** | The user is trying to view and edit their profile yet the phone lost connection before the user could send the edition to the server |
 | **System response** | The view will show an offline banner telling the user that the changes will be stored on the phone while the connection comes back and queue the edition to the server. The profile page will fallback to the user's file if present and show a message if not |
 | **Antipatterns avoided** | 1.1, 2, 3.1, 4.3, 4.4, 4.6, 5.4 |
-| **Caching + retrieving** | N/A |
+| **Caching + retrieving** | File local store cache falling back to network |
 | **Storage type** | File local storage when offline defaulting to network when online. Queued editions |
 | **Stored data type** | JSON files |
  
@@ -178,7 +178,7 @@ In order to protect our app's views from loosing functionality due to a loss in 
 | **Event Description** | The user is trying to view their activities and the phone stops recieving connectivitiy |
 | **System response** | The app will show the user a banner of the connection loss. And the repositories, now knowing that the connection was lost will default to the local db for activities and the acitviities_list so that the user can remain in the page. After the connection is back the repositories will redirect to the firestore backend |
 | **Antipatterns avoided** | 1.1, 2, 3.1, 4.3, 4.4, 4.6, 5.4, 7 |
-| **Caching + retrieving** | N/A |
+| **Caching + retrieving** | Local database cache falling back to network |
 | **Storage type** | Local Relational Database tables |
 | **Stored data type** | String, Number, float |
  
@@ -188,7 +188,7 @@ In order to protect our app's views from loosing functionality due to a loss in 
 | **Event Description** | The user is trying to create/edit an activity when suddendly the phone's connection stopped |
 | **System response** | The app will notify the user of the loss of connection and query the changes locally both for the Local db and the images themselves via the image cache. After the user finished creating/editing the app will notify that the operation is waiting to sync and will do so when the connection comes back |
 | **Antipatterns avoided** | 1.1, 2, 3.1, 4.3, 4.4, 4.6, 5.4 |
-| **Caching + retrieving** | Image Cache, LRU places cache |
+| **Caching + retrieving** | Image Cache, LRU places cache falling back to network |
 | **Storage type** | Local Relational Database tables and image cache |
 | **Stored data type** | String, Number, float, File |
 
