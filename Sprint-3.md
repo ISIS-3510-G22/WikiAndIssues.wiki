@@ -46,6 +46,17 @@ Utilities (/utils): Are widgets or functions that many views use and can be recy
 | **Data source** | The `date` field of every plan in Firestore, from both the Kotlin and the Flutter apps. It reaches BigQuery through the Firestore BigQuery export (`plansync-bc8f6.firestore_export.plans_raw_latest`), the same pipeline as our other BQs. |
 | **Where it is shown** | The day-of-the-week ranking is published to the Firestore document `insights/popular_days`. The Create Plan screen reads it through `InsightsRepository` and shows a "most popular day to go out" card. If the phone is offline, the card is filled from the local file `popular_days.json` (see 4.2.1.3). |
 
+3. Valentina (Kotlin)
+
+| Field | Description |
+|---|---|
+| **Business question** | Which onboarding steps (like connecting a payment method, adding a first friend, creating a first plan) have the lowest completion rate, signaling friction points early in the feature lifecycle? |
+| **Type** | Type 1 (Telemetry) |
+| **Owner** | Valentina Rueda |
+| **Rationale** | We believe this is an important business question because PlanSync's value depends on users completing a few key steps while using the app, such as adding friends, creating plans and adding the information of a reimbursement method so the expense split works. If a step has a low completion rate, that step has friction, which means that it could be hard to find or confusing to users, and users who skip these steps are not using the app to its fullest potential. If we know which steps users tend to complete the least, this could help the team decide what to improve. |
+| **Data source** | The users, friend_requests, activities and plans collections that are in Firestore are loaded into BigQuery. The, there is a firestore_export.onboarding_steps view that identifies each step in the app and it marks whether the user completed it. |
+| **Where it is shown** | You can see the result in the [Kotlin analytics LookerStudio board](https://datastudio.google.com/reporting/dd569d13-70e3-4cc0-b493-70ae132e0fd8). This report shows us that, as of October 30, the step that has the least completion rate in PlanSync is the "Connect a payment method", where only 16.67% of users complete it. |
+
 ## 3. Eventual connectivity scenarios 
 
 ### 3.1.1 Antipatterns and Test conditions
