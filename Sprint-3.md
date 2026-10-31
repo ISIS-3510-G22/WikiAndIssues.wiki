@@ -408,7 +408,7 @@ In order to protect our app's views from loosing functionality due to a loss in 
 | **Storage type** | Queued edits in a local file |
 | **Stored data type** | JSON files |
  
-## 4. Local storage, Catching, Multi-threading, and Concurrency strategies used throughout this sprint.
+## 4. Local storage, Caching, Multi-threading, and Concurrency strategies used throughout this sprint.
  
 Before the full list of features used in this sprint we will present the strategies used by each team member for their deliverable. In this list we will present the definition of each strategy and an exploration of one place that they were used on the app. However, in the feature table on section **5.** below we will document the full use of these strategies on each feature.
  
@@ -1796,7 +1796,8 @@ suspend fun add(action: PendingAction) {
 }
 ```
 
-2. The public plans of Explore, `explore_plans.json`. Firestore is queried, so offline data comes from this file and not from Firebase's own cache. The file is only rewritten after a successful answer from the server:
+2. The public plans of Explore, `explore_plans.json`. Firestore is queried using Source.SERVER, so offline data comes from this file and not from Firebase's own cache. The file is only rewritten after a successful answer from the server:
+
 ```kotlin
 suspend fun getCachedPlans(): List<Plan> =
     runCatching { storage.read(cacheFile).toJsonList { it.toPlan() } }.getOrDefault(emptyList())
@@ -1806,7 +1807,7 @@ suspend fun cachePlans(plans: List<Plan>) {
 }
 ```
 
-3. The profile of the user, `profile_<uid>.json`, used by Profile and Edit Profile when there is no connection. The pending profile edits are applied on top of it, so the user sees their latest changes. Files are used here because each one is a single list or object that is always read and written whole, so it doesn't need queries or relations.
+3. The profile of the user, `profile_<uid>.json`, used by Profile and Edit Profile when there is no connection. The pending profile edits are applied on top of it, so the user sees their latest changes. 
 
  
 ### 4.2.2 Caching
