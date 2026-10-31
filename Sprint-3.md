@@ -1559,7 +1559,7 @@ erDiagram
  
 I chose a relational database because the groups, the friends and the members are lists that change independently. A new photo for a friend should not force the groups to be rewritten. The position column keeps the order in which the lists were shown.
  
-Each save replaces the rows of one user inside a single transaction, so the screen never reads half of an old list and half of a new one:
+Each save replaces the rows of one user inside a single transaction, replaceAll deletes the user's activities and saves the new ones, but if something fails in the middle, the old list stays complete:
  
 ```kotlin
 @Transaction
@@ -1576,7 +1576,7 @@ The view model saves the groups and friends after a successful online load, the 
 
 - Valentina - Activities using Room
 
-I used a Room database called activities.db for the Activities, Activity Detail and Create Activity views. It has three tables and every row has a cachedFor column with the id of the user, which is part of each primary key so another account on the same phone never sees these rows.
+I used a Room database called activities.db for the Activities, Activity Detail and Create Activity views. It has three tables and every row has a cachedFor column with the id of the user, which is part of each primary key, so if two people log in on the same phone, each one only gets their own activities.
 
 | Table | Contents |
 |---|---|
@@ -1669,7 +1669,8 @@ The counters are what makes this store useful for the eventual connectivity scen
 
 - Valentina - Last update time and recommendations in Activities
 
-`ActivityPreferences` uses DataStore Preferences to keep two small values of the Activities view. It is saved as a key-value as each one is a single value that is always read and written whole. The id of the user is part of every key so another account on the same phone never reads them.
+`ActivityPreferences` uses DataStore Preferences to keep two small values of the Activities view. It is saved as a key-value as each one is a single value that is always read and written whole. The id of the user is part of every key, so each account has its own values.
+
 
 | Key | Value | Used for |
 |---|---|---|
@@ -1886,7 +1887,7 @@ The method that loads users takes the ones already in the cache, asks Firestore 
 | Key | The activity id | It is the same id Firestore and Room use, so a hit maps straight to one activity. |
 | Value | `Activity` | The full activity the screens need, with its likes and tags. |
 | `maxSize` | 50 entries | LruCache counts entries here. |
-| Eviction | Least recently used | When the 51st activity tries to be saved, the one that has gone longest without being read is dropped. |
+| Eviction | Least recently used | If the cache is full, the activity that was opened longest ago is removed. |
 
 ```kotlin
 object ActivityMemoryCache {
