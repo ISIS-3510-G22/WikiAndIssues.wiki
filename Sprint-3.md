@@ -1142,3 +1142,72 @@ val planId = UUID.randomUUID().toString()
 // The same planId goes to OfflineSyncService.createPlanOffline() and to planRepository.createPlan()
 ```
 
+# 5. List of implemented features
+
+| Name | Short description | Person in charge | Sprint 2 Characteristics | Multithread/Con. | Local Storage | Cache |
+|------|-------------------|------------------|--------------------------|------------------|---------------|-------|
+| Login | This feature allows the user to be authenticated into PlanSync via the Firebase Authentication service. | Tomas | Authentication feature | N/A | N/A | N/A |
+| Sign up | This feature allows the user to create a PlanSync account. It authenticates the user after creation via the Firebase Authentication service. | Anais | Authentication feature | N/A | N/A | N/A |
+| Recover password | This feature allows users who forgot their password to request a password reset link by email. It validates the email address, uses the Firebase Authentication password reset service and shows clear error messages. | Amelia | Authentication feature | N/A | N/A | N/A |
+| Explore page | This feature lets the user discover the public upcoming plans and public activities of PlanSync. Plans recommended by the analytics pipeline appear first with a "For you" label, followed by all the other plans. Users can search by name or tag and filter by tag, date (this week, this month, later), estimated price and average review rating. Each plan shows its photo, estimated cost and rating, and opens its detail when tapped. | Amelia | Smart feature | N/A | N/A | N/A |
+| Explore map | This feature uses the phone's GPS to show the user's location on a map together with the public plans and activities within a selectable radius (2, 5 or 10 km). Plans recommended to the user are highlighted in gold and listed first. Tapping a marker opens the plan or activity detail, from which activities can be added to one of the user's plans. | Amelia | Feature that uses a sensor, context aware feature, external API feature | N/A | N/A | N/A |
+| My plans page | This feature shows the user a list of their plans in three sections: upcoming, invites and past. The upcoming section shows the list of confirmed plans and a note indicating the user's attendance status. The invites tab shows the plans the user is currently invited to, and as a UX improvement responding to the BQ type 2, if the user's RSVP has gone more than 2 days without a reply the user is shown that fact. The past plans tab allows the user to see past plans and access features such as reviews and expenses. | Tomas | Feature that responds to a BQ type 2 | N/A | N/A | N/A |
+| Plan CRUD | This feature allows the user to create and edit plans to their needs. | Tomas | Simple feature | N/A | N/A | N/A |
+| Invite friends to plan | This feature allows users to invite their friends to a plan which will then show in their invited plans inbox. | Tomas and Anais | Simple feature | N/A | N/A | N/A |
+| Friend recommendations | This feature allows the user to receive friend and group recommendations when inviting others to a plan, based on previous shared plans and invitations. | Anais | Feature that responds to a type 2 BQ, smart feature | N/A | N/A | N/A |
+| Plan expenses CRUD | This feature lets the participants of a plan register, edit and delete the plan's expenses, indicating the name, the value, who paid and whether the expense is split among everyone or only some participants. Each participant can also choose which of the reimbursement methods saved in their profile (Bre-B key or bank account) the others should use to pay them in that plan. | Amelia | Simple feature | N/A | N/A | N/A |
+| Split expenses | This feature calculates who owes whom in a plan using the minimum number of transfers, shows the preferred reimbursement method of each person with a copy button (and all their methods in a menu), and lets users mark debts as paid. As a UX improvement responding to the BQ type 2 "Has a user gone more than 3 days without paying what they owe in a plan?", debts still unpaid more than 3 days after the plan date are labeled as overdue for the person who is owed, and are stored in Firestore while they remain overdue. | Amelia | Feature that responds to a BQ type 2 | N/A | N/A | N/A |
+| Plan route map | This feature shows the activities of a plan in order on a map and draws the real walking or driving route between them using the Geoapify Routing API, together with the total distance and travel time. | Amelia | External API feature | N/A | N/A | N/A |
+| Plan reviews | This feature allows the user to create or edit a review of a past plan by giving it a rating and a short message. | Tomas | Simple feature | N/A | N/A | N/A |
+| My Activities | This feature allows the user to see their activities in three sections: For you, liked, and private. The For you page is a smart feature that uses processed BigQuery data from the analytics pipeline to suggest activities to the user based on the tags of activities they have previously liked. The other two pages are simple lists of the activities the user has liked and created. | Tomas | Smart feature | N/A | N/A | N/A |
+| Activities CRUD | This feature allows the user to create, view the detail of and edit activities from the My Activities or Explore page. It uses the camera sensor to allow the user to take a picture to save as the activity logo, and uses the GEOAPIFY connection to allow the user to specify the address and location of the activity. | Tomas | Feature that uses sensors, external API feature | N/A | N/A | N/A |
+| My groups CRUD | This feature allows users to create groups, view the groups they belong to and each group's detail, and manage group invites. | Anais | Simple feature | N/A | N/A | N/A |
+| My friends CRUD | This feature lets the user view their friends, manage friend requests and view a friend's profile detail with reimbursement method information. | Anais | Simple feature | N/A | N/A | N/A |
+| Invite friends | This feature allows the user to send friend requests to other users. The requests show up on the receiver's requests page where they can choose to accept or deny. | Anais | Feature that uses a sensor | N/A | N/A | N/A |
+| Invite to group | This feature lets users invite friends to a group. The receiver gets a group invite where they can choose to accept or deny. | Anais | Simple feature | N/A | N/A | N/A |
+| Profile page | This feature allows the user to see their profile page and edit it by changing their name, phone or adding new reimbursement methods. This page also uses the camera sensor to allow the user to change their profile picture. | Tomas | Feature that uses a sensor | N/A | N/A | N/A |
+| Change application contrast with low light | This feature allows the app to change contrast when in automatic contrast mode by analysing the light emissions it receives in the front camera sensor. | Tomas | Context aware feature | N/A | N/A | N/A |
+| Notifications | This feature sends notifications when a user receives a friend request or a group invite. It uses Firebase Cloud Messaging to deliver the messages. | Anais | External API feature | N/A | N/A | N/A |
+| Nearby friends alert | This feature allows users to share live location with their friends. The feature doesn't show the actual location, but it alerts friends when they are nearby (1-2 km radius) | Anais | Context aware feature | N/A | N/A | N/A |
+
+
+### 4.2 Kotlin
+
+| Name | Description | Person | Sprint 2 Characteristics | Multithread/Con. | Local Storage | Cache |
+|---|---|---|---|---|---|---|
+| Login | Authenticates the user via Firebase Auth. Coral background, white card, underline text fields. | Maria | Authentication feature | N/A | N/A | N/A |
+| Sign up | Creates a PlanSync account and stores the profile in Firestore. | Valentina | Authentication feature | N/A | N/A | N/A |
+| Session persistence | A user with an active session goes straight into the app when it opens, without logging in again. | Andrea | Authentication feature | N/A | N/A | N/A |
+| Explore page | Shows a feed of public plans and activities from Firestore. | Valentina | Simple feature | N/A | N/A | N/A |
+| Plan Detail | Shows the full detail of a plan: activity timeline, participants, cost and status. | Maria | Simple feature | N/A | N/A | N/A |
+| My Plans | Shows plans in three tabs: Upcoming, Pending Invites and Past, fetched from Firestore by user ID. Invitations can be accepted or declined from the Pending Invites tab. | Andrea | Simple feature | N/A | N/A | N/A |
+| Shake to refresh | In My Plans, the phone's accelerometer detects a shake and reloads the plans and invitations without pressing any button. | Andrea | Sensor feature | N/A | N/A | N/A |
+| Starting tab by state | When My Plans opens, it starts on Pending Invites if the user has pending invitations and on Upcoming otherwise. | Andrea | Context Aware feature | N/A | N/A | N/A |
+| Weather forecast | Adds the chance of rain to the date text of the upcoming plans, using the free Open-Meteo API with the coordinates of Bogota. | Andrea | External API feature | N/A | N/A | N/A |
+| Manage Splits | Shows what the user owes to each person in a past plan, with a switch to mark each debt as paid. | Andrea | Simple feature | N/A | N/A | N/A |
+| RSVP flow | Auto-triggers an RSVP dialog on invited plans. Logs each response to Firestore to feed the RSVP rate BQ. | Maria | BQ type 2 feature | N/A | N/A | N/A |
+| Create Plan | Creates a plan with name, date, time, visibility, activities and participant count. GPS pre-fills the location. Cost per person updates live. | Maria | Sensor feature, smart feature | N/A | N/A | N/A |
+| Invite to plan | Searches contacts and invites them individually or as a group with a confirmation dialog. | Maria | Simple feature | N/A | N/A | N/A |
+| Save plans | Stores the app's data in Firestore for the user profiles, activities, plans, tags, friends, analytics events and the recommendations returned by the pipeline. | Maria | External API feature | N/A | N/A | N/A |
+| My Activities | Lists the user's activities with options to view detail or create new ones. | Valentina | Simple feature | N/A | N/A | N/A |
+| Activity Detail | Shows full activity detail with options to edit or add to a plan. | Valentina | Simple feature | N/A | N/A | N/A |
+| Add to Plan | Attaches an activity to an existing plan and updates Firestore. | Valentina | Simple feature | N/A | N/A | N/A |
+| My Crew | Shows groups and friends in two tabs, fetched from Firestore. Avatars show the profile photo when the person has one and their initials otherwise. | Andrea | Simple feature | N/A | N/A | N/A |
+| Add Friend | Searches users by username and sends them a friend request. | Andrea | Simple feature | N/A | N/A | N/A |
+| Friend Requests | Lists the friend requests the user received and lets them accept or deny each one. | Andrea | Simple feature | N/A | N/A | N/A |
+| User Detail | Shows a friend's profile with their reimbursement methods and a button to copy each one. | Andrea | Simple feature | N/A | N/A | N/A |
+| Create Group | Creates a new group with a name and a description. Members are invited afterwards from the group detail screen. | Andrea | Simple feature | N/A | N/A | N/A |
+| Group Overview | Shows a group's name, description, number of members and the members themselves, with a tile to invite more friends. | Andrea | Simple feature | N/A | N/A | N/A |
+| Invite to Group | Lists the friends who can still be invited to a group and sends the invitation. | Andrea | Simple feature | N/A | N/A | N/A |
+| Friend ranking when inviting | When inviting friends to a group, the list is sorted by how many plans the user has shared with each friend, so the most frequent ones appear first. | Andrea | Smart feature | N/A | N/A | N/A |
+| Group Invites | Lists the group invitations the user received and lets them join or deny each one. | Andrea | Simple feature | N/A | N/A | N/A |
+| Profile | Shows profile information and navigates to the edit screen. | Valentina | Simple feature | N/A | N/A | N/A |
+| Edit Profile/Profile Picture | Updates user’s information in their profile. Uses the phone’s camera to change the profile picture or the user can select a photo from their library. | Valentina | Sensor feature | N/A | N/A | N/A |
+| Add Payment Method | Adds a reimbursement method to the user's Firestore document. | Valentina | Simple feature | N/A | N/A | N/A |
+| Create Activity | Creates an activity with name, category, description and address in Firestore. | Valentina | Simple feature | N/A | N/A | N/A |
+| Recommend an activity for a plan based on liked activities | When a user is creating a plan, the app recommends them activities based on other activities that they have liked. | Valentina | Smart Feature | N/A | N/A | N/A |
+| Recommends activities based on how close they are to them | When a user is browsing activities on the app, the activities closest to their location will appear first and it also shows them how far they are, if they agree to sharing their location. | Valentina | Context Aware feature | N/A | N/A | N/A |
+| Places API | The app is connected to and uses the Google Places API to suggest nearby places when the user types an address, and it can autofill the activity's name, address and exact location. | Valentina | External API feature | N/A | N/A | N/A |
+| Most liked activity types | With the analytics pipeline, the app recommends public activities with tags that match the ones the user has liked, and shows them as suggestions when the user creates a plan. | Valentina | BQ Type 2 feature | N/A | N/A | N/A |
+| Leave a Review | Leaves a rating and message review on a past plan. | Andrea | Simple feature | N/A | N/A | N/A |
+| Rating by plan type | Calculates the average rating of each type of plan from the reviews of the plans the user took part in. | Andrea | BQ Type 2 feature | N/A | N/A | N/A |
