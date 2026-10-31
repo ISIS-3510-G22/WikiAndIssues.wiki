@@ -412,7 +412,7 @@ In order to protect our app's views from loosing functionality due to a loss in 
  
 Before the full list of features used in this sprint we will present the strategies used by each team member for their deliverable. In this list we will present the definition of each strategy and an exploration of one place that they were used on the app. However, in the feature table on section **5.** below we will document the full use of these strategies on each feature.
  
-Flutter:
+**Flutter:**
  
 ## 4. Local storage, Catching, Multi-threading, and Concurrency strategies used throughout this sprint.
  
@@ -453,19 +453,11 @@ With this the `WriteQueue` abstract class then has 4 important methods.
 
 What this abstraction lets us implement queues repositories for each function we might need (i.e Edit activity, edit profile, send friend request) and altought itself isn't responsible for the business logic (that's the repositories' job) it will save any type of implementation we give it and take ask the repositories to send the information when the connection allows it.
 
-##### Amelia - SplitOutboxRepository (write queue)
+##### Amelia - Expenses, payments and route order queue
 
-**What it does:** Every change I make to expenses, payments, payment methods and route order goes through this queue. If the phone is online, the write is sent right away; if not, it is saved on the phone and sent later, in the same order it was made (FIFO), once the connection returns.
+For the expenses, payments, payment methods and route order features I implemented the `SplitOutboxRepository`, which is a subclass of the shared `WriteQueue`. Since the base class follows the Template Method pattern, it is the one in charge of saving, sending or queueing, retrying and emptying the queue in FIFO order. This means my subclass only had to define its own kinds, the `send()` method and `describeDropped()`, which tells the user what happened when a write had to be discarded.
 
-**Where it is:** `model/data/split_outbox_repository.dart`
-
-**Why this strategy:** My queue extends the shared base class `WriteQueue`, which follows the Template Method pattern: the base class saves, sends or queues, retries and empties the queue, and my subclass only defines its write kinds, how each one is sent (`send`) and what to tell the user when a write has to be discarded (`describeDropped`). This way the whole team reuses the same retry logic instead of each of us writing our own.
-
-* Writes are stored in the `split_outbox` table (`id`, `kind`, `docId`, `payload`), with the kinds saved by name: `expenseSave`, `expenseDelete`, `settlementAdd`, `settlementRemove`, `paymentChoose` and `planReorder`.
-* The `docId` has the form `<planId>/<id>`, so the app can tell whether a plan has pending writes without querying the database.
-* IDs are generated on the phone with `doc().id` and written with `set`, so sending the same write twice never creates a duplicate.
-* Edits use `update`: if another participant deleted the expense in the meantime, the edit fails with `not-found` and is discarded with a notice to the user.
-* The queue starts in `AuthGate`, and it is checked and cleared on sign-out in `ProfileViewModel`.
+The writes are saved in the `split_outbox` table with the columns `id`, `kind`, `docId` and `payload`, and the kinds are stored by name: `expenseSave`, `expenseDelete`, `settlementAdd`, `settlementRemove`, `paymentChoose` and `planReorder`. The `docId` has the form `<planId>/<id>`, which lets the app know whether a plan has pending writes without querying the database:
 
 ```dart
 class SplitOutboxRepository extends WriteQueue<SplitWriteKind> {
@@ -492,7 +484,9 @@ class SplitOutboxRepository extends WriteQueue<SplitWriteKind> {
 }
 ```
 
-The repositories hide the queue completely, so the ViewModels never see a `PendingWrite`:
+To avoid duplicates, the IDs are generated on the phone with `doc().id` and written with `set`, so sending the same write twice never creates a second document. Edits use `update` instead, so if another participant deleted an expense while I was editing it offline, the edit fails with `not-found` and is discarded with a notice to the user. The repositories reach the queue through a getter instead of a field, because the queue's constructor creates repositories itself. The queue starts in `AuthGate`, and it is checked and cleared when the user signs out in `ProfileViewModel`.
+
+The repositories hide the queue completely, so the ViewModels never see a `PendingWrite`. This is the save method of the `ExpenseRepository`:
 
 ```dart
 // ExpenseRepository
@@ -505,6 +499,8 @@ Future<bool> save(String planId, Expense expense, {required bool isNew}) async {
   ));
 }
 ```
+
+First the expense is saved locally so the view can show it immediately, and then it is submitted to the queue, which sends it right away if the phone is online or keeps it until the connection comes back.
  
 ### 4.1.1 Local Storage
  
@@ -732,18 +728,11 @@ This lets the app calculate all saved counts in one local query rather than maki
  
 crew_cache_state records whether a friends or groups result has been saved. That lets the UI distinguish “the saved list is empty” from “this device has never loaded the list,” which supports the different empty and connection-required messages.
 
-##### Amelia - Expenses, payments and people in SQLite
+##### Amelia - Expenses, payments and people through local relational database
 
-**What it does:** Stores each plan's expenses, settlements (payments between participants) and people with their payment methods, so the Plan Expenses, Manage Splits and Create/Edit Expense views work without a connection.
+For the expenses features I used the local relational database because expenses, settlements (the payments between participants) and people are all related through the plan, and the debts of each person come from crossing them. Keeping them in a file would have forced me to rewrite the whole list every time a single expense changed, while with tables I can update only the row that changed. These tables live in `split_local_store.dart` and are created in the shared `local_database.dart`.
 
-**Where it is:** `model/services/local/split_local_store.dart` and `model/services/local/local_database.dart`
-
-**Why this strategy:** Expenses, payments and people are related through the plan, and the debts come from crossing them. A relational database fits that structure; keeping them in a file would force me to rewrite the whole list on every change.
-
-* Tables: `expenses`, `settlements`, `plan_people` (payment methods stored as JSON plus `chosen_method_id`), `split_saved` and `split_outbox`.
-* `split_saved` distinguishes "never saved" (`null`, which shows "Connect to load this plan's expenses.") from "no expenses yet" (`[]`). It is written in the same transaction as the list.
-* Versions: my tables were added in v6, `split_outbox` in v7, and the `split_method` and `custom_amounts` columns in v9, through `ALTER TABLE` migrations in `_onUpgrade`.
-* Debts are calculated offline with `simplifyDebts` over the local expenses and settlements; custom amount splits add each person's own amount.
+The tables I created are `expenses`, `settlements`, `plan_people` (which stores each person's payment methods as JSON together with the `chosen_method_id`), `split_saved` and `split_outbox`, which is the table of the queue explained in **4.0.1**:
 
 ```sql
 CREATE TABLE expenses (
@@ -758,7 +747,9 @@ CREATE TABLE split_saved (plan_id TEXT NOT NULL, list TEXT NOT NULL,
   PRIMARY KEY (plan_id, list))
 ```
 
-The expenses stream emits the local copy first and then the server's data. While the plan has pending writes in the queue, the local copy wins:
+The `split_saved` table lets the app distinguish between a plan whose expenses were never saved on the phone (`null`, which shows the message "Connect to load this plan's expenses.") and a plan that simply has no expenses yet (`[]`). It is written in the same transaction as the list, so both always stay consistent. My tables were added in version 6 of the database, `split_outbox` in version 7, and the `split_method` and `custom_amounts` columns in version 9, all through `ALTER TABLE` migrations in `_onUpgrade`. With this data saved on the phone, the debts are calculated offline with `simplifyDebts` over the local expenses and settlements, and the custom amount splits add each person's own amount.
+
+The repository reads the expenses with a **local first, then server** stream:
 
 ```dart
 Stream<List<Expense>?> expensesForPlan(String planId) async* {
@@ -777,6 +768,8 @@ Stream<List<Expense>?> expensesForPlan(String planId) async* {
       });
 }
 ```
+
+First it yields what is saved in SQLite, and then it listens to Firestore, ignoring the snapshots that come from Firebase's own cache. The important detail is the `hasPendingFor` check: while the plan still has writes waiting in the queue, the local copy wins over the server's data, so the user doesn't see their offline changes disappear before they are sent.
  
 #### 4.1.1.2 Local Files
  
@@ -914,13 +907,13 @@ Future<void> saveInviteSuggestions(
 
 The model’s toJson and fromJson methods serialize and restore the suggestion IDs. In plan_detail_viewmodel.dart, loadSuggestions() fetches and saves suggestions online, then reads the saved file offline or after a fetch failure. If neither source has suggestions, it sets the connection-required state.
 
-##### Amelia - Explore snapshot and saved routes
+##### Amelia - Explore snapshot and saved routes with local files
 
-**What it does:** Saves two kinds of files on the phone. `explore.json` holds a complete snapshot of Explore (public plans with their activities and ratings, public activities and recommended IDs), used by Explore, the Explore map and the public plan detail. `routes/<planId>_<mode>.json` holds one route per plan and travel mode.
+I used local files for two features. The first one is `explore.json`, which holds a complete snapshot of the Explore page: the public plans with their activities and ratings, the public activities and the IDs of the recommended plans. This file is used by three views, Explore, the Explore map and the public plan detail, so all of them can be shown offline from the same data. I chose a file instead of a table because the snapshot is always read and written as a whole, never one row at a time.
 
-**Where it is:** `model/data/explore_repository.dart` and `model/data/saved_route_repository.dart`
+The second one is `routes/<planId>_<mode>.json`, which stores one route per plan and travel mode (walking or driving). Each route is saved together with its `stopsKey`, so if the stops of the plan change, the saved route no longer applies and is not shown. Both files are handled in `explore_repository.dart` and `saved_route_repository.dart`.
 
-**Why this strategy:** The Explore snapshot is always read and written as a whole, so a single file is simpler than a table. I use Strategy 5 (cache first, then network) even when the phone is online, because Explore opens instantly instead of waiting for a ratings query per plan. Each saved route is stored with its `stopsKey`; if the stops change, the saved route no longer applies.
+The Explore snapshot uses a **Cache first network second** strategy, even when the phone is online:
 
 ```dart
 Stream<ExploreSnapshot> snapshot(String uid) async* {
@@ -934,6 +927,8 @@ Stream<ExploreSnapshot> snapshot(String uid) async* {
   } catch (_) {}
 }
 ```
+
+The function first yields the saved file, if there is one, so Explore opens instantly instead of waiting for a ratings query for every plan. Then, if the phone is online, it fetches a fresh snapshot from the server, overwrites the file and yields the new data. If the phone is offline the request fails silently and the user keeps seeing the saved snapshot.
  
 #### 4.1.1.3 Save preferences
  
@@ -965,11 +960,7 @@ class ThemeRepository {
 
 ##### Amelia - Explore filters and map radius
 
-**What it does:** Remembers the user's Explore filters and the search radius of the Explore map between sessions, using the keys `explore_tag`, `explore_date`, `explore_price`, `explore_rating` and `map_radius_km`.
-
-**Where it is:** `model/data/explore_repository.dart`, with `SharedPreferencesAsync`
-
-**Why this strategy:** These are user settings made of small key-value pairs, which is exactly what preferences are meant for. They are read and written by `ExploreRepository`, not by the ViewModel, to keep the separation of concerns.
+The Explore page lets the user filter plans by tag, date, price and rating, and the Explore map lets them choose the search radius around their location. I save these choices with `SharedPreferencesAsync` under the keys `explore_tag`, `explore_date`, `explore_price`, `explore_rating` and `map_radius_km`, so the user finds the same filters and radius the next time they open the app, even offline. Since these are small key-value settings, preferences were the natural choice. They are read and written by `ExploreRepository` and not by the ViewModel, to keep the access to local storage inside the Model layer.
  
 ### 4.1.2 Caching
  
@@ -1105,16 +1096,11 @@ The allowStale: !online argument is the key line. While online, an expired profi
  
 Finally, when a profile or photo is updated, the cached copy would be wrong, so those methods call invalidate before writing to Firestore. The next getUser for that user is then a cache miss and loads the updated data. Methods like createUser, saveProfile and currentUser instead call put directly so the new data is available immediately.
 
-##### Amelia - RouteCache (custom LRU)
+##### Amelia - Route Cache
 
-**What it does:** Keeps the most recently used routes in memory so that switching between plans or travel modes does not request the same route again.
+When the user opens the route map of a plan, the app asks the Geoapify API for the route between the stops. Switching between plans or between walking and driving would mean requesting the same routes again and again, and without connection it wouldn't be possible at all. To avoid that, the `RouteRepository` keeps an LRU cache of the most recently used routes, located in `route_cache.dart`. It is a `static final` field, so it lives while the app is open, and the repository looks for a route in this order: first the LRU, then the saved file explained in **4.1.1.2**, then the network, and if none of them works, the map draws straight lines between the stops.
 
-**Where it is:** `model/data/cache/route_cache.dart`, held as a `static final` in `RouteRepository`, so it lives while the app is open. The lookup order is LRU, then saved file, then network, then straight lines.
-
-**Why this strategy:** I built it on a `LinkedHashMap`, which keeps insertion order: `get` removes and reinserts the entry so the most recent one is at the end, and eviction starts from the beginning. The customization is that the limit is measured in **total points**, not in number of routes. A long driving route can have 50 times the points of a walking route, so counting entries would let a few long routes take over all the memory. This is the same idea as `LruCache.sizeOf` on Android and `NSCache.totalCostLimit` on iOS.
-
-* `maxPoints = 20000` (about 10 typical routes); a route larger than the limit is not cached.
-* Key: `'$stopsKey|${mode.name}'`, so the same stops and mode return the same route regardless of the plan.
+The customization of my cache is that its limit is not a number of routes but a **total number of points**. A long driving route can have 50 times the points of a short walking route, so if I counted entries, a few long routes could take over all the memory. This is the same idea that Android uses with `LruCache.sizeOf` and iOS with `NSCache.totalCostLimit`. The limit is `maxPoints = 20000`, which is around 10 typical routes:
 
 ```dart
 void put(String key, PlanRoute route) {
@@ -1130,6 +1116,8 @@ void put(String key, PlanRoute route) {
   _totalPoints += cost;
 }
 ```
+
+When a route is saved, its points are added to the total, and while the total exceeds the limit, the oldest routes are removed from the beginning of the map. A route that is bigger than the whole limit is simply not cached. As in the other caches, `get()` removes and reinserts the entry so it moves to the end of the map as the most recently used. The key is `'$stopsKey|${mode.name}'`, which means that the same stops with the same travel mode return the same route, no matter which plan they belong to.
  
 #### 4.1.2.2 Image cache
  
@@ -1162,11 +1150,7 @@ Image(
 
 ##### Amelia - Activity photos and map tiles
 
-**What it does:** `ActivityPhoto` uses `CachedNetworkImage` in its network branch (the local file branch belongs to Tomas), so the photos in the Explore cards and the public plan detail stay available offline once they have been seen.
-
-**Where it is:** `views/widgets/activity_photo.dart`
-
-**Why this strategy:** It relies on the default cache manager of `flutter_cache_manager`, which stores the images as files on disk with an expiration period and a maximum number of objects. As support, both maps share the `flutter_map` tile cache with `overrideFreshAge` set to 30 days, so map areas already viewed can still be displayed offline.
+The activity photos shown in the Explore cards and in the public plan detail go through the `ActivityPhoto` widget, in `activity_photo.dart`. When the photo comes from the network, the widget uses `CachedNetworkImage` (the branch that reads local files belongs to Tomas), so once a photo has been seen it stays available offline:
 
 ```dart
 final network = url == null
@@ -1178,6 +1162,8 @@ final network = url == null
         errorWidget: (_, _, _) => placeholder,
       );
 ```
+
+The widget relies on the default cache manager of `flutter_cache_manager`, which stores the images as files on disk with an expiration period and a maximum number of objects. If there is no URL, or the image can't be loaded, a placeholder is shown instead. As support for this strategy, the route map and the Explore map share the tile cache of `flutter_map` with `overrideFreshAge` set to 30 days, so the map areas the user has already viewed can still be displayed offline.
  
 ### 4.1.3 Multithreading
  
@@ -1271,13 +1257,9 @@ if (generation != _searchGeneration) return;
 
 Futures with async/await are also used for operations such as Firestore reads, SQLite queries, JSON file access, and write-queue submissions. Those calls let the app wait for I/O without blocking the UI, but they are not the isolate-based CPU parallelism. Friend and invitation data also arrives through streams, so the app can respond to changing server data. For example, friend_repository.dart exposes streams for friends and pending requests.
 
-##### Amelia - Route decoding in an isolate
+##### Amelia - Route decoding isolation
 
-**What it does:** Decodes the route returned by Geoapify in a separate isolate.
-
-**Where it is:** `model/data/route_repository.dart`
-
-**Why this strategy:** A Geoapify response can contain thousands of coordinates, and decoding that JSON on the main thread freezes the UI. `Isolate.run` moves that work to another isolate. `decodeRoute` is a top-level function because an isolate can only run top-level or static functions. Before the request is sent, `ensureOnline()` prevents it from being sent offline, and an 8-second timeout covers the case of Wi-Fi without internet.
+When the app asks Geoapify for the route of a plan, the response can contain thousands of coordinates, especially for long driving routes. Decoding that JSON on the main thread froze the interface for a moment, so I moved the decoding to an isolate in `route_repository.dart`:
 
 ```dart
 PlanRoute? decodeRoute(String body) =>
@@ -1286,6 +1268,8 @@ PlanRoute? decodeRoute(String body) =>
 Future<PlanRoute?> _decodeInIsolate(String body) =>
     Isolate.run(() => decodeRoute(body));
 ```
+
+As in Tomas's case, `decodeRoute()` is a top-level function, because an isolate can only run top-level or static functions and sending a method of the repository would also send its context. Only the response body goes into the isolate, and the decoded `PlanRoute` comes back to the repository. Before the request is even made, `ensureOnline()` stops it from being sent while offline, and an 8-second timeout covers the case where the phone is connected to a Wi-Fi network without internet access.
  
 ### 4.1.4 Concurrency
  
@@ -1425,18 +1409,9 @@ if (generation != _searchGeneration) return;
 
 This prevents results for an old query from replacing the results for the latest query.
 
-##### Amelia - Futures, async/await and streams
+##### Amelia - Saving the route order, expenses and payments
 
-**What it does:** Uses a different concurrency tool depending on whether the screen has to wait for the result.
-
-**Where it is:** The ViewModels for expenses, splits, the route and reset password.
-
-**Why this strategy:**
-
-* **Future with handlers:** saves that should not make the screen wait (payment method, mark paid/undo, route order) use `.then` to show whether the change was sent or saved on the phone, and `.catchError` to revert the change and notify the user if saving locally fails.
-* **async/await:** used where the screen does wait, such as saving the expense form, or resetting the password with `try/catch` for `OfflineException` and `TimeoutException`.
-* **Streams:** the Explore snapshot (file, then network) and the expenses (local, then server). The queue emits `changes`, and the ViewModel rereads the local copy and listens to the server again only when the plan has no pending writes.
-* **After `dispose`:** the ViewModels do not notify listeners if the view has already been closed (`_disposed` flag).
+In my features I used the three tools depending on whether the screen has to wait for the result or not. When the user reorders the stops of a route, chooses a payment method or marks a debt as paid, the screen shouldn't wait for the save to finish, so I used a **Future with handlers**. This is how the route ViewModel saves a new stop order:
 
 ```dart
 return _repository
@@ -1451,7 +1426,12 @@ return _repository
       return "Couldn't save the new order on your phone. The previous order is back.";
     });
 ```
-Kotlin:
+
+The view already shows the new order before this call, and the handler only decides which message to show. If `sent` is true the order reached the server, and if it is false it was queued on the phone, so the user knows the other participants will see it once they are back online. If saving fails even on the phone, `.catchError` brings back the previous order, recalculates the route and tells the user.
+
+On the other hand, I used **async/await** where the screen does need to wait for the result: saving the expense form before closing it, and sending the password reset email, which uses a `try/catch` for `OfflineException` and `TimeoutException` so the user gets a clear message instead of an endless loading state. Finally, I used **streams** for the Explore snapshot (file first, then network) and the expenses (local first, then server), both explained in **4.1.1**. The queue also emits a `changes` stream, so when a plan has no more pending writes, the ViewModel rereads the local copy and listens to the server again. Since all of these results can arrive after the user has left the screen, my ViewModels check a `_disposed` flag and don't notify the view once it has been closed.
+
+**Kotlin:**
  
 ### 4.2.1 Local Storage
  
