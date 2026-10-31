@@ -2296,7 +2296,7 @@ networkMonitor.isOnline.collect { online ->
 | Login | Authenticates the user via Firebase Auth. Coral background, white card, underline text fields. | Maria | Authentication feature | N/A | N/A | N/A |
 | Sign up | Creates a PlanSync account and stores the profile in Firestore. | Valentina | Authentication feature | N/A | N/A | N/A |
 | Session persistence | A user with an active session goes straight into the app when it opens, without logging in again. | Andrea | Authentication feature | N/A | N/A | N/A |
-| Explore page | Shows a feed of public plans and activities from Firestore. | Valentina | Simple feature | N/A | N/A | N/A |
+| Explore page | Shows public plans with search and filters. Works offline. | Valentina | Simple feature | Reloads when the connection returns. | Local file | N/A |
 | Plan Detail | Shows the full detail of a plan: activity timeline, participants, cost and status. | Maria | Simple feature | N/A | N/A | N/A |
 | My Plans | Shows plans in three tabs: Upcoming, Pending Invites and Past, fetched from Firestore by user ID. Invitations can be accepted or declined from the Pending Invites tab, also while offline. | Andrea | Simple feature | The plans, the rain forecast and the best rated plan type load in parallel on Dispatchers.IO and the state is updated on Main. Sorting by tab runs on Dispatchers.Default. The reconnection is handled by comparing the previous and the current connection state. | The plans are saved in a local file for offline use and the answers to invitations are queued with the pending action list of the team. | The weather forecast is kept in an ArrayMap (see 4.2.2.3). |
 | Shake to refresh | In My Plans, the phone's accelerometer detects a shake and reloads the plans and invitations without pressing any button. | Andrea | Sensor feature | N/A | N/A | N/A |
@@ -2307,9 +2307,9 @@ networkMonitor.isOnline.collect { online ->
 | Create Plan | Creates a plan with name, date, time, visibility, activities and participant count. GPS pre-fills the location. Cost per person updates live. | Maria | Sensor feature, smart feature | N/A | N/A | N/A |
 | Invite to plan | Searches contacts and invites them individually or as a group with a confirmation dialog. | Maria | Simple feature | N/A | N/A | N/A |
 | Save plans | Stores the app's data in Firestore for the user profiles, activities, plans, tags, friends, analytics events and the recommendations returned by the pipeline. | Maria | External API feature | N/A | N/A | N/A |
-| My Activities | Lists the user's activities with options to view detail or create new ones. | Valentina | Simple feature | N/A | N/A | N/A |
-| Activity Detail | Shows full activity detail with options to edit or add to a plan. | Valentina | Simple feature | N/A | N/A | N/A |
-| Add to Plan | Attaches an activity to an existing plan and updates Firestore. | Valentina | Simple feature | N/A | N/A | N/A |
+| Activities | Lists activities in four tabs: All, For You, Liked and Created. Works offline. | Valentina | Simple feature | Parallel loading on IO, filtering on Default. | Room and DataStore | LRU cache and Coil |
+| Activity Detail | Shows an activity with options to like, edit, share, delete or add it to a plan. Works offline. | Valentina | Simple feature | Offline actions are queued and synced. | Room and queue file | LRU cache and Coil |
+| Add to Plan | Attaches an activity to an existing plan and updates Firestore. | Valentina | Simple feature | N/A | N/A | N/A| 
 | My Crew | Shows groups and friends in two tabs, fetched from Firestore. Avatars show the profile photo when the person has one and their initials otherwise. It also works offline with the saved crew, the saved counters and the last selected tab. | Andrea | Simple feature | The groups and friends are fetched in parallel with async on Dispatchers.IO inside coroutineScope. The counters, the members and the photos load as independent child coroutines. | Groups, friends and members are saved in Room (crew.db). The selected tab and the two counters are saved in DataStore Preferences. | The profiles of friends and members are kept in an LruCache of 25 entries (see 4.2.2.1). |
 | Add Friend | Searches users by username and sends them a friend request. | Andrea | Simple feature | N/A | N/A | N/A |
 | Friend Requests | Lists the friend requests the user received and lets them accept or deny each one, also while offline. | Andrea | Simple feature | The queue is sent in order with a timeout of 8 seconds and it is sent again when the connection returns. | The list is saved in a local file and the answers are queued in another local file. | N/A |
@@ -2319,16 +2319,19 @@ networkMonitor.isOnline.collect { online ->
 | Invite to Group | Lists the friends who can still be invited to a group and sends the invitation. | Andrea | Simple feature | N/A | N/A | N/A |
 | Friend ranking when inviting | When inviting friends to a group, the list is sorted by how many plans the user has shared with each friend, so the most frequent ones appear first. | Andrea | Smart feature | N/A | N/A | N/A |
 | Group Invites | Lists the group invitations the user received and lets them join or deny each one. Offline it shows a message and the buttons are disabled. | Andrea | Simple feature | N/A | N/A | N/A |
-| Profile | Shows profile information and navigates to the edit screen. | Valentina | Simple feature | N/A | N/A | N/A |
-| Edit Profile/Profile Picture | Updates user’s information in their profile. Uses the phone’s camera to change the profile picture or the user can select a photo from their library. | Valentina | Sensor feature | N/A | N/A | N/A |
-| Add Payment Method | Adds a reimbursement method to the user's Firestore document. | Valentina | Simple feature | N/A | N/A | N/A |
-| Create Activity | Creates an activity with name, category, description and address in Firestore. | Valentina | Simple feature | N/A | N/A | N/A |
-| Recommend an activity for a plan based on liked activities | When a user is creating a plan, the app recommends them activities based on other activities that they have liked. | Valentina | Smart Feature | N/A | N/A | N/A |
-| Recommends activities based on how close they are to them | When a user is browsing activities on the app, the activities closest to their location will appear first and it also shows them how far they are, if they agree to sharing their location. | Valentina | Context Aware feature | N/A | N/A | N/A |
-| Places API | The app is connected to and uses the Google Places API to suggest nearby places when the user types an address, and it can autofill the activity's name, address and exact location. | Valentina | External API feature | N/A | N/A | N/A |
-| Most liked activity types | With the analytics pipeline, the app recommends public activities with tags that match the ones the user has liked, and shows them as suggestions when the user creates a plan. | Valentina | BQ Type 2 feature | N/A | N/A | N/A |
+| Profile | Shows profile information and navigates to the edit screen. Works offline. | Valentina | Simple feature | Reloads when the connection returns. | Local file | Coil |
+| Edit Profile/Profile Picture | Updates the user's profile and photo using the camera or the gallery. Works offline. | Valentina | Sensor feature | Offline edits are queued and synced. | Local file and queue file | Coil |
+| Add Payment Method | Adds a reimbursement method to the user's profile. Works offline. | Valentina | Simple feature | Queued and synced when the connection returns. | Queue file | N/A |
+| Create Activity | Creates or edits an activity in Firestore. Works offline. | Valentina | Simple feature | Old address searches are cancelled. | Room and queue file | ArrayMap and LRU cache |
+| Recommend an activity for a plan based on liked activities | Recommends activities based on the ones the user has liked when creating a plan. | Valentina | Smart Feature | N/A | N/A | N/A |
+| Recommends activities based on how close they are to them | Shows the closest activities first and how far they are. | Valentina | Context Aware feature | Distances calculated on Default. | N/A | N/A |
+| Places API | Suggests places with the Google Places API when the user types an address. | Valentina | External API feature | Old searches are cancelled. | N/A | ArrayMap |
+| Most liked activity types | Recommends activities with tags the user has liked, using the analytics pipeline. | Valentina | BQ Type 2 feature | Loaded in parallel on IO. | DataStore | N/A |
 | Leave a Review | Leaves a rating and message review on a past plan, also while offline. | Andrea | Simple feature | The queued reviews are sent in order when My Plans detects the reconnection and when the review screen opens online. | The reviews are queued in a local file. | N/A |
 | Rating by plan type | Calculates the average rating of each type of plan from the reviews of the plans the user took part in. | Andrea | BQ Type 2 feature | The reviews of each past plan are read in parallel with async on Dispatchers.IO and the grouping by tag runs on Dispatchers.Default. | N/A | N/A |
+| Delete activity | The creator of an activity can delete it. Works offline. | Valentina | Simple feature | Queued and synced when the connection returns. | Room and queue file | LRU cache |
+| Share activity | Shares an activity with its photo through other apps. | Valentina | Simple feature | Photo downloaded on IO, share sheet opened on Main. | Temporary file | N/A |
+
 
 # 6. Ethics video
 
