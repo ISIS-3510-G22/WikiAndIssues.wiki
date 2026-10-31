@@ -29,6 +29,23 @@ We also refactored authentication to improve separation of concerns. Previously,
 
 Following the professor's proposal, we implemented the Reorder stops functionality, which lets participants rearrange the stops on the route map. When the new order is saved, the application updates the stop numbering and recalculates the route. Changes apply to the whole plan and are reflected in the plan details. Only participants with a "going" RSVP can reorder stops, and only in future plans.
 
+### Kotlin:
+
+During the Viva Voce of Sprint 2 we received feedback on both the correctness and the usability of the Kotlin app. We implemented the following corrections.
+
+**1. Plans with a past date could be created.** The app never checked the date the user chose, so a plan could be saved with a day that had already passed. Now the calendar does not let the user pick days before today. When saving, the app also checks the chosen day and hour together, so a time that has already passed today is blocked too. If the plan would be in the past, it is not saved and a message asks the user to change the date or time.
+
+**2. Date shifted by the time zone (UTC) when creating plans.** The calendar returns the chosen day as midnight in UTC, but the app read that moment using the phone's own time zone. In Colombia, which is 5 hours behind UTC, that made it the evening of the day before. So a plan picked for the 15th was saved for the 14th, and it could show the wrong date or end up in the wrong tab. The fix reads the day, month and year of the picked date in UTC, which is how the calendar made it, and then adds the chosen hour and minute in the phone's time zone. Now the plan is saved on the day the user picked, in any time zone. The same logic is used for plans created offline, so they also keep the correct day when they sync.
+
+**3. The Activities view was confusing because its tabs mixed different criteria.** We reorganized it as follows:
+
+- **Rename.** "My Activities" is now "Activities", including in the navigation bar on every screen.
+- **All (new tab).** It shows every activity sorted by distance to the user. It has tag filters where several tags can be selected at once, plus an "All tags" chip.
+- **For You.** It now shows only the activities recommended by our BigQuery model, in the order of the recommendation. The recommendations are saved on the phone with DataStore, so For You also works without internet.
+- **Created.** Each card now shows a Public or Private label, so the user can see which of their activities are visible to others.
+- **Private tab removed.** The Created labels replace it.
+
+
 ## 2. Implemented business questions
 
 ### Flutter
