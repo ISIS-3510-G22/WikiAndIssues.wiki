@@ -2,29 +2,38 @@
  
 ## 1. Corrections from VV Sprint 2
  
-Flutter:
- 
+### Flutter:
+
+**MVVM Structure correction**
+
 During the Viva Voce of the Sprint 2 we had a important note from Camilo with regards to the separation of concerns regarding the MVVM pattern more specifically with the model of the application. Before we had the model be singular entities which were the dart equivalent repreesentation of the entities of the backend. Moreover, we had our repositories, functions and services in the root directory of the application doing the functions specified in the previous sprint. Camilo taugh us that it was important to have all of those separate concerns in a singular **Model** folder and that those other folders should be held within it. 
  
-With that in mind our root folder now looks like this:
- 
-Model (/model): The model for the MVVM pattern which will hold the business logic of the application
- 
-Data repositories (/model/data): This is the intermediary layer between the ViewModel and the entities. These repositories are going to be in the /data subfolder of the model and they are going to be the ones in charge of connecting to the database and creating the respective models.
- 
-Services (/model/services): These are going to be app wide services exposed to repositories that can be reused on different parts of the application and implement a specialized service that the app needs. 
- 
-ViewModels (/viewmodels): The ViewModels are going to manage view specific logic as well as the state of their assigned views with the use of Flutter's built in ChangeNotifiers. We chose not to introduce a separate domain layer for the ViewModels as between the repositories, services and the ViewModels' logic the full domain layer is already covered, and in favor of keeping the logic lean we chose to skip it.
- 
-Global ViewModels (/viewmodels/global): These special viewmodels with manage app wide logic and state that many views can access to get information not unique to a certain view such as the app's theme or as we will explain further down the offline connectivity state of the app.
- 
-Views (/views): These are going to be Flutter widgets that serve as the UI the user sees and interacts with.
- 
-Utilities (/utils): Are widgets or functions that many views use and can be recycled and unified for less repetitive code.
- 
+With that in mind, we reorganized our folder structure as follows:
+
+* **Models (`/model/models`):** Contains application entities and custom types such as `Expense`, `PlanRoute` and `AuthFailure`.
+* **Repositories (`/model/data`):** The single entry point for ViewModels to access the Model layer.
+* **Caches (`/model/data/cache`):** Contains LRU caches for routes, place searches and user profiles.
+* **Services (`/model/services`):** Handles interactions with backend providers and external SDKs, such as authentication, storage and connectivity.
+* **Local Services (`/model/services/local`):** Manages local persistence through SQLite, JSON files and local stores.
+* **Business Logic (`/model/logic`):** Contains pure application logic, including debt simplification, overdue calculations, validators and custom splits.
+* **ViewModels (`/viewmodels`):** Manages view-specific state and logic through `ChangeNotifier`, including global ViewModels for shared application state.
+* **Views (`/views`):** Contains the UI components, shared widgets, formatters and theme configuration.
+
+The previous Utilities (`/utils`) folder was removed, and its contents were distributed across the corresponding layers.
+
+**Authentication through AuthRepository**
+
+We also refactored authentication to improve separation of concerns. Previously, `AuthService` combined Firebase Authentication with user repository operations, and three ViewModels handled Firebase authentication exceptions directly. Now, `AuthService` handles only Firebase Auth, while `AuthRepository` coordinates authentication with `UserRepository.currentUser` and translates provider-specific errors into `AuthFailure`. This allows new authentication providers, such as Google Sign-In, to be added without modifying the ViewModels.
+
+**Editable route ordering**
+
+Following the professor's proposal, we implemented the Reorder stops functionality, which lets participants rearrange the stops on the route map. When the new order is saved, the application updates the stop numbering and recalculates the route. Changes apply to the whole plan and are reflected in the plan details. Only participants with a "going" RSVP can reorder stops, and only in future plans.
+
 ## 2. Implemented business questions
+
+### Flutter
  
-1. Tomas: 
+1. Tomas(Flutter): 
 
 | Field | Description |
 |---|---|
@@ -35,7 +44,32 @@ Utilities (/utils): Are widgets or functions that many views use and can be recy
 | **Data source** | The coordinates of each activity crossed with each plan of plasync loaded into BigQuery via the export |
 | **Where it is shown** | You can see the result in the [flutter analytics LookerStudio board](https://datastudio.google.com/reporting/3b5907d5-73fa-4b0f-ada5-f51c795835b2) |
 
-2. Maria (Kotlin):
+2. Amelia (Flutter): 
+
+| Field | Description |
+|---|---|
+| **Business question** | Which cost-splitting methods (equal split, custom amount, itemized) are most and least used, and is any method underused enough to be a candidate for simplification or removal? |
+| **Type** | Type 3 (Feature Lifecycle) |
+| **Owner** | Amelia Serrano |
+| **Rationale** | Expense splitting is a central part of the application's value proposition. Understanding which methods are used most frequently helps identify which features provide the most value to users and where development efforts should be focused. This business question supports feature lifecycle decisions by identifying opportunities to improve, simplify, or potentially remove underused functionality. |
+| **Data source** | `plans/{planId}/expenses` exported to BigQuery through the Stream Firestore to BigQuery extension (`firestore_export.expenses_raw_latest`), joined with `plans_raw_latest`. |
+| **Where it is shown** | The results are displayed in a Looker Studio report, including charts and tables showing the distribution of expenses by splitting method, total values, percentages, and date filters. |
+| **Results** | I identified approximately 39 expenses split equally among all members of the group, 18 split among only some of the members, and 11 with custom amounts. All of these results come from test data, so they do not reflect how the app is actually used; they show that the feature works. |
+
+3. Anais (Flutter):
+
+| Field | Description |
+|---|---|
+| **Business question** | Which onboarding steps (like connecting a payment method, adding a first friend, creating a first plan) have the lowest completion rate, signaling friction points early in the feature lifecycle?|
+| **Type** | Type 3 |
+| **Owner** | Anais Castro |
+| **Rationale** | This is a Type 3 business question that we implemented because the onboarding flow is where a new user decides whether the app is worth keeping. Connecting a payment method, adding a first friend and creating a first plan are the steps that turn a new account into an active one. Plansync is a social app, so a user who never adds a friend or creates a plan gets no value from it and will probably stop using it. We believed it was important to measure completion at these functionalities rather than only overall retention, because an overall number says users are leaving but not where or why. This tells the team which part of the flow to improve first. Catching these friction points early in the feature lifecycle is cheaper than fixing them after many users have already abandoned the app.|
+| **Data source** | The users, plans and friend requests tables, joined to check whether each user has completed each onboarding step, loaded into BigQuery via the export.|
+| **Where it is shown** | The results are displayed in a Looker Studio report, including charts and tables showing the distribution of expenses by splitting method, total values, percentages, and date filters. |
+
+### Kotlin
+
+4. Maria (Kotlin):
 
 | Field | Description |
 |---|---|
@@ -46,7 +80,7 @@ Utilities (/utils): Are widgets or functions that many views use and can be recy
 | **Data source** | The `date` field of every plan in Firestore, from both the Kotlin and the Flutter apps. It reaches BigQuery through the Firestore BigQuery export (`plansync-bc8f6.firestore_export.plans_raw_latest`), the same pipeline as our other BQs. |
 | **Where it is shown** | The day-of-the-week ranking is published to the Firestore document `insights/popular_days`. The Create Plan screen reads it through `InsightsRepository` and shows a "most popular day to go out" card. If the phone is offline, the card is filled from the local file `popular_days.json` (see 4.2.1.3). |
 
-3. Valentina (Kotlin)
+5. Valentina (Kotlin)
 
 | Field | Description |
 |---|---|
@@ -57,7 +91,7 @@ Utilities (/utils): Are widgets or functions that many views use and can be recy
 | **Data source** | The users, friend_requests, activities and plans collections that are in Firestore are loaded into BigQuery. The, there is a firestore_export.onboarding_steps view that identifies each step in the app and it marks whether the user completed it. |
 | **Where it is shown** | You can see the result in the [Kotlin analytics LookerStudio board](https://datastudio.google.com/reporting/dd569d13-70e3-4cc0-b493-70ae132e0fd8). This report shows us that, as of October 30, the step that has the least completion rate in PlanSync is the "Connect a payment method", where only 16.67% of users complete it. |
  
-4. Andrea (Kotlin)
+6. Andrea (Kotlin)
 
 | Field | Description |
 |---|---|
