@@ -23,7 +23,7 @@ The first performance scenario analyzed the view
 
 ### Flutter
 
-#### 4.1 Friend search debouncer
+#### 4.1
 
 
 ## 5. List of implemented features
