@@ -61,7 +61,7 @@ Opened from Group detail. Shows outings together, the latest outing data, and a 
 | Change application contrast with low light | This feature allows the app to change contrast when in automatic contrast mode by analysing the light emissions it receives in the front camera sensor. | Tomas | Context aware feature | N/A | N/A | N/A | Sprint 2 |
 | Notifications | This feature sends notifications when a user receives a friend request or a group invite. It uses Firebase Cloud Messaging to deliver the messages. | Anais | External API feature | N/A | This feature saves the user's constrast change preferences for later use. | N/A | Sprint 2 |
 | Nearby friends alert | This feature allows users to share live location with their friends. The feature doesn't show the actual location, but it alerts friends when they are nearby (1-2 km radius) | Anais | Context aware feature | N/A | N/A | N/A | Sprint 2 |
-| NEW | NEW | NEW | NEW | NEW | NEW | NEW | Sprint 2 |
+| NEW | NEW | NEW | NEW | NEW | NEW | NEW | Sprint 4 |
 
 ## 6. Business Questions
 
