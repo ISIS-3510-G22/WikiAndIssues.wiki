@@ -1,56 +1,74 @@
 # Sprint 4
-
+ 
 ## 1. Corrections from Sprint 3
-
+ 
 The following are corrections we made to both applications thanks to the feedback received from both the TA and the professor during the Sprint 3 VV and app review.
-
+ 
 ### Flutter
-
+ 
 #### 1.1 Group Invitations
 Group membership and pending-invite updates now stream into the group detail, group list, and invite page. Online duplicate-invite checks use the server and refresh stale local membership data.
-
+ 
 #### 1.2 Sign-up Validation
 Fields now validate when focus leaves them, instead of when the create button is pressed. Character limit was also added to passwords, must be within 8-64 characters.
-
+ 
 #### 1.3 Review button change 
-
+ 
 The review button will now changes its label to 'Update review' when the user has already reviewed a plan. This is done in order to help the user better understand what plans he has or hasn't reviewed yet.
-
+ 
 #### 1.4 Navbar notification
-
+ 
 The **My Plans** and **My Crew** icons in the navbar now have a small notification icon when there are events that need the user's attention such as a plan or friend invite.
-
+ 
 #### 1.5 Theme selector overflow and text contrast
-
+ 
 The theme selector's text used to overflow thanks to a checkmark that was used to notify selection. The selection is now only handled by the color and thus the text no longer overflows. On the other hand changing the theme to dark showed some hard coded colors that made it difficult to read the text, those were also adjusted.
-
+ 
 #### 1.6 Login anti-pattern
-
+ 
 During the demo with the TA he identified that the login view allowed a user to log in without having written the password or the email. This in turn made a wrongful petition to firebase which made the app return a non descriptive message to the user. The fix was to disable the login button while the email and password were not introduced correctly and alert the user of that.
-
+ 
 #### 1.7 Tag creation character limit
-
+ 
 The TA identified during the demo that the tags had a very long limit on their creation but noted that it makes sense to have a smaller one. We changed the limit to 20 characters to solve this issue.
-
+ 
+### Kotlin
+ 
+#### 1.8 Feedback when actions are queued offline - Maria
+ 
+During the Sprint 3 review we noticed that when the user did something without internet, such as answering an RSVP or creating a plan, the action was saved in our queue but nothing on the screen told them. The user could think the action was lost and repeat it. Now every one of my screens shows a banner saying that the action was saved and will be sent when the connection comes back. The banner disappears once the queue is sent.
+ 
+#### 1.9 Participants field in Create Plan - Maria
+ 
+The participants field started with a 1 already written in it. When the user typed another number, for example 5, the app added it after the 1 and the field showed 51, so the user had to delete the 1 by hand. Now the field starts empty and shows 1 only as a hint. Whatever the user types replaces it, and if the field is left empty the plan is saved with 1 participant.
+ 
+#### 1.10 Andrea
+ 
+> **TO DO Andrea** add your corrections from the Sprint 3 feedback here.
+ 
+#### 1.11 Valentina
+ 
+> **TO DO Valentina** add your corrections from the Sprint 3 feedback here.
+ 
 ## 2. Value proposition justification
-
+ 
 PlanSync's value proposition is to give friend groups one share place to plan outings, coordinate activities, and split expenses, while preserving group history. The implemented features support that proposition in various ways. As for planning and coordinations, users can create and edit plans, invite friends, manage groups, and RSVP. The Explore page and it's map help users find public plans and activities, while friend recommendations and personalized activity recommendations can make it easier to decide who to invite and what to do. Itinerary and expense manage is handled as well. Activities are attached to planes, and the route map lets participants view and reorder stops. Participants can record expenses, choose how to split them, se who owes who, and mark debts as paid. This consolidates logistics and expenses in one singular flow. Users can also revisit past plans, reviews, and expenses. Group outing history and attendance rankings preserve a group's history, while monthly recaps summarize a user's activity and spending. The app also provides reliability and reduced friction through offline storage, caches, and queued writes that help plans and expense actions remain accessible when connectivity is poor. These features support the promise of keeping information together and reducing the need to make plans from separate conversations and apps.
-
+ 
 The Explore feed and recommendation features provide a strong foundation for the proposed revenue model: sponsored activity placements. PlanSync can recommend relevant activities and plans, rather than show random promotions, while keeping the ads/sponsors feeling natural within the context of the app.
-
+ 
 The Looker Studio results show how users are engaging with PlanSync's planning discovery, and expense features. Outings are most common on Tuesdays and Saturdays, while food, sports, outdoor, and chill activities are the most popular categories. Users primarily split expenses equally, and creating a first plan has a higher onboarding completion rate than adding a friend or connecting a payment method. The reports also show popular locations and patterns in plan activity counts and expected costs. Together, these findings can guide improvements to onboarding and recommendations, and help PlanSync explore relevant local partnerships.
-
+ 
 The final implementation delivers the core idea: planning, itineraries, invitations, expense splitting, and group history all centralized in one app. It also expands that initial proposition with recommendations, maps, nearby-friend alterts, recaps, and offline support.
-
-
+ 
+ 
 ## 3. Performance scenarios and micro-optimizations
-
+ 
 The following are performance scenarios measured on the two applications which were used to test the app in terms of memory and gpu performance as well as overdrawing. Each performance scenario uncovered some micro-optimizations we could introduce in our app.
-
+ 
 ### Flutter
-
+ 
 Flutter's scenarios in all cases were recorded using the Flutter's DevTools in both profile and debug mode to analyse various performance metrics. The specifications of the device used are:
-
+ 
 Operating System | Android 11
 -- | --
 Model | SM-A705MN
@@ -59,69 +77,59 @@ Total Disk Space | 128 GB (24.75GB used)
 Display Size | 1080x2400 px
 Refresh Rate | 60 Hz
 Renderer | Skia
-
+ 
 A small note is the fact that flutter does not render multiple times per frame and thus the regular Android overdrawing tools would not be useful. In exchange we used flutter's redraw rainbow tool which shows changes in render from frame to frame which is still useful for our analysis.
-
+ 
 #### 3.1 Plans view scrolling and avatars
-
+ 
 The first performance scenario analyzed the view of My Plans in order to identify any flaws in one of the most important views of the app in terms of the value proposition which is to see the user's plans.
-
+ 
 The steps of this scenario are the following:
-
+ 
 1. Start in the explore page which is the first page a user sees when entering the app, and move with the navbar to the My Plans page.
 2. Change the selected plans to past to list all of the past plans of the user.
 3. Scroll slowly for about 5 to 8 plans 
 4. Scroll fast until the end of the list 
-
 We used an account which had seeded many different tests plans to allow this scenario to work properly. By scrolling slowly and then fast we wanted to analyze how the app reacted to those variations in terms of rendering.
-
+ 
 The results of the performance scenario are:
-
+ 
 <p align="center">
   <img width="800" alt="memory_full" src="https://github.com/user-attachments/assets/da8f909b-6784-4ddb-9f04-06f9824a7577" />
   <br><em>Figure 1. DevTools memory, whole flow</em>
 </p>
-
 <p align="center">
   <img width="800" alt="memory_start" src="https://github.com/user-attachments/assets/684ea08d-8ab1-404a-85bd-01b744e746a8" />
   <br><em>Figure 2. Memory at the start of the flow</em>
 </p>
-
 <p align="center">
   <img width="800" alt="memory_end" src="https://github.com/user-attachments/assets/41690a4d-5de2-41f0-b25e-6dbd0bd96307" />
   <br><em>Figure 3. Memory at the end of the flow</em>
 </p>
-
 <p align="center">
   <img width="800" alt="flamechart" src="https://github.com/user-attachments/assets/3a7f1c6b-cac8-4432-b4cf-49046d8f7a9c" />
   <br><em>Figure 4. CPU flame chart, whole flow</em>
 </p>
-
 <p align="center">
   <img width="800" alt="flamechart_filtered" src="https://github.com/user-attachments/assets/3d460c32-e164-48db-8650-ef975c8750a6" />
   <br><em>Figure 5. CPU flame chart, filtered</em>
 </p>
-
 <p align="center">
   <img width="800" alt="explore_to_plans" src="https://github.com/user-attachments/assets/d149df21-03ab-4c53-8bef-cc174c1364e9" />
   <br><em>Figure 6. Frame chart: Explore → My Plans</em>
 </p>
-
 <p align="center">
   <img width="800" alt="past" src="https://github.com/user-attachments/assets/5f065eac-09e1-4ba7-97f4-f100787d19fb" />
   <br><em>Figure 7. Frame chart: opening Past</em>
 </p>
-
 <p align="center">
   <img width="800" alt="slow_scroll" src="https://github.com/user-attachments/assets/f39dee0e-16a8-456c-ac5c-a209109f36e2" />
   <br><em>Figure 8. Frame chart: slow scroll</em>
 </p>
-
 <p align="center">
   <img width="800" alt="fast_scroll" src="https://github.com/user-attachments/assets/6eff78a1-a1af-424e-8a1f-9d1fbe04d320" />
   <br><em>Figure 9. Frame chart: fast scroll</em>
 </p>
-
 <table align="center">
   <tr>
     <td align="center">
@@ -138,7 +146,6 @@ The results of the performance scenario are:
     </td>
   </tr>
 </table>
-
 | Aspect | Analysis |
 | ------ | -------- |
 | Memory consumption | As we can observe in **Figures 1,2 and 3** the memory consumption of the app during this performance scenario was good. In general the RSS stayed constant which can be due to the fact that images (which would likely make the RSS grow) are encoded once and remain in memory. Additionally, the heap of the scenario moved quite little due again to the fact that not many additional objects are created during this scenario. More over as seen specifically in **Figures 2 and 3** the allocated memory that started at the beginning of the scenario was the same as the one allocated in the end which implies that in the timeframe of this test, memory wasn't leaked. In that order of ideas we conclude that the scenario passes in terms of memory consumption.| 
@@ -146,18 +153,17 @@ The results of the performance scenario are:
 | Performance | **Figures 6 through 9** have the performance metrics in terms of UI and Raster drawing. In all steps of the scenario the UI remained below the threshold which is 16.7 ms to draw the frame. However, during each step the raster thread took more of the permitted time to complete and thus that frame was skipped. |
 | Overdrawing | We can observe in **Figures 10 and 11** that when scrolling past plan #18 the only things that are redrawn in the next frame are the new plans' PlanCards that are being loaded into view. This is good it implied that the application is not re drawing unnecessary information that isn't being used from one frame to the next. |
 | Image load | We did a final test as shown in **Figure 12** which activates the oversized image tool in the debug mode of the application. This tool loads an inverted and negative view of each image it identifies is being decoded at a larger sized than needed. In this case all of the avatars from the plans' images were rendered inverted which means that they are not being encoded in an optimized manner, in fact the console stated that they were shown 84×84, but decoded at 1944×2592, which is around 26,207 KB extra from what we could save.|
-
+ 
 Overall the conclusion was that the performance scenario returned positive results except for two things: the larger than necessary image decoding, and the raster thread time overshoot. Starting with the latter, the raster thread is mostly out of our hands when it comes to optimizing it as it is mostly the render engine's responsibility to work with those. Moreover we believe that since the raster overshoot mostly happened at the beginning of a change (starting to scroll, changing screen, etc) and it is a jank frame that only takes from 22 to 30 ms to fail the app is at no risk of something like an ANR an thus it can work as normal from the users' point of view.
-
+ 
 Continuing with the former, we can actually propose a micro-optimization to account for the unnecessary decoding size in the image avatars. The solution for this as seen in the figure below is to use a new private constant _radius which is set to 16.0 and then multiply that by 2 to get the diameter of the full avatar circle which is then multiplied by the pixel ratio of the device. This assures that the image is decoded at the ideal true pixel density of each device and there is no memory overshot derived from an unnecessarily big decoding. Then in the view we use the ResizeImage provider as a shell over the CachedNetworkImage to assure the image is rendered in the optimal size.
-
+ 
 <p align="center">
   <img width="700" alt="Microoptimizaiton" src="https://github.com/user-attachments/assets/e782d39a-6b1e-4427-9a39-34b9a6d72864" />
   <br><em>Figure 13. Git diff of the changes in UserAvatar</em>
 </p>
-
 In order to measure if the micro-optimization actually had an effect on decoding size and decoding optimization the app was run once again and the redraw rainbow tool and oversized image highlighter tool were activated. The results are in the figures below, which show that the repaints between frames didn't change, and since the images are no longer inverted we can conclude that they weren't flagged by the tool which is good as the memory mentioned previously is now saved. Finally since this widget is used in other places (such as the Plan Detail View) we can also conclude that any place that uses the UserAvatar widget will benefit from this micro-optimization.
-
+ 
 <table align="center">
   <tr>
     <td align="center">
@@ -174,25 +180,175 @@ In order to measure if the micro-optimization actually had an effect on decoding
     </td>
   </tr>
 </table>
-
-
-
+ 
+ 
 #### 3.2 Friend search debouncer
+ 
+ 
+ 
+### Kotlin
+ 
+The Kotlin scenarios were recorded with the Android Studio Profiler using the Capture System Activities task, which records a System Trace. The traces were exported and analysed with SQL in the Perfetto UI. Every run used the same build mode and the same steps, so the numbers can be compared with each other. The specifications of the device used are
+ 
+Operating System | Android 15 (API 35)
+-- | --
+Device | Pixel 6 emulator with Google Play image
+Host | MacBook Air with Apple Silicon (arm64)
+Profiling mode | Run as debuggable, complete data
+ 
+The low overhead mode could not be used because it needs a system image that is not debuggable, and the Google Play emulator image is not. Absolute times in debuggable mode are a bit higher than in a release build, but both runs were measured in the same mode.
+ 
+#### 3.3 Saving drafts while typing in Create Plan - Maria
+ 
+Since this sprint every unfinished plan is saved as a draft in Room so the user can resume it later from My Drafts. The first version saved the draft every time a field changed, which meant one database write per keystroke while the user typed the plan name. Typing a name is the most common action in Create Plan, so I wanted to measure how much work this was creating.
+ 
+To be able to measure it, I added `android.os.Trace` sections around the code I wanted to profile. Each section shows up as a named slice in the System Trace, so I could count how many times it ran and how long it took.
+ 
+The steps of this scenario are the following
+ 
+1. Log in and open Create Plan from My Plans.
+2. Start the Capture System Activities task in the Profiler.
+3. Type "Birthday Dinner" in the plan name field at a normal speed.
+4. Wait two seconds and stop the recording.
+5. Export the trace and open it in the Perfetto UI.
+The scenario was run twice. The first run used the BEFORE commit, which only adds the trace sections, and the second run used the AFTER commit, which adds the optimization and keeps the exact same trace sections.
+ 
+| Run | Commit | What it contains |
+|---|---|---|
+| BEFORE | `9f17eb2` | Trace sections only, one Room write per change |
+| AFTER | `9a318cd` | Debounced draft saving with the same trace sections |
+ 
+To count the writes and their duration I used this query in Perfetto
+ 
+```sql
+SELECT name, COUNT(*) AS times, ROUND(AVG(dur)/1e6,2) AS avg_ms, ROUND(SUM(dur)/1e6,2) AS total_ms
+FROM slice WHERE name LIKE 'CreatePlan.%'
+GROUP BY name;
+```
+ 
+<table align="center">
+  <tr>
+    <td align="center">
+      <img width="450" alt="Figure17_before_count" src="https://github.com/user-attachments/assets/d0147b01-f9a9-47f3-838b-c39ff893216b" />
+      <br><em>Figure 17. BEFORE, 15 calls to saveDraft</em>
+    </td>
+    <td align="center">
+      <img width="450" alt="Figure18_after_count" src="https://github.com/user-attachments/assets/7e36ba66-be06-4802-a2c6-d4b092320925" />
+      <br><em>Figure 18. AFTER, 4 calls to saveDraft</em>
+    </td>
+  </tr>
+</table>
 
-
+*Figure 18. AFTER, 4 calls to saveDraft*
+ 
+ 
+<table align="center">
+  <tr>
+    <td align="center">
+      <img width="450" alt="Figure19_before_timeline" src="https://github.com/user-attachments/assets/2609244c-a4b6-4bc8-af79-a25390a1ca99" />
+      <br><em>Figure 19. BEFORE, saveDraft slices on the main thread</em>
+    </td>
+    <td align="center">
+      <img width="450" alt="Figure20_after_timeline" src="https://github.com/user-attachments/assets/45d17615-51a1-4bac-9540-b20a3da8a49b" />
+      <br><em>Figure 20. AFTER, saveDraft slices on the main thread</em>
+    </td>
+  </tr>
+</table>
+ 
+ 
+The average duration of each slice went up after the change, from 0.57 ms to 3.13 ms. When I opened one of the AFTER slices I saw that most of that time the main thread was Sleeping, waiting for Room to finish the write on its own thread, so the duration was measuring waiting time and not work. In the BEFORE trace the slices were 100% Running. Because of that I measured only the time the main thread was actually running inside `saveDraft` with this query
+ 
+```sql
+SELECT s.name,
+       COUNT(DISTINCT s.id) AS times,
+       ROUND(SUM(MIN(t.ts + t.dur, s.ts + s.dur) - MAX(t.ts, s.ts)) / 1e6, 2) AS running_ms
+FROM slice s
+JOIN thread_track tt ON s.track_id = tt.id
+JOIN thread_state t ON t.utid = tt.utid AND t.state = 'Running'
+     AND t.ts < s.ts + s.dur AND t.ts + t.dur > s.ts
+WHERE s.name = 'CreatePlan.saveDraft'
+GROUP BY s.name;
+```
+ 
+<table align="center">
+  <tr>
+    <td align="center">
+      <img width="450" alt="Figure21_before_running" src="https://github.com/user-attachments/assets/1bd76067-eab6-435f-89fc-85376d2e39b4" />
+      <br><em>Figure 21. BEFORE, main thread running time</em>
+    </td>
+    <td align="center">
+      <img width="450" alt="Figure22_after_running" src="https://github.com/user-attachments/assets/13b93de9-8260-4caa-af3b-e13fe895cc9a" />
+      <br><em>Figure 22. AFTER, main thread running time</em>
+    </td>
+  </tr>
+</table>
+ 
+| Metric while typing "Birthday Dinner" | BEFORE | AFTER | Change |
+|---|---|---|---|
+| Room writes, calls to saveDraft | 15 | 4 | -73% |
+| Main thread running time inside saveDraft | 7.71 ms | 2.35 ms | -70% |
+ 
+The micro-optimization is a debounce. Every time a field changes, the ViewModel cancels the save that was waiting and starts a new one that waits 400 ms. Only when the user stops typing for 400 ms the latest state of the form is written to Room. That is why the AFTER run has 4 writes and not 1, since I paused a few times while typing. If the user leaves Create Plan before the 400 ms pass, the pending write is done right away so the last change is not lost.
+ 
+[place Figure 23 here]
+ 
+*Figure 23. Git diff of the debounce in CreatePlanViewModel*
+ 
+With this change the app writes to the database 73% fewer times while typing, which means less disk work, less battery and less wear on the phone's storage, and the main thread spends about a third of the time it spent before. The draft is still saved, the user does not notice any difference and nothing was removed from the feature.
+ 
+I also replaced the filter of the recommended activities in Create Plan. It used to check every selected activity for every recommended one, and now it builds a set with the selected ids once and checks each recommendation against it, so the work grows linearly instead of with the product of both lists. I did not include it as a measured result because the test account had no recommended activities, so the list was empty and the profiler had nothing to show.
+ 
+#### 3.4 Andrea
+ 
+> **TO DO Andrea** add your performance scenario and micro-optimization here.
+ 
+#### 3.5 Valentina
+ 
+> **TO DO Valentina** add your performance scenario and micro-optimization here.
+ 
 ## 4. New views
-
+ 
 ### Flutter
-
+ 
 #### 4.1 Our Outings - Anais
 Opened from Group detail. Shows outings together, the latest outing data, and a ranking of group members by attendance. It only includes plans the signed-in user is attending where at least one other group member is also going. MatchOutings runs in an isolate, it filters eligible plans, builds outing records, and counts attendance. History is saved in SQLite with marker to distinguish no saved data from an empty history. A group-keyed LRU cache holds up to 10 histories and is cleared when the user signs out. The repository fetches plans from the server with an 8s timeout, it falls back to local storage if the fetch fails. The view refreshes when connectivity returns and distinguishes loading, offline with no saved history, offline with saved history, and an online empty group.
-
+ 
 #### 4.2 My recap - Tomas
-
-
-
+ 
+ 
+ 
+ 
+### Kotlin
+ 
+#### 4.3 My Drafts - Maria
+ 
+[place Figure 24 here]
+ 
+*Figure 24. My Drafts view*
+ 
+My Drafts is opened from the Drafts button at the top of Create Plan. Every plan the user started and left without saving is kept as a draft, and this view lists them with their name, the last time they were edited and the step where the user stopped, for example Named plan, Date selected or Activities added. From here the user can resume a draft, which opens Create Plan with all the fields filled in, or discard it. A draft is deleted automatically when its plan is saved, also when it is saved offline.
+ 
+At the top of the list there is an insight card that tells the user at which step most plans are abandoned. This card is the answer to my business question of this sprint, see section 6.
+ 
+The strategies used in this view are
+ 
+| Strategy | How it is used |
+|---|---|
+| Local storage | The drafts are stored in a `drafts` table in Room. Each row belongs to the user who created it, so if someone else logs in on the same phone they never see another person's drafts. The insight is also saved in the file `create_plan_abandonment.json`. |
+| Caching | The insight is kept in an `LruCache` with a time to live of 1 hour. It lives in the repository and not in the ViewModel, so going in and out of the view does not query Firestore again. |
+| Multithreading | When the view opens, the drafts are read from Room and the insight is fetched at the same time with two `async` calls on `Dispatchers.IO`. The drafts are then mapped to the list items on `Dispatchers.Default` and the state is updated on `Dispatchers.Main`. |
+| Eventual connectivity | The drafts work fully offline because they are local. The insight is read from the server with an 8 second timeout, and if it fails it is read from the local file. If there is no saved insight either, the card is hidden instead of showing an error. An offline banner tells the user they are seeing saved data. |
+ 
+#### 4.4 Andrea
+ 
+> **TO DO Andrea** add your new view here.
+ 
+#### 4.5 Valentina
+ 
+> **TO DO Valentina** add your new view here.
+ 
 ## 5. List of implemented features
-
+ 
 ### Flutter
 | Name | Short description | Person in charge | Sprint 2 Characteristics | Multithread/Con. | Local Storage | Cache | Sprint |
 |------|-------------------|------------------|--------------------------|------------------|---------------|-------|--------|
@@ -225,11 +381,28 @@ Opened from Group detail. Shows outings together, the latest outing data, and a 
 | Group outing history | User can view the group's plan history that they're a part of. Plans are ordered newest first, showing outing names, dates, and attendees. | Anais | N/A | matchOutings runs in an isolate, it filters eligible plans, builds outing records, and counts attendance. | History is saved in SQLite | A group-keyed LRU cache holds up to 10 histories | Sprint 4 |
 | Group member ranking | The user is able to view a ranking of group members based on attendance to past outings. | Anais | N/A | matchOutings runs in an isolate, it counts attendace and ranks it by most active members. | N/A | N/A | Sprint 4 |
 | My recap | In this feature the user is able to recap their activity in PlanSync for a given month telling them how much they spent, what activities and plans they went to | Tomas | N/A | The recap creation is run on a separate Isolate than the main thread to avoid an ANR should the recap take a while to be created | N/A | An LRU created for the Recap saves the information from each month's recap to load it from memory first before reliing on the network | Sprint 4 |
-
+ 
+ 
+### Kotlin
+| Name | Short description | Person in charge | Sprint 2 Characteristics | Multithread/Con. | Local Storage | Cache | Sprint |
+|------|-------------------|------------------|--------------------------|------------------|---------------|-------|--------|
+| Login | Authenticates the user with Firebase Authentication. Offline, if there is no saved session the button is disabled with a message explaining that a connection is needed. | Maria | Authentication feature | N/A | N/A | N/A | Sprint 2 |
+| Plan Detail | Shows the full detail of a plan with its activity timeline, participants, cost and status. | Maria | Simple feature | The activities of the plan are fetched in parallel with `async` on `Dispatchers.IO` and `awaitAll` instead of one by one | If the server does not answer in 8 seconds the plan is read from its local copy in Room | The photos of the participants are cached by Coil in memory and on disk, using the photo URL as key | Sprint 2, strategies in Sprint 3 |
+| RSVP flow | Opens the RSVP dialog automatically on plans the user is invited to and logs each answer for the RSVP rate BQ. | Maria | BQ type 2 feature | Answers given offline are queued and sent in order when the connection returns | The queue is saved in `pending_actions_<uid>.json` | N/A | Sprint 2, strategies in Sprint 3 |
+| Create Plan | Creates a plan with name, date, time, visibility, activities and participant count. GPS fills in the location and the cost per person updates live. | Maria | Sensor feature, smart feature | Reverse geocoding runs on `Dispatchers.IO` and the result is shown on `Dispatchers.Main`. Plans created offline go to the queue | Unfinished forms are saved as drafts in Room, in Sprint 3 this was a single draft in DataStore | N/A | Sprint 2, strategies in Sprint 3 and 4 |
+| Invite to plan | Searches contacts and invites them one by one or as a group with a confirmation dialog. | Maria | Simple feature | Contacts are read from the server with an 8 second timeout | The contacts are saved in `contacts_<uid>.json` so the list works offline | N/A | Sprint 2, strategies in Sprint 3 |
+| Save plans | Stores the app's data in Firestore for profiles, activities, plans, tags, friends, analytics events and the recommendations returned by the pipeline. | Maria | External API feature | N/A | N/A | N/A | Sprint 2 |
+| Most popular day to go out | Shows in Create Plan the day of the week when users go out the most, to help pick a date. | Maria | Feature that responds to a BQ type 4 | The insight is read on `Dispatchers.IO` with an 8 second timeout | The last insight is saved in `popular_days.json` | N/A | Sprint 3 |
+| My Drafts | Lists the plans the user left unfinished, with the step where they stopped, and lets them resume or discard each one. | Maria | New view | Drafts and insight are loaded in parallel on `Dispatchers.IO`, mapped on `Dispatchers.Default` and shown on `Dispatchers.Main` | `drafts` table in Room, separated by user | N/A | Sprint 4 |
+| Create plan abandonment insight | Shows in My Drafts the step of Create Plan where most users abandon the flow. | Maria | Feature that responds to a BQ type 2 | Read on `Dispatchers.IO` with an 8 second timeout | The last insight is saved in `create_plan_abandonment.json` | `LruCache` with a time to live of 1 hour | Sprint 4 |
+| Debounced draft saving | Saves the Create Plan draft once the user stops typing for 400 ms instead of on every keystroke. | Maria | Micro-optimization | The pending save is a coroutine `Job` that is cancelled and restarted on every change | Room | N/A | Sprint 4 |
+| **TO DO Andrea** | Add your rows here, including the ones from Sprints 2 and 3 with the Sprint column filled in. | Andrea | | | | | |
+| **TO DO Valentina** | Add your rows here, including the ones from Sprints 2 and 3 with the Sprint column filled in. | Valentina | | | | | |
+ 
 ## 6. Business Questions
-
+ 
 ### Flutter
-
+ 
 | Field | Description |
 |---|---|
 | **Business question** | What combination of group characteristics and spending patterns (group size, number of activities, average cost per activity) most strongly predicts whether a plan is completed rather than left in the planning stage? |
@@ -238,7 +411,7 @@ Opened from Group detail. Shows outings together, the latest outing data, and a 
 | **Rationale** | The question identifies which plan traits are associated with plans that go beyond planning. Comparing group size, activity count, and expected cost can help the team spot patterns. For example, whether plans with more people going or fewer activities are more likely to be completed. Those patterns could inform how planning features are designed and which types of plans to expose most in Explore. |
 | **Data source** | This BQ combines plans (plan date, activity ID, and RSVP status) with activities (expected price for each activity). |
 | **Where it is shown** | You can see the result in the [flutter analytics LookerStudio board](https://datastudio.google.com/reporting/3b5907d5-73fa-4b0f-ada5-f51c795835b2) |
-
+ 
 | Field | Description |
 |---|---|
 | **Business question** | What type of activity is most used across all plans in PlanSync in a specific week? |
@@ -247,7 +420,47 @@ Opened from Group detail. Shows outings together, the latest outing data, and a 
 | **Rationale** | The question can work as insights that PlanSync could show/sell to other companies which are creating possible activities by telling them what activity tags are 'hot'. For example an escape room companiy could be interested in knowing that during the holidays many people are using activities marked as 'family' or 'christmas' to maybe alter their rooms to make them christmas themed for the family and thus attracting more people to their business. |
 | **Data source** | This BQ combines plans (plan date, activity ID, and date) with activities (tags of each activity) to create a pie chart that shows the distribution of tags for different weeks of the year. |
 | **Where it is shown** | You can see the result in the [flutter analytics LookerStudio board](https://datastudio.google.com/reporting/3b5907d5-73fa-4b0f-ada5-f51c795835b2) |
-
+ 
+ 
+### Kotlin
+ 
+| Field | Description |
+|---|---|
+| **Business question** | At which step of the "create a plan" flow do users most frequently abandon before completing it? |
+| **Type** | Type 2 (Direct user experience) |
+| **Owner** | Maria Calle |
+| **Rationale** | Creating a plan is the main action of PlanSync, and if people start a plan and leave halfway the app is losing exactly the users it needs. Knowing the step where most of them stop tells the team which part of the form to simplify first. This question is different from Valentina's Sprint 3 onboarding question. Hers measures which milestones a user never reaches across the whole app, such as adding a first friend. Mine looks inside one single form and finds the exact field where people give up. |
+| **Data source** | Create Plan logs a `create_plan_step` event every time the user reaches a new step, 1 when the plan gets a name, 2 when a date is selected and 3 when activities are added. If the user leaves without saving, a `create_plan_abandoned` event is logged with the last step reached. Plans created offline do not count as abandoned. The events are stored in the `events` collection in Firestore and reach BigQuery through the Firestore export, in the table `plansync-bc8f6.firestore_export.events_raw_latest`. The query `analytics/create_plan_abandonment.sql` counts the abandoned flows per step in the last 90 days. |
+| **Where it is shown** | The step with the most abandoned flows is published to the Firestore document `insights/create_plan_abandonment`, and the My Drafts view reads it through `InsightsRepository` to show the insight card. Offline it is read from `create_plan_abandonment.json`. |
+ 
+[place Figure 25 here]
+ 
+*Figure 25. Result of the abandonment query in BigQuery*
+ 
+> **TO DO Andrea** add your Sprint 4 BQ table here.
+ 
+> **TO DO Valentina** add your Sprint 4 BQ table here.
+ 
 ## 7. Release of the app
-
+ 
+The Kotlin app was shared with the TAs through Firebase App Distribution under the release name `isis3510-22-kotlin-Sprint4`, with a description that includes useful locations and a trial user. A new user can also be created from the Sign up screen.
+ 
+> **TO DO** add the Flutter release details and confirm the Kotlin release once it is sent.
+ 
 ## 8. Ethics video
+ 
+> **TO DO** add the YouTube link of the Sprint 4 ethics video here.
+ 
+## 9. Collaboration
+ 
+The contributions to the subteams can be found in the group's [project](https://github.com/orgs/ISIS-3510-G22/projects/1) and in the pull requests for [Flutter](https://github.com/ISIS-3510-G22/Flutter/pulls) and [Kotlin](https://github.com/ISIS-3510-G22/Kotlin/pulls). All Sprint 4 issues and pull requests are linked to the milestone v0.7 — Sprint 4.
+ 
+- Maria Calle's contributions
+  - Implemented the My Drafts view, the Room drafts table and the abandonment insight in the Kotlin app, [PR #188](https://github.com/ISIS-3510-G22/Kotlin/pull/188)
+  - Added the trace sections for profiling in the Kotlin app, [PR #189](https://github.com/ISIS-3510-G22/Kotlin/pull/189)
+  - Fixed draft resuming, drafts per user, navigation and the participants field in the Kotlin app, [PR #208](https://github.com/ISIS-3510-G22/Kotlin/pull/208)
+  - Fixed abandonment logging for offline plans and implemented the debounce micro-optimization in the Kotlin app, [PR #210](https://github.com/ISIS-3510-G22/Kotlin/pull/210)
+  - Saved the pending draft when leaving Create Plan in the Kotlin app, [PR #212](https://github.com/ISIS-3510-G22/Kotlin/pull/212)
+  - Wrote the create plan abandonment BQ query, profiled the micro-optimization and wrote the Kotlin sections of this wiki
+- **TO DO** each member adds their own contributions here
+ 
