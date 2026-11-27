@@ -203,6 +203,7 @@ Opened from Group detail. Shows outings together, the latest outing data, and a 
 | Nearby friends alert | This feature allows users to share live location with their friends. The feature doesn't show the actual location, but it alerts friends when they are nearby (1-2 km radius) | Anais | Context aware feature | N/A | N/A | N/A | Sprint 2 |
 | Group outing history | User can view the group's plan history that they're a part of. Plans are ordered newest first, showing outing names, dates, and attendees. | Anais | N/A | matchOutings runs in an isolate, it filters eligible plans, builds outing records, and counts attendance. | History is saved in SQLite | A group-keyed LRU cache holds up to 10 histories | Sprint 4 |
 | Group member ranking | The user is able to view a ranking of group members based on attendance to past outings. | Anais | N/A | matchOutings runs in an isolate, it counts attendace and ranks it by most active members. | N/A | N/A | Sprint 4 |
+| My recap | In this feature the user is able to recap their activity in PlanSync for a given month telling them how much they spent, what activities and plans they went to | Tomas | N/A | The recap creation is run on a separate Isolate than the main thread to avoid an ANR should the recap take a while to be created | N/A | An LRU created for the Recap saves the information from each month's recap to load it from memory first before reliing on the network | Sprint 4 |
 
 ## 6. Business Questions
 
