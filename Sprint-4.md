@@ -61,7 +61,8 @@ Opened from Group detail. Shows outings together, the latest outing data, and a 
 | Change application contrast with low light | This feature allows the app to change contrast when in automatic contrast mode by analysing the light emissions it receives in the front camera sensor. | Tomas | Context aware feature | N/A | N/A | N/A | Sprint 2 |
 | Notifications | This feature sends notifications when a user receives a friend request or a group invite. It uses Firebase Cloud Messaging to deliver the messages. | Anais | External API feature | N/A | This feature saves the user's constrast change preferences for later use. | N/A | Sprint 2 |
 | Nearby friends alert | This feature allows users to share live location with their friends. The feature doesn't show the actual location, but it alerts friends when they are nearby (1-2 km radius) | Anais | Context aware feature | N/A | N/A | N/A | Sprint 2 |
-| NEW | NEW | NEW | NEW | NEW | NEW | NEW | Sprint 4 |
+| Group outing history | User can view the group's plan history that they're a part of. Plans are ordered newest first, showing outing names, dates, and attendees. | Anais | N/A | matchOutings runs in an isolate, it filters eligible plans, builds outing records, and counts attendance. | History is saved in SQLite | A group-keyed LRU cache holds up to 10 histories | Sprint 4 |
+| Group member ranking | NEW | Anais | N/A | matchOutings runs in an isolate, it counts attendace and ranks it by most active members. | N/A | N/A | Sprint 4 |
 
 ## 6. Business Questions
 
