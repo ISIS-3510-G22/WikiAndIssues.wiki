@@ -130,18 +130,35 @@ The results of the performance scenario are:
 | Overdrawing | We can observe in **Figures 10 and 11** that when scrolling past plan #18 the only things that are redrawn in the next frame are the new plans' PlanCards that are being loaded into view. This is good it implied that the application is not re drawing unnecessary information that isn't being used from one frame to the next. |
 | Image load | We did a final test as shown in **Figure 12** which activates the oversized image tool in the debug mode of the application. This tool loads an inverted and negative view of each image it identifies is being decoded at a larger sized than needed. In this case all of the avatars from the plans' images were rendered inverted which means that they are not being encoded in an optimized manner, in fact the console stated that they were shown 84×84, but decoded at 1944×2592, which is around 26,207 KB extra from what we could save.|
 
-Overall the conclusion was that the performance scenario returned positive results expect for two things: the larger than necessary image decoding, and the raster thread time overshot. Starting with the latter, the raster thread is mostly out of our hands when it comes to optimizing it as it is mostly the render engine's responsibility to work with those. Moreover we believe that since the raster overflow mostly happened at the beginning of a change (starting to scroll, changing screen, etc) and not during the whole test the application is still compliant with things like ANR problems which could arrise if many more raster or UI threads were thrown due to the overshot in drawing time. 
+Overall the conclusion was that the performance scenario returned positive results except for two things: the larger than necessary image decoding, and the raster thread time overshoot. Starting with the latter, the raster thread is mostly out of our hands when it comes to optimizing it as it is mostly the render engine's responsibility to work with those. Moreover we believe that since the raster overshoot mostly happened at the beginning of a change (starting to scroll, changing screen, etc) and it is a jank frame that only takes from 22 to 30 ms to fail the app is at no risk of something like an ANR an thus it can work as normal from the users' point of view.
 
-Continuing with the latter, we can actually propose a micro-optimization to account for the unnecessary encoding size in the image avatars. The solution for this as seen in the figure below is to use a new private variable _radius which is set to 16.0 and then multiply that by 2 to get the diameter of the full avatar circle which is then multiplied by the pixel ratio of the device. This assures that the image is decoded at the ideal true pixel density of each device and there is no memory overshot derived from an unnecessarily big decoding. Then in the view we use the ResizeImage widget previos to the CachedNetworkImage provider to assure the image is rendered in the optimal size.
+Continuing with the former, we can actually propose a micro-optimization to account for the unnecessary decoding size in the image avatars. The solution for this as seen in the figure below is to use a new private constant _radius which is set to 16.0 and then multiply that by 2 to get the diameter of the full avatar circle which is then multiplied by the pixel ratio of the device. This assures that the image is decoded at the ideal true pixel density of each device and there is no memory overshot derived from an unnecessarily big decoding. Then in the view we use the ResizeImage provider as a shell over the CachedNetworkImage to assure the image is rendered in the optimal size.
 
 <p align="center">
-  
-<img width="897" height="749" alt="Microoptimizaiton" src="https://github.com/user-attachments/assets/e782d39a-6b1e-4427-9a39-34b9a6d72864" />
-
-  <br><em>Figure 13. Git's working tree of the changes in UserAvatar</em>
+  <img width="700" alt="Microoptimizaiton" src="https://github.com/user-attachments/assets/e782d39a-6b1e-4427-9a39-34b9a6d72864" />
+  <br><em>Figure 13. Git diff of the changes in UserAvatar</em>
 </p>
 
-In order to measure if the micro-optimization actually had an effect on render size and decoding optimization the app was ran once again and the redraw bridge and image optimization tool were activated the results are in the figures below, which show that the render drawing didn't change, and, since the images are no longer inverted we can conclude that they weren't flagged by the tool which is good. Finally since this widget is used in other places we can also conclude that any place that uses the UserAvatar widget will benefit from this micro-optimization.
+In order to measure if the micro-optimization actually had an effect on decoding size and decoding optimization the app was run once again and the redraw rainbow tool and oversized image highlighter tool were activated. The results are in the figures below, which show that the repaints between frames didn't change, and since the images are no longer inverted we can conclude that they weren't flagged by the tool which is good as the memory mentioned previously is now saved. Finally since this widget is used in other places (such as the Plan Detail View) we can also conclude that any place that uses the UserAvatar widget will benefit from this micro-optimization.
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <img width="250" alt="repaintBeforeScroll" src="https://github.com/user-attachments/assets/b27baa61-01f8-488a-b7a2-bd1cfbedb19a" />
+      <br><em>Figure 14. Highlight repaints after the fix, before scrolling</em>
+    </td>
+    <td align="center">
+      <img width="250" alt="repaintAfterScroll" src="https://github.com/user-attachments/assets/a4320145-ab80-431a-9185-20874970d716" />
+      <br><em>Figure 15. Highlight repaints after the fix, after scrolling</em>
+    </td>
+    <td align="center">
+      <img width="250" alt="oversized" src="https://github.com/user-attachments/assets/cd499a92-c558-4ed9-acee-faaf26886dfd" />
+      <br><em>Figure 16. Highlight oversized images after the fix</em>
+    </td>
+  </tr>
+</table>
+
+
 
 #### 3.2 Friend search debouncer
 
