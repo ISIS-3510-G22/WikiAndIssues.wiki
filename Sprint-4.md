@@ -2,6 +2,8 @@
 
 ## 1. Corrections from Sprint 3
 
+The following are corrections we made to both applications thanks to the feedback received from both the TA and the professor during the Sprint 3 VV and app review.
+
 ### Flutter
 
 #### 1.1 Group Invitations
@@ -9,6 +11,18 @@ Group membership and pending-invite updates now stream into the group detail, gr
 
 #### 1.2 Sign-up Validation
 Fields now validate when focus leaves them, instead of when the create button is pressed. Character limit was also added to passwords, must be within 8-64 characters.
+
+#### 1.3 Review button change 
+
+The review button will now changes its label to 'Update review' when the user has already reviewed a plan. This is done in order to help the user better understand what plans he has or hasn't reviewed yet.
+
+#### 1.4 Navbar notification
+
+The **My Plans** and **My Crew** icons in the navbar now have a small notification icon when there are events that need the user's attention such as a plan or friend invite.
+
+#### 1.5 Theme selector overflow and text contrast
+
+The theme selector's text used to overflow thanks to a checkmark that was used to notify selection. The selection is now only handled by the color and thus the text no longer overflows. On the other hand changing the theme to dark showed some hard coded colors that made it difficult to read the text, those were also adjusted.
 
 ## 2. Value proposition justification
 
