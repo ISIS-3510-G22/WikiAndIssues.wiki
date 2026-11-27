@@ -24,6 +24,14 @@ The **My Plans** and **My Crew** icons in the navbar now have a small notificati
 
 The theme selector's text used to overflow thanks to a checkmark that was used to notify selection. The selection is now only handled by the color and thus the text no longer overflows. On the other hand changing the theme to dark showed some hard coded colors that made it difficult to read the text, those were also adjusted.
 
+#### 1.6 Login anti-pattern
+
+During the demo with the TA he identified that the login view allowed a user to log in without having written the password or the email. This in turn made a wrongful petition to firebase which made the app return a non descriptive message to the user. The fix was to disable the login button while the email and password were not introduced correctly and alert the user of that.
+
+#### 1.7 Tag creation character limit
+
+The TA identified during the demo that the tags had a very long limit on their creation but noted that it makes sense to have a smaller one. We changed the limit to 20 characters to solve this issue.
+
 ## 2. Value proposition justification
 
 PlanSync's value proposition is to give friend groups one share place to plan outings, coordinate activities, and split expenses, while preserving group history. The implemented features support that proposition in various ways. As for planning and coordinations, users can create and edit plans, invite friends, manage groups, and RSVP. The Explore page and it's map help users find public plans and activities, while friend recommendations and personalized activity recommendations can make it easier to decide who to invite and what to do. Itinerary and expense manage is handled as well. Activities are attached to planes, and the route map lets participants view and reorder stops. Participants can record expenses, choose how to split them, se who owes who, and mark debts as paid. This consolidates logistics and expenses in one singular flow. Users can also revisit past plans, reviews, and expenses. Group outing history and attendance rankings preserve a group's history, while monthly recaps summarize a user's activity and spending. The app also provides reliability and reduced friction through offline storage, caches, and queued writes that help plans and expense actions remain accessible when connectivity is poor. These features support the promise of keeping information together and reducing the need to make plans from separate conversations and apps.
