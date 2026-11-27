@@ -184,8 +184,17 @@ In order to measure if the micro-optimization actually had an effect on decoding
 </table>
  
  
-#### 3.2 Friend search debouncer
- 
+#### 3.2 Debouncing the Add Friend Search
+
+Before this change, the app called searchUsers as the user typed each character. A single search phrase could trigger several searches. The optimization waits until typing pauses for 300ms, the searches once using the completed phrase. 
+
+Before debouncer was implemented:
+<img width="617" height="73" alt="Screenshot 2026-11-27 at 5 58 05 PM" src="https://github.com/user-attachments/assets/fe5c0f95-3a4b-4873-9f0c-4a2c859b5753" />
+
+After debouncer was implemented:
+<img width="760" height="140" alt="Screenshot 2026-11-27 at 5 58 17 PM" src="https://github.com/user-attachments/assets/39aa0fa3-0539-49cf-bf61-93597a59dd96" />
+
+I used Flutter DevTools to profile the same Add Friend Search flow before and after the change in the code. The logging was the clearest evidence of the micro-optimizations success, calls appear as the query grows in the before (m, ma, mar, marc, etc). After the implementation of the debouncer, the completed query (marcela) appears after typing stops. This indicates a reduction from 7 calls to 1, which is an 86% decrease in the amount of calls made to searchUsers
  
  
 ### Kotlin
