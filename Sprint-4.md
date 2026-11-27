@@ -98,7 +98,7 @@ The results of the performance scenario are:
 <p align="center">
   <img width="800" alt="slow_scroll" src="https://github.com/user-attachments/assets3b0af8257918" />
   <br><em>Figure 8. Frame chart: slow scroll</em>
-
+</p>
 
 <p align="center">
   <img width="800" alt="fast_scroll" src="https://github.com/user-attachments/assets/6eff78a1-a1af-424e-8a1f-9d1fbe04d320" />
@@ -126,9 +126,23 @@ The results of the performance scenario are:
 | ------ | -------- |
 | Memory consumption | As we can observe in **Figures 1,2 and 3** the memory consumption of the app during this performance scenario was good. In general the RSS stayed constant which can be due to the fact that images (which would likely make the RSS grow) are encoded once and remain in memory. Additionally, the heap of the scenario moved quite little due again to the fact that not many additional objects are created during this scenario. More over as seen specifically in **Figures 2 and 3** the allocated memory that started at the beginning of the scenario was the same as the one allocated in the end which implies that in the timeframe of this test, memory wasn't leaked. In that order of ideas we conclude that the scenario passes in terms of memory consumption.| 
 | CPU | In terms of CPU we can observe in **Figure 4** that it is not an odd result. In general the process that takes up a big chunk of CPU power is the _drawFrame function which makes sense since when scrolling the app is constantly rendering. As a second test we filtered the dart and flutter libraries functions and left the chart with only the native libraries in **Figure 5** to make it easier to identify the names of the functions which consumed the most we also took the bottom up table view in **Figure 5.1** to see that the function which consumed the most CPU excuding system functions was the ChangeNotifier which is the ViewModel telling the view that it needs to change, This once again makes sense considering that while changing tabs and screens the ViewModels are telling the views to change their render. We conclude that in this scenario CPU usage is mostly what was expected and there were no identified problems|
-| Performance | **Figures 6 through 9** have the performance metrics in terms of UI and Raster drawing. In all steps of the scenario the UI remained below the threshold which is 16.7 ms to draw the frame. However, during each step the raster thread took more of the permitted time to complete and thus that frame was skipped. We can attribute this to |
+| Performance | **Figures 6 through 9** have the performance metrics in terms of UI and Raster drawing. In all steps of the scenario the UI remained below the threshold which is 16.7 ms to draw the frame. However, during each step the raster thread took more of the permitted time to complete and thus that frame was skipped. |
 | Overdrawing | We can observe in **Figures 10 and 11** that when scrolling past plan #18 the only things that are redrawn in the next frame are the new plans' PlanCards that are being loaded into view. This is good it implied that the application is not re drawing unnecessary information that isn't being used from one frame to the next. |
 | Image load | We did a final test as shown in **Figure 12** which activates the oversized image tool in the debug mode of the application. This tool loads an inverted and negative view of each image it identifies is being decoded at a larger sized than needed. In this case all of the avatars from the plans' images were rendered inverted which means that they are not being encoded in an optimized manner, in fact the console stated that they were shown 84×84, but decoded at 1944×2592, which is around 26,207 KB extra from what we could save.|
+
+Overall the conclusion was that the performance scenario returned positive results expect for two things: the larger than necessary image decoding, and the raster thread time overshot. Starting with the latter, the raster thread is mostly out of our hands when it comes to optimizing it as it is mostly the render engine's responsibility to work with those. Moreover we believe that since the raster overflow mostly happened at the beginning of a change (starting to scroll, changing screen, etc) and not during the whole test the application is still compliant with things like ANR problems which could arrise if many more raster or UI threads were thrown due to the overshot in drawing time. 
+
+Continuing with the latter, we can actually propose a micro-optimization to account for the unnecessary encoding size in the image avatars. The solution for this as seen in the figure below is to use a new private variable _radius which is set to 16.0 and then multiply that by 2 to get the diameter of the full avatar circle which is then multiplied by the pixel ratio of the device. This assures that the image is decoded at the ideal true pixel density of each device and there is no memory overshot derived from an unnecessarily big decoding. Then in the view we use the ResizeImage widget previos to the CachedNetworkImage provider to assure the image is rendered in the optimal size.
+
+<p align="center">
+  
+<img width="897" height="749" alt="Microoptimizaiton" src="https://github.com/user-attachments/assets/e782d39a-6b1e-4427-9a39-34b9a6d72864" />
+
+  <br><em>Figure 13. Git's working tree of the changes in UserAvatar</em>
+</p>
+
+In order to measure if the micro-optimization actually had an effect on render size and decoding optimization the app was ran once again and the redraw bridge and image optimization tool were activated the results are in the figures below, which show that the render drawing didn't change, and, since the images are no longer inverted we can conclude that they weren't flagged by the tool which is good. Finally since this widget is used in other places we can also conclude that any place that uses the UserAvatar widget will benefit from this micro-optimization.
+
 #### 3.2 Friend search debouncer
 
 
