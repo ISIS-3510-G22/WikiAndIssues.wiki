@@ -108,15 +108,18 @@ The results of the performance scenario are:
 <table align="center">
   <tr>
     <td align="center">
-      <img width="250" alt="repaintBeforeScroll" src="https://github.com/user-attach-44d7-b23f-73dbd87d225c" />
+     
+     <img width="250" alt="repaintBeforeScroll" src="https://github.com/user-attachments/assets/385d5f92-68b8-429e-b314-d4e03ce2a9fc"/>
       <br><em>Figure 10. Highlight repaints, before scrolling</em>
     </td>
     <td align="center">
-      <img width="250" alt="repaintAfterScroll" src="https://github.com/user-attachm4aea-8dba-f084d8304001" />
+<img width="250" alt="repaintAfterScroll" src="https://github.com/user-attachments/assets/5661991b-2828-40b0-bda7-3ab501bc1ad8" />
+
       <br><em>Figure 11. Highlight repaints, after scrolling</em>
     </td>
     <td align="center">
-      <img width="250" alt="oversized" src="https://github.com/user-attachments/asse-287970eaabb4" />
+<img width="250" alt="oversized" src="https://github.com/user-attachments/assets/1b80cb6e-6b24-4395-86e2-ce7f5829343e" />
+
       <br><em>Figure 12. Highlight oversized images</em>
     </td>
   </tr>
@@ -125,7 +128,7 @@ The results of the performance scenario are:
 | ------ | -------- |
 | Memory consumption | As we can observe in **Figures 1,2 and 3** the memory consumption of the app during this performance scenario was good. In general the RSS stayed constant throughout the scenario and the heap moved quite little. More over as seen specifically in **Figures 2 and 3** the allocated memory that started at the beginning of the scenario was the same as the one allocated in the end which leads to show that the app is not leaking memory. In that order of ideas we conclude that the scenario passes in terms of memory consumption.| 
 | CPU | In terms of CPU we can observe in **Figure 4** that it is not an odd result. In general the process that takes up a big chunk of CPU power is the _drawFrame function which makes sense since when scrolling the app is constantly rendering. As a second test we filtered the dart and flutter libraries functions and left the chart with only the native libraries in **Figure 5** to make it easier to identify the names of the functions which consumed the most we also took the bottom up table view in **Figure 5.1** to see that the function which consumed the most CPU excuding system functions was the ChangeNotifier which is the ViewModel telling the view that it needs to change, This once again makes sense considering that while changing tabs and screens the ViewModels are telling the views to change their render. We conclude that in this scenario CPU usage is mostly what was expected and there were no identified problems|
-| Performance ||
+| Performance | **Figures 6 through 8** have the performance metrics in terms of UI and Raster drawing. In all steps of the scenario the UI remained below the threshold which is 16.7 ms to draw the frame. However, during each step the raster thread took more of the permitted time to complete and thus that frame was skipped. We can attribute this to |
 | Overdrawing ||
 | Image load ||
 
