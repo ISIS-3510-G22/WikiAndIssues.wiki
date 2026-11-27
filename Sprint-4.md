@@ -123,13 +123,13 @@ Opened from Group detail. Shows outings together, the latest outing data, and a 
 
 ## 6. Business Questions
 
-###Flutter
+### Flutter
 
 | Field | Description |
 |---|---|
 | **Business question** | What combination of group characteristics and spending patterns (group size, number of activities, average cost per activity) most strongly predicts whether a plan is completed rather than left in the planning stage? |
 | **Type** | Type 4 (Benefits from data) |
-| **Owner** | Tomas Sierra |
+| **Owner** | Anais Castro |
 | **Rationale** |  |
 | **Data source** |  |
 | **Where it is shown** | You can see the result in the [flutter analytics LookerStudio board](https://datastudio.google.com/reporting/3b5907d5-73fa-4b0f-ada5-f51c795835b2) |
