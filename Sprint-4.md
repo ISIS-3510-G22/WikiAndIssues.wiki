@@ -315,7 +315,36 @@ Opened from Group detail. Shows outings together, the latest outing data, and a 
  
 #### 4.2 My recap - Tomas
  
- 
+ The My recap view is a way for a user of PlanSync to see their monthly recap of their use of the application. As seen in the picture below the recap consists of things such as: How many plans the user went to, an estimate of what was expended during the month, activites done, among others. We believe this feature aligns with the value proposition of PlanSync as it is a way to show users in a quick and simple manner information that will likely help them decide future plans, activities, budgets, etc.
+
+This feature is quite simple in the sense that it uses the already existing repositories of activities and plans as the input for the data. The recap itself is a function which is executed on a **separate Isolate** from the main one of the app. This was done this way to allow for the recap to take as much time as needed without blocking the application, moreover since a recap for a very active user could be harder on the app than a user with little activity the separate isolate allows for a multithreading strategy that makes the feature seamless for both users alike. In terms of **local storage** we used the already existing SQLite connection to create two new tables which are documented below
+
+```mermaid
+erDiagram
+    recap_months ||--o{ recap_places : "uid, month"
+    activities ||--o{ recap_places : "activityId"
+    recap_months {
+        TEXT uid PK
+        TEXT month PK "YYYY-MM"
+        INTEGER plans
+        INTEGER activities
+        REAL spend
+        TEXT topTags "JSON list, top 3"
+        INTEGER updatedAt "epoch ms"
+    }
+    recap_places {
+        TEXT uid PK
+        TEXT month PK
+        TEXT activityId PK, FK
+        INTEGER times
+    }
+    activities {
+        TEXT id PK "Sprint 3 table, other columns omitted"
+    } 
+
+```
+
+The first table **recap_months** is used to store the information that is shown at the top of the recap view which is mostly plain numbers or a simple string list like the topTags. The second table **recap_places** is used to to store the list of the visited activities and how many times the user went to those activities which is shown in the rest of the recap view. In terms of **caching** we created a new LRU called RecapCache which works similarly to the other LRU's mentioned in Sprint 3 with a map to organize the priority queue. In this case the capacity of the LRU is much smaller as it will save (month, recap) pairs and we believe that within the timeline a 6 month storage in cache of the recap is enough for the user. Finally this view supports EoC in a cache first fallback on network which first checks if there is any information to use in the LRU, then if the Connectivity VM says there is network then it will ask the server for the plans and activities information, other wise it will fallback to the SQLite information which will update when the connection is back with the server's information.
  
  
 ### Kotlin
