@@ -28,11 +28,54 @@ The theme selector's text used to overflow thanks to a checkmark that was used t
 
 ## 3. Performance scenarios and micro-optimizations
 
+The following are performance scenarios measured on the two applications which were used to test the app in terms of memory and gpu performance as well as overdrawing. Each performance scenario uncovered some micro-optimizations we could introduce in our app.
+
 ### Flutter
+
+Flutter's scenarios in all cases were recorded using the Flutter's DevTools in both profile and debug mode to analyse various performance metrics. The specifications of the device used are:
+
+Operating System | Android 11
+-- | --
+Model | SM-A705MN
+Total Memory (RAM) | 5.66 GB
+Total Disk Space | 128 GB (24.75GB used)
+Display Size | 1080x2400 px
+Refresh Rate | 60 Hz
+Renderer | Skia
+
+A small note is the fact that flutter does not render multiple times per frame and thus the regular Android overdrawing tools would not be useful. In exchange we used flutter's redraw rainbow tool which shows changes in render from frame to frame which is still useful for our analysis.
 
 #### 3.1 Plans view scrolling and avatars
 
-The first performance scenario analyzed the view 
+The first performance scenario analyzed the view of My Plans in order to identify any flaws in one of the most important views of the app in terms of the value proposition which is to see the user's plans.
+
+The steps of this scenario are the following:
+
+1. Start in the explore page which is the first page a user sees when entering the app, and move with the navbar to the My Plans page.
+2. Change the selected plans to past to list all of the past plans of the user.
+3. Scroll slowly for about 5 to 8 plans 
+4. Scroll fast until the end of the list 
+
+We used an account which had seeded many different tests plans to allow this scenario to work properly. By scrolling slowly and then fast we wanted to analyze how the app reacted to those variations in terms of rendering.
+
+The results of the performance scenario are:
+
+<img alt="memory_full" src="https://github.com/user-attachments/assets/da8f909b-6784-4ddb-9f04-06f9824a7577" />
+<img alt="memory_start" src="https://github.com/user-attachments/assets/684ea08d-8ab1-404a-85bd-01b744e746a8" />
+
+<img alt="memory_end" src="https://github.com/user-attachments/assets/41690a4d-5de2-41f0-b25e-6dbd0bd96307" />
+<img alt="flamechart" src="https://github.com/user-attachments/assets/3a7f1c6b-cac8-4432-b4cf-49046d8f7a9c" />
+<img alt="flamechart_filtered" src="https://github.com/user-attachments/assets/3d460c32-e164-48db-8650-ef975c8750a6" />
+
+<img alt="explore_to_plans" src="https://github.com/user-attachments/assets/d149df21-03ab-4c53-8bef-cc174c1364e9" />
+<img alt="past" src="https://github.com/user-attachments/assets/5f065eac-09e1-4ba7-97f4-f100787d19fb" />
+<img alt="slow_scroll" src="https://github.com/user-attachments/assets/0d956aad-0be0-440a-b82e-3b0af8257918" />
+<img alt="fast_scroll" src="https://github.com/user-attachments/assets/6eff78a1-a1af-424e-8a1f-9d1fbe04d320" />
+<img  width="1080" height="2400" alt="repaintBeforeScroll" src="https://github.com/user-attachments/assets/ded53661-2691-44d7-b23f-73dbd87d225c" />
+<img  width="1080" height="2400" alt="repaintAfterScroll" src="https://github.com/user-attachments/assets/956ada68-0316-4aea-8dba-f084d8304001" />
+<img width="1080" height="2400" alt="oversized" src="https://github.com/user-attachments/assets/0a25c58c-ae48-4823-99e9-287970eaabb4" />
+
+
 
 #### 3.2 Friend search debouncer
 
