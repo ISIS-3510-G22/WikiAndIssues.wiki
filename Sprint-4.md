@@ -26,6 +26,15 @@ The theme selector's text used to overflow thanks to a checkmark that was used t
 
 ## 2. Value proposition justification
 
+PlanSync's value proposition is to give friend groups one share place to plan outings, coordinate activities, and split expenses, while preserving group history. The implemented features support that proposition in various ways. As for planning and coordinations, users can create and edit plans, invite friends, manage groups, and RSVP. The Explore page and it's map help users find public plans and activities, while friend recommendations and personalized activity recommendations can make it easier to decide who to invite and what to do. Itinerary and expense manage is handled as well. Activities are attached to planes, and the route map lets participants view and reorder stops. Participants can record expenses, choose how to split them, se who owes who, and mark debts as paid. This consolidates logistics and expenses in one singular flow. Users can also revisit past plans, reviews, and expenses. Group outing history and attendance rankings preserve a group's history, while monthly recaps summarize a user's activity and spending. The app also provides reliability and reduced friction through offline storage, caches, and queued writes that help plans and expense actions remain accessible when connectivity is poor. These features support the promise of keeping information together and reducing the need to make plans from separate conversations and apps.
+
+The Explore feed and recommendation features provide a strong foundation for the proposed revenue model: sponsored activity placements. PlanSync can recommend relevant activities and plans, rather than show random promotions, while keeping the ads/sponsors feeling natural within the context of the app.
+
+The Looker Studio results show how users are engaging with PlanSync's planning discovery, and expense features. Outings are most common on Tuesdays and Saturdays, while food, sports, outdoor, and chill activities are the most popular categories. Users primarily split expenses equally, and creating a first plan has a higher onboarding completion rate than adding a friend or connecting a payment method. The reports also show popular locations and patterns in plan activity counts and expected costs. Together, these findings can guide improvements to onboarding and recommendations, and help PlanSync explore relevant local partnerships.
+
+The final implementation delivers the core idea: planning, itineraries, invitations, expense splitting, and group history all centralized in one app. It also expands that initial proposition with recommendations, maps, nearby-friend alterts, recaps, and offline support.
+
+
 ## 3. Performance scenarios and micro-optimizations
 
 The following are performance scenarios measured on the two applications which were used to test the app in terms of memory and gpu performance as well as overdrawing. Each performance scenario uncovered some micro-optimizations we could introduce in our app.
