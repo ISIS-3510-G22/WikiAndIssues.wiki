@@ -146,6 +146,8 @@ The results of the performance scenario are:
     </td>
   </tr>
 </table>
+The analysis of each aspect of the scenario is summarized in the following table.
+ 
 | Aspect | Analysis |
 | ------ | -------- |
 | Memory consumption | As we can observe in **Figures 1,2 and 3** the memory consumption of the app during this performance scenario was good. In general the RSS stayed constant which can be due to the fact that images (which would likely make the RSS grow) are encoded once and remain in memory. Additionally, the heap of the scenario moved quite little due again to the fact that not many additional objects are created during this scenario. More over as seen specifically in **Figures 2 and 3** the allocated memory that started at the beginning of the scenario was the same as the one allocated in the end which implies that in the timeframe of this test, memory wasn't leaked. In that order of ideas we conclude that the scenario passes in terms of memory consumption.| 
@@ -238,8 +240,6 @@ GROUP BY name;
     </td>
   </tr>
 </table>
-
-*Figure 18. AFTER, 4 calls to saveDraft*
  
  
 <table align="center">
@@ -290,9 +290,10 @@ GROUP BY s.name;
  
 The micro-optimization is a debounce. Every time a field changes, the ViewModel cancels the save that was waiting and starts a new one that waits 400 ms. Only when the user stops typing for 400 ms the latest state of the form is written to Room. That is why the AFTER run has 4 writes and not 1, since I paused a few times while typing. If the user leaves Create Plan before the 400 ms pass, the pending write is done right away so the last change is not lost.
  
-[place Figure 23 here]
- 
-*Figure 23. Git diff of the debounce in CreatePlanViewModel*
+<p align="center">
+  <img width="700" alt="Figure23_debounce_diff" src="https://github.com/user-attachments/assets/6f07ff9e-2798-4db2-a8c8-339f667002db" />
+  <br><em>Figure 23. Git diff of the debounce in CreatePlanViewModel</em>
+</p>
  
 With this change the app writes to the database 73% fewer times while typing, which means less disk work, less battery and less wear on the phone's storage, and the main thread spends about a third of the time it spent before. The draft is still saved, the user does not notice any difference and nothing was removed from the feature.
  
@@ -316,9 +317,9 @@ Opened from Group detail. Shows outings together, the latest outing data, and a 
 #### 4.2 My recap - Tomas
  
  The My recap view is a way for a user of PlanSync to see their monthly recap of their use of the application. As seen in the picture below the recap consists of things such as: How many plans the user went to, an estimate of what was expended during the month, activites done, among others. We believe this feature aligns with the value proposition of PlanSync as it is a way to show users in a quick and simple manner information that will likely help them decide future plans, activities, budgets, etc.
-
+ 
 This feature is quite simple in the sense that it uses the already existing repositories of activities and plans as the input for the data. The recap itself is a function which is executed on a **separate Isolate** from the main one of the app. This was done this way to allow for the recap to take as much time as needed without blocking the application, moreover since a recap for a very active user could be harder on the app than a user with little activity the separate isolate allows for a multithreading strategy that makes the feature seamless for both users alike. In terms of **local storage** we used the already existing SQLite connection to create two new tables which are documented below
-
+ 
 ```mermaid
 erDiagram
     recap_months ||--o{ recap_places : "uid, month"
@@ -341,9 +342,9 @@ erDiagram
     activities {
         TEXT id PK "Sprint 3 table, other columns omitted"
     } 
-
+ 
 ```
-
+ 
 The first table **recap_months** is used to store the information that is shown at the top of the recap view which is mostly plain numbers or a simple string list like the topTags. The second table **recap_places** is used to to store the list of the visited activities and how many times the user went to those activities which is shown in the rest of the recap view. In terms of **caching** we created a new LRU called RecapCache which works similarly to the other LRU's mentioned in Sprint 3 with a map to organize the priority queue. In this case the capacity of the LRU is much smaller as it will save (month, recap) pairs and we believe that within the timeline a 6 month storage in cache of the recap is enough for the user. Finally this view supports EoC in a cache first fallback on network which first checks if there is any information to use in the LRU, then if the Connectivity VM says there is network then it will ask the server for the plans and activities information, other wise it will fallback to the SQLite information which will update when the connection is back with the server's information.
  
  
@@ -351,9 +352,10 @@ The first table **recap_months** is used to store the information that is shown 
  
 #### 4.3 My Drafts - Maria
  
-[place Figure 24 here]
- 
-*Figure 24. My Drafts view*
+<p align="center">
+  <img width="300" alt="Figure24_my_drafts" src="https://github.com/user-attachments/assets/4456f09c-9f3b-44a2-a9c9-01543e897e72" />
+  <br><em>Figure 24. My Drafts view</em>
+</p>
  
 My Drafts is opened from the Drafts button at the top of Create Plan. Every plan the user started and left without saving is kept as a draft, and this view lists them with their name, the last time they were edited and the step where the user stopped, for example Named plan, Date selected or Activities added. From here the user can resume a draft, which opens Create Plan with all the fields filled in, or discard it. A draft is deleted automatically when its plan is saved, also when it is saved offline.
  
@@ -459,12 +461,14 @@ The strategies used in this view are
 | **Type** | Type 2 (Direct user experience) |
 | **Owner** | Maria Calle |
 | **Rationale** | Creating a plan is the main action of PlanSync, and if people start a plan and leave halfway the app is losing exactly the users it needs. Knowing the step where most of them stop tells the team which part of the form to simplify first. This question is different from Valentina's Sprint 3 onboarding question. Hers measures which milestones a user never reaches across the whole app, such as adding a first friend. Mine looks inside one single form and finds the exact field where people give up. |
-| **Data source** | Create Plan logs a `create_plan_step` event every time the user reaches a new step, 1 when the plan gets a name, 2 when a date is selected and 3 when activities are added. If the user leaves without saving, a `create_plan_abandoned` event is logged with the last step reached. Plans created offline do not count as abandoned. The events are stored in the `events` collection in Firestore and reach BigQuery through the Firestore export, in the table `plansync-bc8f6.firestore_export.events_raw_latest`. The query `analytics/create_plan_abandonment.sql` counts the abandoned flows per step in the last 90 days. |
-| **Where it is shown** | The step with the most abandoned flows is published to the Firestore document `insights/create_plan_abandonment`, and the My Drafts view reads it through `InsightsRepository` to show the insight card. Offline it is read from `create_plan_abandonment.json`. |
+| **Data source** | Create Plan logs a `create_plan_step` event every time the user reaches a new step, 1 when the plan gets a name, 2 when a date is selected and 3 when activities are added. If the user leaves without saving, a `create_plan_abandoned` event is logged with the last step reached. Plans created offline do not count as abandoned. The events are stored in the `events` collection in Firestore. For this sprint I enabled a new instance of the Stream Firestore to BigQuery extension for that collection, `firestore-bigquery-export-events`, so the events reach BigQuery in the table `plansync-bc8f6.firestore_export.events_raw_latest`. The export was enabled on November 27, so the results include the flows abandoned since that date. The query `analytics/create_plan_abandonment.sql` counts the abandoned flows per step in the last 90 days. |
+| **Where it is shown** | The result of the query is shown in Figure 25. The My Drafts view reads the document `insights/create_plan_abandonment` through `InsightsRepository` to show the insight card, and offline it reads `create_plan_abandonment.json`. Until that document is published by the pipeline the card stays hidden instead of showing an error. |
+| **Results** | As shown in Figure 25, most abandoned flows stop at step 1, right after the user names the plan and before choosing a date, with 5 abandoned flows against 1 for each of the other two steps. This suggests the date is the hardest decision in the form, which supports the most popular day hint we added to Create Plan in Sprint 3 and points to the date picker as the first part of the form to improve. These results come from the flows abandoned since the export was enabled on November 27, so they are still a small sample. |
  
-[place Figure 25 here]
- 
-*Figure 25. Result of the abandonment query in BigQuery*
+<p align="center">
+  <img width="700" alt="Figure25_abandonment_bq" src="https://github.com/user-attachments/assets/a4da91e1-7a34-4cba-a5ff-3f09de041908" />
+  <br><em>Figure 25. Result of the abandonment query in BigQuery</em>
+</p>
  
 > **TO DO Andrea** add your Sprint 4 BQ table here.
  
