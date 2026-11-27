@@ -105,7 +105,7 @@ The results of the performance scenario are:
 </p>
 
 <p align="center">
-  <img width="800" alt="slow_scroll" src="https://github.com/user-attachments/assets3b0af8257918" />
+  <img width="800" alt="slow_scroll" src="https://github.com/user-attachments/assets/f39dee0e-16a8-456c-ac5c-a209109f36e2" />
   <br><em>Figure 8. Frame chart: slow scroll</em>
 </p>
 
