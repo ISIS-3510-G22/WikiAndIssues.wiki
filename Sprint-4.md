@@ -217,6 +217,15 @@ Opened from Group detail. Shows outings together, the latest outing data, and a 
 | **Data source** | This BQ combines plans (plan date, activity ID, and RSVP status) with activities (expected price for each activity). |
 | **Where it is shown** | You can see the result in the [flutter analytics LookerStudio board](https://datastudio.google.com/reporting/3b5907d5-73fa-4b0f-ada5-f51c795835b2) |
 
+| Field | Description |
+|---|---|
+| **Business question** | What type of activity is most used across all plans in PlanSync in a specific week? |
+| **Type** | Type 4 (Benefits from data) |
+| **Owner** | Tomas Sierra |
+| **Rationale** | The question can work as insights that PlanSync could show/sell to other companies which are creating possible activities by telling them what activity tags are 'hot'. For example an escape room companiy could be interested in knowing that during the holidays many people are using activities marked as 'family' or 'christmas' to maybe alter their rooms to make them christmas themed for the family and thus attracting more people to their business. |
+| **Data source** | This BQ combines plans (plan date, activity ID, and date) with activities (tags of each activity) to create a pie chart that shows the distribution of tags for different weeks of the year. |
+| **Where it is shown** | You can see the result in the [flutter analytics LookerStudio board](https://datastudio.google.com/reporting/3b5907d5-73fa-4b0f-ada5-f51c795835b2) |
+
 ## 7. Release of the app
 
 ## 8. Ethics video
