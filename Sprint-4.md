@@ -185,8 +185,8 @@ Opened from Group detail. Shows outings together, the latest outing data, and a 
 | **Business question** | What combination of group characteristics and spending patterns (group size, number of activities, average cost per activity) most strongly predicts whether a plan is completed rather than left in the planning stage? |
 | **Type** | Type 4 (Benefits from data) |
 | **Owner** | Anais Castro |
-| **Rationale** |  |
-| **Data source** |  |
+| **Rationale** | The question identifies which plan traits are associated with plans that go beyond planning. Comparing group size, activity count, and expected cost can help the team spot patterns. For example, whether plans with more people going or fewer activities are more likely to be completed. Those patterns could inform how the team designs planning features or supports groups. |
+| **Data source** | To answer this BQ we used the activity and plans collections. |
 | **Where it is shown** | You can see the result in the [flutter analytics LookerStudio board](https://datastudio.google.com/reporting/3b5907d5-73fa-4b0f-ada5-f51c795835b2) |
 
 ## 7. Release of the app
