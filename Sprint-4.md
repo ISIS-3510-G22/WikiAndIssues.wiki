@@ -170,6 +170,10 @@ In order to measure if the micro-optimization actually had an effect on decoding
 #### 4.1 Our Outings - Anais
 Opened from Group detail. Shows outings together, the latest outing data, and a ranking of group members by attendance. It only includes plans the signed-in user is attending where at least one other group member is also going. MatchOutings runs in an isolate, it filters eligible plans, builds outing records, and counts attendance. History is saved in SQLite with marker to distinguish no saved data from an empty history. A group-keyed LRU cache holds up to 10 histories and is cleared when the user signs out. The repository fetches plans from the server with an 8s timeout, it falls back to local storage if the fetch fails. The view refreshes when connectivity returns and distinguishes loading, offline with no saved history, offline with saved history, and an online empty group.
 
+#### 4.2 My recap - Tomas
+
+
+
 ## 5. List of implemented features
 
 ### Flutter
