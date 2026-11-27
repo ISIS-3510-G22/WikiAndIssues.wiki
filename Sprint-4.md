@@ -60,22 +60,74 @@ We used an account which had seeded many different tests plans to allow this sce
 
 The results of the performance scenario are:
 
-<img alt="memory_full" src="https://github.com/user-attachments/assets/da8f909b-6784-4ddb-9f04-06f9824a7577" />
-<img alt="memory_start" src="https://github.com/user-attachments/assets/684ea08d-8ab1-404a-85bd-01b744e746a8" />
+<p align="center">
+  <img width="800" alt="memory_full" src="https://github.com/user-attachments/assets/da8f909b-6784-4ddb-9f04-06f9824a7577" />
+  <br><em>Figure 1. DevTools memory, whole flow</em>
+</p>
 
-<img alt="memory_end" src="https://github.com/user-attachments/assets/41690a4d-5de2-41f0-b25e-6dbd0bd96307" />
-<img alt="flamechart" src="https://github.com/user-attachments/assets/3a7f1c6b-cac8-4432-b4cf-49046d8f7a9c" />
-<img alt="flamechart_filtered" src="https://github.com/user-attachments/assets/3d460c32-e164-48db-8650-ef975c8750a6" />
+<p align="center">
+  <img width="800" alt="memory_start" src="https://github.com/user-attachments/assets/684ea08d-8ab1-404a-85bd-01b744e746a8" />
+  <br><em>Figure 2. Memory at the start of the flow</em>
+</p>
 
-<img alt="explore_to_plans" src="https://github.com/user-attachments/assets/d149df21-03ab-4c53-8bef-cc174c1364e9" />
-<img alt="past" src="https://github.com/user-attachments/assets/5f065eac-09e1-4ba7-97f4-f100787d19fb" />
-<img alt="slow_scroll" src="https://github.com/user-attachments/assets/0d956aad-0be0-440a-b82e-3b0af8257918" />
-<img alt="fast_scroll" src="https://github.com/user-attachments/assets/6eff78a1-a1af-424e-8a1f-9d1fbe04d320" />
-<img  width="1080" height="2400" alt="repaintBeforeScroll" src="https://github.com/user-attachments/assets/ded53661-2691-44d7-b23f-73dbd87d225c" />
-<img  width="1080" height="2400" alt="repaintAfterScroll" src="https://github.com/user-attachments/assets/956ada68-0316-4aea-8dba-f084d8304001" />
-<img width="1080" height="2400" alt="oversized" src="https://github.com/user-attachments/assets/0a25c58c-ae48-4823-99e9-287970eaabb4" />
+<p align="center">
+  <img width="800" alt="memory_end" src="https://github.com/user-attachments/assets/41690a4d-5de2-41f0-b25e-6dbd0bd96307" />
+  <br><em>Figure 3. Memory at the end of the flow</em>
+</p>
+
+<p align="center">
+  <img width="800" alt="flamechart" src="https://github.com/user-attachments/assets/3a7f1c6b-cac8-4432-b4cf-49046d8f7a9c" />
+  <br><em>Figure 4. CPU flame chart, whole flow</em>
+</p>
+
+<p align="center">
+  <img width="800" alt="flamechart_filtered" src="https://github.com/user-attachments/assets/3d460c32-e164-48db-8650-ef975c8750a6" />
+  <br><em>Figure 5. CPU flame chart, filtered</em>
+</p>
+
+<p align="center">
+  <img width="800" alt="explore_to_plans" src="https://github.com/user-attachments/assets/d149df21-03ab-4c53-8bef-cc174c1364e9" />
+  <br><em>Figure 6. Frame chart: Explore → My Plans</em>
+</p>
+
+<p align="center">
+  <img width="800" alt="past" src="https://github.com/user-attachments/assets/5f065eac-09e1-4ba7-97f4-f100787d19fb" />
+  <br><em>Figure 7. Frame chart: opening Past</em>
+</p>
+
+<p align="center">
+  <img width="800" alt="slow_scroll" src="https://github.com/user-attachments/assets3b0af8257918" />
+  <br><em>Figure 8. Frame chart: slow scroll</em>
 
 
+<p align="center">
+  <img width="800" alt="fast_scroll" src="https://github.com/user-attachments/assets/6eff78a1-a1af-424e-8a1f-9d1fbe04d320" />
+  <br><em>Figure 9. Frame chart: fast scroll</em>
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <img width="250" alt="repaintBeforeScroll" src="https://github.com/user-attach-44d7-b23f-73dbd87d225c" />
+      <br><em>Figure 10. Highlight repaints, before scrolling</em>
+    </td>
+    <td align="center">
+      <img width="250" alt="repaintAfterScroll" src="https://github.com/user-attachm4aea-8dba-f084d8304001" />
+      <br><em>Figure 11. Highlight repaints, after scrolling</em>
+    </td>
+    <td align="center">
+      <img width="250" alt="oversized" src="https://github.com/user-attachments/asse-287970eaabb4" />
+      <br><em>Figure 12. Highlight oversized images</em>
+    </td>
+  </tr>
+</table>
+| Aspect | Analysis |
+| ------ | -------- |
+| Memory consumption | As we can observe in **Figures 1,2 and 3** the memory consumption of the app during this performance scenario was good. In general the RSS stayed constant throughout the scenario and the heap moved quite little. More over as seen specifically in **Figures 2 and 3** the allocated memory that started at the beginning of the scenario was the same as the one allocated in the end which leads to show that the app is not leaking memory. In that order of ideas we conclude that the scenario passes in terms of memory consumption.| 
+| CPU | In terms of CPU we can observe in **Figure 4** that it is not an odd result. In general the process that takes up a big chunk of CPU power is the _drawFrame function which makes sense since when scrolling the app is constantly rendering. As a second test we filtered the dart and flutter libraries functions and left the chart with only the native libraries in **Figure 5** to make it easier to identify the names of the functions which consumed the most we also took the bottom up table view in **Figure 5.1** to see that the function which consumed the most CPU excuding system functions was the ChangeNotifier which is the ViewModel telling the view that it needs to change, This once again makes sense considering that while changing tabs and screens the ViewModels are telling the views to change their render. We conclude that in this scenario CPU usage is mostly what was expected and there were no identified problems|
+| Performance ||
+| Overdrawing ||
+| Image load ||
 
 #### 3.2 Friend search debouncer
 
