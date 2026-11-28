@@ -890,7 +890,19 @@ For multithreading, the view only processes the plans that ended more than 3 day
  
 > **TO DO Andrea** add your Sprint 4 BQ table here.
  
-> **TO DO Valentina** add your Sprint 4 BQ table here.
+| Field | Description |
+|---|---|
+| **Business question** | Has a user gone more than 3 days without paying what he/she owes in a plan? |
+| **Type** | Type 2 |
+| **Owner** | Valentina Rueda |
+| **Rationale** | Splitting expenses is one of the main features of PlanSync, but this only works if people pay each other back. When a debt stays unpaid for too long, the person who paid has to message others and chase them to get their money back, which is exactly the uncomfortable situation that we don't want to happen. If we answer this BQ, the app reminds users of what they owe, and show the people inside the app who still hasn't paid them back. 3 days gives the users time to pay after the outing before this is marked as overdue. |
+| **Data source** | It is calculated on the phone for the signed-in user, so it does not need the analytics pipeline. It uses the date of each plan and the expenses and settlements subcollections of the plan. SplitCalculator, which is a LruCache, calculates what each person owes the other and subtracts the payments, and a debt is overdue when the plan ended more than 3 days ago and there is still a payment that is left. |
+| **Where it is shown** | In the My Debts view, in both tabs of Manage Splits, and as an "Overdue payments" warning on the cards of the Past Plans. |
+
+<p align="center">
+  <img width="300" alt="my_debts" src="https://github.com/user-attachments/assets/2b0b036f-9aad-4bc2-95e0-9b7eea416223" />
+  <br><em> My Debts view, with the total overdue and the debts grouped by plan</em>
+</p>
  
 ## 7. Release of the app
  
