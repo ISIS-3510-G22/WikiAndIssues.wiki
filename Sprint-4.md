@@ -1018,6 +1018,11 @@ For multithreading, the view only processes the plans that ended more than 3 day
 | **Data source** | The answer is calculated on the phone with data the app already has: the invitation date of the user's own invitation, the invitation status (it must still be "invited") and the current time. Only plans in the Pending Invites tab that have not already happened are counted, and the days are whole days. No new field or read was added to Firestore, and it also works offline because the saved copy of the plans keeps the invitation dates. |
 | **Where it is shown** | In every card of the Pending Invites tab of My Plans, as a small coral line under the plan information: "Invited today - no answer yet", "Invited 1 day ago - no answer yet" or "Invited N days ago - no answer yet". The line disappears when the user answers, because the plan leaves the tab. |
 | **Results** | Each pending invite shows the number of days it has been waiting, so the user sees which invites are the oldest and can answer those first. |
+
+<p align="center">
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/edb8a9ca-7bd5-4706-9c2e-0b434483cd56" />
+  <br><em>Pending Invites with the time waiting for an answer</em>
+</p>
  
 | Field | Description |
 |---|---|
