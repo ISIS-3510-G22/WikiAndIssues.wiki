@@ -186,15 +186,33 @@ In order to measure if the micro-optimization actually had an effect on decoding
  
 #### 3.2 Debouncing the Add Friend Search
 
-Before this change, the app called searchUsers as the user typed each character. A single search phrase could trigger several searches. The optimization waits until typing pauses for 300ms, the searches once using the completed phrase. 
+The second performance scenario analyzed the effect of the debouncer added to the user search, in order to verify that the optimization reduces repeated search work while the user types.
 
-Before debouncer was implemented:
-<img width="617" height="73" alt="Screenshot 2026-11-27 at 5 58 05 PM" src="https://github.com/user-attachments/assets/fe5c0f95-3a4b-4873-9f0c-4a2c859b5753" />
+Before the optimization, `_onSearchChanged` called `searchUsers` for each text change. With the debouncer, every keystroke cancels and restarts a 300 ms timer, so the search only runs after the user pauses typing. This should reduce repeated search work.
 
-After debouncer was implemented:
-<img width="760" height="140" alt="Screenshot 2026-11-27 at 5 58 17 PM" src="https://github.com/user-attachments/assets/39aa0fa3-0539-49cf-bf61-93597a59dd96" />
+The steps of this scenario are the following:
 
-I used Flutter DevTools to profile the same Add Friend Search flow before and after the change in the code. The logging was the clearest evidence of the micro-optimizations success, calls appear as the query grows in the before (m, ma, mar, marc, etc). After the implementation of the debouncer, the completed query (marcela) appears after typing stops. This indicates a reduction from 7 calls to 1, which is an 86% decrease in the amount of calls made to searchUsers
+1. Go to "My Crew"
+2. Open the "My Friends" tab
+3. Open "Add Friends"
+4. Search a name (the one used for the tests was Marcela) on the search bar.
+
+We ran the same typing sequence on the version before the debouncer and on the version after it, and recorded each run with the Logger, the CPU Profiler, the Performance view and the Memory and Network views of DevTools. A temporary `debugPrint` was added to `searchUsers` to record each call.
+
+<p align="center">
+  <img width="800" alt="logger_before" src="" />
+  <br><em>Figure 1. Logger, before the debouncer</em>
+</p>
+
+The analysis of each aspect of the scenario is summarized in the following table.
+
+| Aspect | Analysis |
+| ------ | -------- |
+| Search calls (Logger) | The Logger is the most direct evidence, since it shows a message every time `searchUsers` is called. In **Figure XXXX** the log shows the query growing from "m" through "marcela", with "mar" appearing twice, which shows that multiple searches were fired while typing. In **Figure XXXXX** the log only shows "marcela", the final query, which is consistent with the search waiting until typing stops. There are 7 calls before and 1 after, an 86% reduction. The expected result is observed: fewer calls for the same typing sequence. |
+| CPU | T |
+| Performance |  |
+| Memory |  |
+| Network |  |
  
  
 ### Kotlin
