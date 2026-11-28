@@ -278,7 +278,7 @@ The analysis of each aspect of the scenario is summarized in the following table
 
 Overall, the conclusion is that the debouncer reduces repeated searchUsers work while a person types. The Logger is the best evidence of this effect, and the CPU Profiler provides secondary evidence of lower activity during the after capture. On the other hand, the Performance, Memory and Network results show no demonstrated improvement in jank, memory or network reads, so the optimization is mostly credited with reducing the number of search invocations.
 
-#### 3.3 Explore list and plan route - Amelia
+#### 3.3 Explore list and plan route 
  
 This section presents two performance scenarios, each with a micro-optimization measured before and after the change. Both were recorded on the same device described above, but in these captures DevTools reports the Impeller renderer. The conditions were the following:
  
@@ -293,7 +293,7 @@ Each measurement was taken in a single run, so small percentages should be read 
 ##### 3.3.1 Explore: cards built on demand
  
 <p align="center">
-  <img width="300" alt="explore_phone" src="images/explore_phone.png" />
+  <img width=100% alt="image" src="https://github.com/user-attachments/assets/b187d409-d7ba-4da8-9a5f-851ff68096de" />
   <br><em>Figure 31. Explore on the phone, with 45 public activities</em>
 </p>
 The steps of this scenario are the following:
