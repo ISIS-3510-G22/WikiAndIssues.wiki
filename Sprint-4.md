@@ -569,7 +569,52 @@ I also replaced the filter of the recommended activities in Create Plan. It used
  
 #### 3.5 Valentina
  
-> **TO DO Valentina** add your performance scenario and micro-optimization here.
+This performance scenario analyzed the Expense form, which is opened every time a participant of a past plan wants to add or edit an expense of a past plan. The feature of registering expenses is a key in PlanSync's purpose, so we want the form to be ready for users as fast as possible, even when there is a slow connection.
+
+The scenario was recorded with the Android Studio Profiler using the Capture System Activities task, and the traces were analyzed with Perfetto. The device used was a Pixel 10a emulator running Android 17 (API 37) on a MacBook Pro Apple M1 Pro, with the profiling mode set to "Run as debuggable, complete data". To measure the profiling of the Expense form, I wrapped the loading of the form in an ExpenseForm.loadParticipants trace section and every Firestore read inside it in an ExpenseForm.firestoreRead section. Since the loading is suspended while it waits for Firestore, I used Trace.beginAsyncSection / endAsyncSection through a small PerfTrace.traced helper.
+The steps of this scenario are the following:
+
+1. Log in and open a past plan with 4 activities, then go to Expenses (Plan Expenses screen).
+2. Start the Capture System Activities task in the Profiler.
+3. Tap +, wait until the form shows the participants in "Who paid" and go back. Repeat it 5 times.
+4. Wait two seconds, stop the recording, export the trace and open it in Perfetto.
+
+The results of the performance scenario before the micro-optimization are:
+
+
+<p align="center">
+  <img width="800" alt="before_timeline" src="https://github.com/user-attachments/assets/ab5f69f4-535b-4f96-a2b2-4483f4a1e59a" />
+  <br><em>One opening of the form, so the plan is read and then 4 activity reads, 686 ms</em>
+</p>
+<p align="center">
+  <img width="600" alt="before_query" src="https://github.com/user-attachments/assets/ef142a6b-b44f-481f-be86-8e737e181ac9" />
+  <br><em> 25 Firestore reads in 5 openings, 670.24 ms on average</em>
+</p>
+<p align="center">
+  <img width="600" alt="before_frames" src="https://github.com/user-attachments/assets/65cf5071-a95a-451e-9455-21b5d52dc023"  />
+  <br><em> Frames of the recording by jank type</em>
+</p>
+
+The analysis of each aspect of the scenario is summarized below.
+Every opening of the form has 5 Firestore reads, which is 25 for the whole scenario. The form only needs to know who is going to the plan, but it uses PlanRepository.getPlan(), which is built for Plan Detail. That function reads the plan and then every activity of the plan, one read per activity, so the number of reads grows with the number of activities. The activity reads can only start after the plan document arrives, because the plan holds the activity ids. Even though the 4 activity reads run in parallel, the user waits for two network calls before the form is ready, which has a duration of 670.24 ms on average. Almost every frame of the recording is flagged, but this mostly comes from the emulator running in a debuggable mode. The loading already runs off the main thread, so it does not block the interface. Overall, the Expense form did much more work than it needed because it read every activity of the plan and rewrote it in Room only to get the list of participants, and the user had to wait for two calls to the server every time that this happened.
+We implemented a micro-optimization for this, so we added PlanRepository.getGoingIds(), which gets only the plan document and returns the ids of the invitations with RSVP "going". The form now uses it instead of getPlan(). Now, if the read fails, the form falls back to getPlan(), which finds the plan from Room database, so the eventual connectivity of the form is not affected.
+
+
+<p align="center">
+  <img width="800" alt="after_timeline" src="https://github.com/user-attachments/assets/6e7763e1-d557-473a-b355-2e537393ab5b" />
+  <br><em>. One opening of the form after the micro-optimization, there is only a single plan read, 265 ms</em>
+</p>
+<p align="center">
+  <img width="600" alt="after_query" src="https://github.com/user-attachments/assets/026142a8-d526-42df-84e8-7362cab25a04"/>
+  <br><em> 5 Firestore reads in 5 openings after the fix, 272.44 ms on average</em>
+</p>
+<p align="center">
+  <img width="600" alt="after_frames" src="https://github.com/user-attachments/assets/63984824-a094-4b84-a16c-eb966ef01294" />
+  <br><em> Frames of the recording by jank type after the micro-optimization</em>
+</p>
+
+If we compare the 5 openings of the Expense form before and after the micro-optimization, we can see that the number of Firestore reads dropped from 25 to 5, the average time to load the participants dropped from 670.24 ms to 272.44 ms, and the total time waiting for Firestore dropped from 7863.71 ms to 1359.83 ms. Each opening of the participants in the form, now only has to make a single call to the server instead of two. The frames are very similar to the ones before the fix with a small difference, but this can be attributed to normal emulator variation from the different runs. The Expense form now stops rewriting the plan in Room every time it is opened, and, with this micro-optimization, opening the expense form makes fewer Firestore reads, which also means fewer billed reads and less mobile data for the user, and the form is ready in less than half the time. 
+
  
 ## 4. New views
  
