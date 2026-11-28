@@ -683,9 +683,34 @@ The strategies used in this view are
  
 > **TO DO Andrea** add your new view here.
  
-#### 4.5 Valentina
+#### 4.5 My Debts - Valentina
  
-> **TO DO Valentina** add your new view here.
+My Debts is a way for a user to see in a single screen every debt they have not paid more than 3 days after a plan has ended. The view shows a card at the top with the total the user owes, and a list with each overdue debt that has the plan, the person they owe, the amount and how many days it is overdue. Each debt also has a "Mark as paid" button, which the user can tap to make it easier for them to mark this as paid and the debt disappears. The view is opened from the My Debts button in Profile. This new screen fits with our value proposition because splitting expenses only works if people actually pay each other back, and this new screen reminds the user of what they still owe without having to open each plan individually. 
+
+
+<p align="center">
+  <img width="300" alt="my_debts" src="https://github.com/user-attachments/assets/fe396871-cdc3-4fbe-8d10-96e55fb81890" />
+  <br><em>My Debts view</em>
+</p>
+
+I also built the rest of the “My Expenses” feature, so, from a past plan, the user can open “Expenses” to see every expense and who paid it, and create, edit or delete an expense from the plan. I also added two tabs to Manage Splits: "What I owe" and "Owed to you", which shows how much each person still owes the user. Both tabs show the overdue warning when a user has not paid and the plan has ended for more than three days. The debts are calculated in the SplitCalculator, so Manage Splits, My Debts and the overdue warning in the Past tab of My Plans calculate the debts the same way.
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <img width="300" alt="plan_expenses" src="https://github.com/user-attachments/assets/3591f60f-68c0-4405-bd8a-24eb5c4139fb" />
+      <br><em> Plan Expenses view</em>
+    </td>
+    <td align="center">
+      <img width="300" alt="manage_splits" src="https://github.com/user-attachments/assets/653be2ad-ea6c-4699-9198-d4a53e2f167d" />
+      <br><em>Manage Splits view, "What I owe" tab with the overdue warning</em>
+    </td>
+  </tr>
+</table>
+
+For multithreading, the view only processes the plans that ended more than 3 days ago. The expenses and payments of those plans are loaded at the same time with one async per plan using Dispatchers.IO. The debts are calculated on Dispatchers.Default, and the screen is then updated on Dispatchers.Main. This way the calculation never blocks the user interface. For local storage, the expenses and payments of each plan are saved in two JSON files per user and per plan. Therefore, when there is no connection, the list of plans comes from the saved copy of My Plans.We also created the SplitMemoryCache, which keeps the expenses and payments of up to 30 plans in two LruCache. This way, if a user jumps between Plan Expenses, Manage Splits and My Debts does not have to call Firestore every time. Every change the user makes clears the cache of that plan so they always see their own changes. This view also has eventual connectivity, so, when there is a connection, the data is read first from the cache, then from the server, and then from the local files. Without a connection, the saved data is shown, the server is not called, and there is a banner that tells the user they’re offline. If the user marks a debt as paid offline, the payment is saved in the offline queue, and the payment is sent when the connection comes back.
+
+
  
 ## 5. List of implemented features
 
@@ -737,8 +762,24 @@ The strategies used in this view are
 | My Drafts | Lists the plans the user left unfinished, with the step where they stopped, and lets them resume or discard each one. | Maria | New view | Drafts and insight are loaded in parallel on `Dispatchers.IO`, mapped on `Dispatchers.Default` and shown on `Dispatchers.Main` | `drafts` table in Room, separated by user | N/A | Sprint 4 |
 | Create plan abandonment insight | Shows in My Drafts the step of Create Plan where most users abandon the flow. | Maria | Feature that responds to a BQ type 2 | Read on `Dispatchers.IO` with an 8 second timeout | The last insight is saved in `create_plan_abandonment.json` | `LruCache` with a time to live of 1 hour | Sprint 4 |
 | Debounced draft saving | Saves the Create Plan draft once the user stops typing for 400 ms instead of on every keystroke. | Maria | Micro-optimization | The pending save is a coroutine `Job` that is cancelled and restarted on every change | Room | N/A | Sprint 4 |
-| **TO DO Andrea** | Add your rows here, including the ones from Sprints 2 and 3 with the Sprint column filled in. | Andrea | | | | | |
-| **TO DO Valentina** | Add your rows here, including the ones from Sprints 2 and 3 with the Sprint column filled in. | Valentina | | | | | |
+| Sign up | This feature allows the user to create a PlanSync account and stores their profile in Firestore.  | Valentina | Authentication feature | N/A | N/A | N/A | Sprint 2 |
+| Explore page | This feature lets the user discover the public plans of PlanSync and users can search plans by name and filter them by category, price and plan type. | Valentina | Simple feature | The view model reloads the plans from the server when the connection comes back | The plans are stored in the explore_plans.json file on the user's phone for offline use. | N/A | Sprint 2 |
+| My Activities | This feature allows the user to see the activities in four tabs: All, For You, Liked and Created.  | Valentina | Simple feature | The activities and recommendations are loaded in parallel with async on Dispatchers.IO, and the tabs are filtered on Dispatchers.Default | The activities are stored in the Room database, and the last update time and recommendations are saved in DataStore | The activities are kept in an LRU cache in memory, and the photos are cached by Coil | Sprint 2 |
+| Activity Detail | This feature shows the detail of an activity with options to like, edit, share, delete or add it to a plan. | Valentina | Simple feature | The actions done offline are saved in a queue and sent in order when the connection comes back | The activity is read from the Room database, and the offline actions are saved in the queue file | The activity is read from the LRU cache first, and the photo is cached by Coil | Sprint 2 |
+| Add to Plan | This feature allows the user to add an activity to one of their plans from Activity Detail.  | Valentina | Simple feature | The additions to a plan that are done offline are saved in the queue and sent when the connection comes back. | The plans are read from the saved copy of My Plans, and the additions are saved in the queue file | N/A | Sprint 2 |
+| Activities CRUD | This feature allows the user to create, edit and delete activities. The creator of an activity is the only one who can delete it. It works offline. | Valentina | Simple feature | The address searches that are no longer needed are cancelled, and the activities that are created, edited or deleted offline are saved in the queue | The activities are stored in the Room database, and the offline changes are saved in the queue  | The address suggestions from the Google Places API are kept in an ArrayMap, and the activities in a LRU cache | Sprint 2 |
+| Share activity | This feature allows the user to share an activity with its photo through other apps of the phone, such as text messages | Valentina | Simple feature | The photo is downloaded on Dispatchers.IO and the share sheet is opened on Dispatchers.Main | The photo is saved in a temporary file to be shared | N/A | Sprint 3 |
+| Recommend an activity for a plan based on liked activities | This feature recommends activities to the user when they create a plan, based on the past activities they have liked. | Valentina | Smart feature | N/A | N/A | N/A | Sprint 2 |
+| Recommend activities based on how close they are | This feature sorts and shows the closest activities first on My Activities and how far they are from the user, if the user gives the app permission to share their location. | Valentina | Context aware feature | The distances are calculated on Dispatchers.Default | N/A | N/A | Sprint 2 |
+| Places API | This feature uses the Google Places API to suggest nearby places when the user types an address, and it can autofill the activity's name and address. | Valentina | External API feature | The address searches that are no longer needed are cancelled | N/A | The recent address suggestions are kept in an ArrayMap | Sprint 2 |
+| Most liked activity types | This feature uses the analytics pipeline to recommend public activities with tags that match the ones the user has liked. | Valentina | Feature that responds to a BQ type 2 | The recommendations are loaded in parallel on Dispatchers.IO | The recommended ids are saved in DataStore | N/A | Sprint 2 |
+| Profile page | This feature allows the user to see their profile and open Edit Profile and My Debts. It works offline. | Valentina | Simple feature | The view model reloads the profile when the connection comes back | The profile is stored in a JSON file on the user's phone.| The profile photo is cached by Coil | Sprint 2 |
+| Edit Profile | This feature allows the user to change their name, phone number and profile picture. They can use the camera or their phone’s photo gallery to change their profile picture.  | Valentina | Feature that uses a sensor | The changes done offline are saved in the queue, and an online save that takes more than 8 seconds is also queued so the button never stays waiting | The profile is stored in the profile file and the changes in the queue  | The profile photo is cached by Coil | Sprint 2 |
+| Add Payment Method | This feature allows the user to add a reimbursement method to their profile.  | Valentina | Simple feature | The payment methods that are added offline are saved in the queue and sent to the server when the connection comes back | The new methods are saved in the queue file | N/A | Sprint 2 |
+| Plan expenses CRUD | This feature lets the participants of a past plan see its expenses and who paid each one, and create, edit and delete expenses with a name, a value and who paid. | Valentina | Simple feature | The changes done offline are saved in the queue, and an expense created and deleted offline is never sent to the server | The expenses of each plan are stored in a JSON file | The expenses are also kept in an LRU cache with a time to live of 2 minutes | Sprint 4 |
+| Manage Splits tabs | This feature adds two tabs to the Manage Splits view: What I owe, where the user marks their debts as paid, and Owed to you, which shows how much each person still owes the user. Both tabs show an overdue warning when the payment is overdue more than 3 days. | Valentina | Feature that responds to a BQ type 2 | The expenses and payments are loaded at the same time with async, and the payments done offline are saved in the queue | The expenses and payments are stored in  JSON files | The expenses and payments are kept in SplitMemoryCache that is an LRU Cache | Sprint 4 |
+| My Debts | This feature shows the user every debt they have not paid more than 3 days after a plan ended, with the total they owe and a button to mark each debt as paid. | Valentina | Feature that responds to a BQ type 2 | The plans are processed in parallel with one async per plan on Dispatchers.IO, and the debts are calculated on Dispatchers.Default | The expenses and payments are read from  JSON files and the plans from the saved copy of My Plans | The expenses and payments are kept in SplitMemoryCache that is an LRU Cache, and the names come from the users LRU cache | Sprint 4 |
+
  
 ## 6. Business Questions
  
