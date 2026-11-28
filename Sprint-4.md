@@ -1009,7 +1009,15 @@ For multithreading, the view only processes the plans that ended more than 3 day
   <br><em>Figure 25. Result of the abandonment query in BigQuery</em>
 </p>
  
-> **TO DO Andrea** add your Sprint 4 BQ table here.
+| Field | Description |
+|---|---|
+| **Business question** | How long has the user been invited to a plan without giving an RSVP? |
+| **Type** | Type 2 (Direct user experience) |
+| **Owner** | Andrea Davila |
+| **Rationale** | PlanSync is meant to make planning with friends simpler, and one unanswered invite can hold back the whole group. Showing each user how long a plan has been waiting for their answer is a direct way to remind them to respond, so the organizer can confirm the plan sooner and the user does not forget the invite among other messages. |
+| **Data source** | The answer is calculated on the phone with data the app already has: the invitation date of the user's own invitation, the invitation status (it must still be "invited") and the current time. Only plans in the Pending Invites tab that have not already happened are counted, and the days are whole days. No new field or read was added to Firestore, and it also works offline because the saved copy of the plans keeps the invitation dates. |
+| **Where it is shown** | In every card of the Pending Invites tab of My Plans, as a small coral line under the plan information: "Invited today - no answer yet", "Invited 1 day ago - no answer yet" or "Invited N days ago - no answer yet". The line disappears when the user answers, because the plan leaves the tab. |
+| **Results** | Each pending invite shows the number of days it has been waiting, so the user sees which invites are the oldest and can answer those first. |
  
 | Field | Description |
 |---|---|
