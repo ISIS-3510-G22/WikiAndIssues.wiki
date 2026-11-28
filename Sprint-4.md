@@ -798,7 +798,7 @@ The strategies used in this view are
  
 The Kotlin app was shared with the TAs through Firebase App Distribution under the release name `isis3510-22-kotlin-Sprint4`, with a description that includes useful locations and a trial user. A new user can also be created from the Sign up screen.
  
-> **TO DO** add the Flutter release details and confirm the Kotlin release once it is sent.
+The Flutter app was shared with the TAs through Firebase App Distribution and was released as version `0.2.0 (2)` on November 27, 2026, with the release notes `isis3510-22-flutter-Sprint4`. A new user can also be created from the Sign up screen.
  
 ## 8. Ethics video
  
@@ -806,14 +806,5 @@ The Kotlin app was shared with the TAs through Firebase App Distribution under t
  
 ## 9. Collaboration
  
-The contributions to the subteams can be found in the group's [project](https://github.com/orgs/ISIS-3510-G22/projects/1) and in the pull requests for [Flutter](https://github.com/ISIS-3510-G22/Flutter/pulls) and [Kotlin](https://github.com/ISIS-3510-G22/Kotlin/pulls). All Sprint 4 issues and pull requests are linked to the milestone v0.7 — Sprint 4.
- 
-- Maria Calle's contributions
-  - Implemented the My Drafts view, the Room drafts table and the abandonment insight in the Kotlin app, [PR #188](https://github.com/ISIS-3510-G22/Kotlin/pull/188)
-  - Added the trace sections for profiling in the Kotlin app, [PR #189](https://github.com/ISIS-3510-G22/Kotlin/pull/189)
-  - Fixed draft resuming, drafts per user, navigation and the participants field in the Kotlin app, [PR #208](https://github.com/ISIS-3510-G22/Kotlin/pull/208)
-  - Fixed abandonment logging for offline plans and implemented the debounce micro-optimization in the Kotlin app, [PR #210](https://github.com/ISIS-3510-G22/Kotlin/pull/210)
-  - Saved the pending draft when leaving Create Plan in the Kotlin app, [PR #212](https://github.com/ISIS-3510-G22/Kotlin/pull/212)
-  - Wrote the create plan abandonment BQ query, profiled the micro-optimization and wrote the Kotlin sections of this wiki
-- **TO DO** each member adds their own contributions here
- 
+
+The contributions to the subteams can be found in the group's [project](https://github.com/orgs/ISIS-3510-G22/projects/1) which records every pull request and issue that was tackled by the team. The contributions in both subteams can be seen in their pull requests for [Flutter](https://github.com/ISIS-3510-G22/Flutter/pulls) and [Kotlin](https://github.com/ISIS-3510-G22/Kotlin/pulls).
