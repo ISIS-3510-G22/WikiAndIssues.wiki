@@ -628,15 +628,15 @@ The view also handles the following states: loading, offline without saved data,
 <table align="center">
   <tr>
     <td align="center">
-      <img width="1080" height="2400" alt="balances_list" src="https://github.com/user-attachments/assets/77f0e697-f660-48c5-8407-fc82589153be" />
+      <img width=100% alt="balances_list" src="https://github.com/user-attachments/assets/77f0e697-f660-48c5-8407-fc82589153be" />
       <br><em>Figure 49. Balances list</em>
     </td>
     <td align="center">
-      <img width="1080" height="2400" alt="balances_filter" src="https://github.com/user-attachments/assets/99bcb224-da16-4319-b813-21250556a162" />
+      <img width=100% alt="balances_filter" src="https://github.com/user-attachments/assets/99bcb224-da16-4319-b813-21250556a162" />
       <br><em>Figure 50. Balances filtered by "You owe"</em>
     </td>
     <td align="center">
-      <img width="1080" height="2400" alt="balances_friend_detail" src="https://github.com/user-attachments/assets/99894d27-0270-4caf-9505-9e5779853326" />
+      <img width=100% alt="balances_friend_detail" src="https://github.com/user-attachments/assets/99894d27-0270-4caf-9505-9e5779853326" />
       <br><em>Figure 51. Friend detail</em>
     </td>
   </tr>
@@ -644,11 +644,11 @@ The view also handles the following states: loading, offline without saved data,
 <table align="center">
   <tr>
     <td align="center">
-      <img width="1080" height="2400" alt="balances_offline" src="https://github.com/user-attachments/assets/27e47ffb-8bf0-423f-82ed-150e50d61778" />
+      <img width=100% alt="balances_offline" src="https://github.com/user-attachments/assets/27e47ffb-8bf0-423f-82ed-150e50d61778" />
       <br><em>Figure 52. Balances offline</em>
     </td>
     <td align="center">
-      <img width="1080" height="2400" alt="balances_paying" src="https://github.com/user-attachments/assets/ceefe58c-101e-437d-8a4b-60dcb16ff1ea" />
+      <img width=100% alt="balances_paying" src="https://github.com/user-attachments/assets/ceefe58c-101e-437d-8a4b-60dcb16ff1ea" />
       <br><em>Figure 53. Paying a friend from balances</em>
     </td>
   </tr>
