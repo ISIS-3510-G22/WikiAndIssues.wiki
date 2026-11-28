@@ -278,6 +278,169 @@ The analysis of each aspect of the scenario is summarized in the following table
 
 Overall, the conclusion is that the debouncer reduces repeated searchUsers work while a person types. The Logger is the best evidence of this effect, and the CPU Profiler provides secondary evidence of lower activity during the after capture. On the other hand, the Performance, Memory and Network results show no demonstrated improvement in jank, memory or network reads, so the optimization is mostly credited with reducing the number of search invocations.
 
+#### 3.3 Explore list and plan route - Amelia
+ 
+This section presents two performance scenarios, each with a micro-optimization measured before and after the change. Both were recorded on the same device described above, but in these captures DevTools reports the Impeller renderer. The conditions were the following:
+ 
+| Item | Value |
+|---|---|
+| Mode | Profile mode, Flutter DevTools 2.61.0, "Track widget builds" enabled |
+| Data | 45 public activities in Explore, and one of my own plans with 2 to 3 stops with a location for the route |
+| Tools | Performance (frame chart, Frame Analysis and Timeline Events), CPU Profiler (Call Tree and Flame Chart) and Memory (Diff Snapshots) |
+ 
+Each measurement was taken in a single run, so small percentages should be read as a trend and not as an exact result.
+ 
+##### 3.3.1 Explore: cards built on demand
+ 
+<p align="center">
+  <img width="300" alt="explore_phone" src="images/explore_phone.png" />
+  <br><em>Figure 31. Explore on the phone, with 45 public activities</em>
+</p>
+The steps of this scenario are the following:
+ 
+1. Start in My Plans and open Explore with the navbar.
+2. Select the "30 days" filter.
+3. Select the "$" price filter.
+4. Press "Clear filters".
+5. Type "bar" in the search bar.
+6. Scroll down to the end of the list and back up.
+When analyzing the code before the change, I found that all the cards of the page were inside a `ListView(children: [...])` built with two `for` loops. This means that every time Explore opened or a filter changed, the app created every plan and activity card, including the ones far outside the screen.
+ 
+<p align="center">
+  <img width="800" alt="psm_before_perf_open" src="images/psm_before_perf_open.png" />
+  <br><em>Figure 32. Before, opening Explore (frame 131, Build 12.4 ms)</em>
+</p>
+<p align="center">
+  <img width="800" alt="psm_before_perf_filters" src="images/psm_before_perf_filters.png" />
+  <br><em>Figure 33. Before, applying filters (frame 463, Build 14.5 ms)</em>
+</p>
+<p align="center">
+  <img width="800" alt="psm_before_cpu_flame" src="images/psm_before_cpu_flame.png" />
+  <br><em>Figure 34. Before, CPU Flame Chart of the whole flow (718.2 ms)</em>
+</p>
+<p align="center">
+  <img width="800" alt="psm_before_cpu_calltree" src="images/psm_before_cpu_calltree.png" />
+  <br><em>Figure 35. Before, CPU Call Tree (_drawFrame 427.45 ms)</em>
+</p>
+<p align="center">
+  <img width="800" alt="psm_before_memory_cards" src="images/psm_before_memory_cards.png" />
+  <br><em>Figure 36. Before, Memory with 46 live ActivityCard instances</em>
+</p>
+The micro-optimization replaces the `ListView` with a `CustomScrollView` and a `SliverList.builder`, so each card is built only when it is about to appear on screen. This follows the first recommendation of the Performance bugs class: avoid creating unnecessary objects.
+ 
+<table align="center">
+  <tr>
+    <td align="center">
+      <img width="450" alt="psm_code_explore_1" src="images/psm_code_explore_1.png" />
+      <br><em>Figure 37. Git diff of the Explore page (part 1)</em>
+    </td>
+    <td align="center">
+      <img width="450" alt="psm_code_explore_2" src="images/psm_code_explore_2.png" />
+      <br><em>Figure 37. Git diff of the Explore page (part 2)</em>
+    </td>
+  </tr>
+</table>
+<p align="center">
+  <img width="800" alt="psm_after_perf_open" src="images/psm_after_perf_open.png" />
+  <br><em>Figure 38. After, opening Explore (frame 213, Build 13.7 ms)</em>
+</p>
+<p align="center">
+  <img width="800" alt="psm_after_memory_cards" src="images/psm_after_memory_cards.png" />
+  <br><em>Figure 39. After, Memory with 7 live ActivityCard instances</em>
+</p>
+| Metric | Before | After |
+|---|---|---|
+| Live ActivityCard instances (Explore just opened, after GC) | 46 | **7 (−85%)** |
+| Instances retained by mounted elements | 41 | 0 |
+| Reachable heap | 20.6 MB | 20.4 MB |
+| Build time of the opening frame | 12.4 ms | 13.7 ms |
+| Heaviest UI frame while filtering | 18.2 ms | 18.7 ms |
+ 
+| Aspect | Analysis |
+| ------ | -------- |
+| Memory | As seen in **Figures 36 and 39**, the number of live `ActivityCard` instances went from 46 to 7, and the instances retained by mounted elements went from 41 to 0. The cards outside the screen are no longer kept in memory. The reachable heap barely changed (20.6 MB to 20.4 MB), since each card is a light object. |
+| Performance | As seen in **Figures 32, 33 and 38**, the frame times did not improve. The opening frame went from 12.4 ms to 13.7 ms and the heaviest frame while filtering went from 18.2 ms to 18.7 ms, which is within the variation of a single run. |
+| CPU | The CPU Profiler (**Figures 34 and 35**) explains why the frame times did not change: most of the cost was in the layout of the text (`flushLayout`, about 45 ms), while building the cards (`ActivityCard.build`) took about 1 ms. Building fewer cards therefore has little effect on the frame time. |
+ 
+In conclusion, the micro-optimization strongly reduces the number of live widgets, but it does not reduce the time per frame, because the cost of the page is in the text layout and not in building the cards. This also tells us that the next improvement for Explore should target the layout of the cards' text.
+ 
+##### 3.3.2 Plan route: the map only rebuilds and repaints when its data changes
+ 
+The steps of this scenario are the following:
+ 
+1. Open the detail of a plan and then its Route.
+2. Change the travel mode to B, then to A, and then to B again, waiting 2 seconds between each change.
+3. Go back to the plan detail.
+The route cache was warmed up before recording, so the requests to Geoapify did not affect the measurement. When analyzing the code before the change, I found the following:
+ 
+- The view used `context.watch` at the root, so every `notifyListeners` of the ViewModel (first `isLoading = true` and then the new route) rebuilt the whole `FlutterMap`, including the tiles, the polyline and the markers.
+- Each mode change produced a cascade of 4 to 5 frames.
+- `stopPoints` created a new list on every call.
+- The panels with shadows were repainted together with the map.
+<p align="center">
+  <img width="800" alt="psm_before_route_perf_open" src="images/psm_before_route_perf_open.png" />
+  <br><em>Figure 40. Before, opening the route (frame 667, Build 20.1 ms)</em>
+</p>
+<p align="center">
+  <img width="800" alt="psm_before_route_perf_switch" src="images/psm_before_route_perf_switch.png" />
+  <br><em>Figure 41. Before, changing the travel mode (frame 776, Build 6.6 ms)</em>
+</p>
+<p align="center">
+  <img width="800" alt="psm_before_route_cpu_flame" src="images/psm_before_route_cpu_flame.png" />
+  <br><em>Figure 42. Before, CPU Flame Chart (338.0 ms)</em>
+</p>
+<p align="center">
+  <img width="800" alt="psm_before_route_cpu_calltree" src="images/psm_before_route_cpu_calltree.png" />
+  <br><em>Figure 43. Before, CPU Call Tree (_drawFrame 157.93 ms)</em>
+</p>
+The micro-optimization has four parts, all based on the first recommendation of the Performance bugs class and on the "fewer rebuilds" practice for Flutter:
+ 
+- `context.select` is used for each part of the view, so the map only listens to the route line, the stops and the map style.
+- `stopPoints` and `stopsVersion` are cached in the ViewModel, so the list is only created again when the stops change.
+- A `RepaintBoundary` separates the map from the panels.
+- The initial camera fit is calculated only once.
+<!-- TODO Amelia: upload the captures of the route code (select, stopsVersion, RepaintBoundary) and replace the src -->
+<p align="center">
+  <img width="700" alt="psm_code_route" src="images/psm_code_route.png" />
+  <br><em>Figure 44. Git diff of the changes in the plan route</em>
+</p>
+<p align="center">
+  <img width="800" alt="psm_after_route_perf_open" src="images/psm_after_route_perf_open.png" />
+  <br><em>Figure 45. After, opening the route (frame 342, Build 16.8 ms)</em>
+</p>
+<p align="center">
+  <img width="800" alt="psm_after_route_perf_switch" src="images/psm_after_route_perf_switch.png" />
+  <br><em>Figure 46. After, changing the travel mode (frame 370, Build 4.7 ms)</em>
+</p>
+<p align="center">
+  <img width="800" alt="psm_after_route_cpu_flame" src="images/psm_after_route_cpu_flame.png" />
+  <br><em>Figure 47. After, CPU Flame Chart (308.7 ms)</em>
+</p>
+<p align="center">
+  <img width="800" alt="psm_after_route_cpu_calltree" src="images/psm_after_route_cpu_calltree.png" />
+  <br><em>Figure 48. After, CPU Call Tree (_drawFrame 131.04 ms)</em>
+</p>
+| Metric | Before | After | Change |
+|---|---|---|---|
+| Maximum UI time per mode change (average of 3) | 9.8 ms | 5.9 ms | −40% |
+| Heavy frames per mode change | 4–5 (~24 ms) | 2–3 (~14 ms) | −42% |
+| Mode change frame (776 → 370) | Build 6.6 · Raster 6.2 ms | Build 4.7 · Raster 4.4 ms | Build −29% |
+| Opening frame (667 → 342) | Build 20.1 ms | Build 16.8 ms | −16% |
+| Active CPU (Duration) | 338.0 ms | 308.7 ms | −9% |
+| `_drawFrame` | 159.4 ms | 131.0 ms | −18% |
+| `Element.rebuild` | 46.5 ms | 36.8 ms | −21% |
+| `flushPaint` | 66.8 ms | 49.8 ms | −25% |
+| `RenderPhysicalModel.paint` (panels with shadows) | 54.6 ms | 6.9 ms | −87% |
+ 
+| Aspect | Analysis |
+| ------ | -------- |
+| Performance | As seen in **Figures 41 and 46**, each mode change now produces 2 to 3 heavy frames instead of 4 to 5, and the maximum UI time per change went from 9.8 ms to 5.9 ms. With `context.select`, the map no longer rebuilds when only the loading state changes. The opening frame also went from 20.1 ms to 16.8 ms of build time (**Figures 40 and 45**). |
+| CPU | In the Call Trees (**Figures 43 and 48**), `_drawFrame` went from 159.4 ms to 131.0 ms, `Element.rebuild` from 46.5 ms to 36.8 ms and `flushPaint` from 66.8 ms to 49.8 ms. The largest change was in `RenderPhysicalModel.paint`, which paints the panels with shadows, going from 54.6 ms to 6.9 ms. This shows that the `RepaintBoundary` stopped the panels from repainting together with the map. |
+| Map tiles | The `TileLayer` cost stayed about the same (around 7 ms). This is expected, since the map does have to update when the new route arrives. |
+ 
+In conclusion, the micro-optimization produces fewer and lighter frames on each mode change, and the panels are no longer repainted with the map. During the analysis, DevTools also showed the warning "Intrinsic passes were performed 4 times" when opening the route. It was not addressed in this sprint and remains as a future improvement.
+ 
+
  
 ### Kotlin
  
