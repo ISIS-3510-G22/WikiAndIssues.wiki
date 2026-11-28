@@ -563,9 +563,93 @@ With this change the app writes to the database 73% fewer times while typing, wh
  
 I also replaced the filter of the recommended activities in Create Plan. It used to check every selected activity for every recommended one, and now it builds a set with the selected ids once and checks each recommendation against it, so the work grows linearly instead of with the product of both lists. I did not include it as a measured result because the test account had no recommended activities, so the list was empty and the profiler had nothing to show.
  
-#### 3.4 Andrea
+#### 3.4 Date formatting in My Plans - Andrea
  
-> **TO DO Andrea** add your performance scenario and micro-optimization here.
+Every plan card in My Plans built its date text with a new SimpleDateFormat. planDateText created one for the text under the plan name and rainChanceFor created another to look up the rain forecast of the plan's day. Both run while the cards are composed, so a new formatter was created for every card and again every time a card was recomposed, for example when the user scrolled or changed tab. The pattern and the locale never change, so those objects were created only to be thrown away.
+ 
+The scenario was recorded with the Android Studio Profiler (Track Memory Consumption, Java/Kotlin Allocations) on a Pixel 10 emulator with Android 16 (API 36), using a debuggable build, the same account and the same plans (2 in Upcoming and 6 in Past). The metric is the number of allocations of java.text.SimpleDateFormat. To make the runs comparable, the interaction was automated with an adb script: 5 rounds of tapping Past, scrolling the list up 3 times and down 3 times, and tapping Upcoming (40 touches). It was run three times before and three times after the change.
+ 
+Before the change, the script created between 43 and 56 formatters, with a median of 53. The count changes a little between runs because it depends on how many recompositions happen while the list moves.
+ 
+<table align="center">
+  <tr>
+    <td align="center">
+<img width="400" alt="medicion-A-1-script" src="https://github.com/user-attachments/assets/f298e1c1-9384-404f-a321-873bedb76090" />
+      <br><em>Figure 24. Before, run 1: 56 allocations</em>
+    </td>
+    <td align="center">
+<img width="400" alt="medicion-A-2-script" src="https://github.com/user-attachments/assets/a8c4d82a-2b9a-414b-ba7b-36dd11fe3f1e" />
+      <br><em>Figure 25. Before, run 2: 43 allocations</em>
+    </td>
+    <td align="center">
+<img width="400" alt="medicion-A-3-script" src="https://github.com/user-attachments/assets/1097a923-685a-422d-bcbf-c6661d1b4fc1" />
+      <br><em>Figure 26. Before, run 3: 53 allocations</em>
+    </td>
+  </tr>
+</table>
+
+```kotlin
+private fun planDateText(plan: Plan): String {
+    val dateTime = plan.dateTime ?: return plan.date
+    val pattern = if (plan.status == PlanStatus.PAST) "MMM d · h:mm a" else "MMM d"
+    return SimpleDateFormat(pattern, Locale.US).format(dateTime)
+}
+ 
+private fun rainChanceFor(plan: Plan, forecast: Map<String, Int>): Int? {
+    if (plan.status != PlanStatus.CONFIRMED) return null
+    val dateTime = plan.dateTime ?: return null
+    return forecast[SimpleDateFormat("yyyy-MM-dd", Locale.US).format(dateTime)]
+}
+```
+ 
+The micro-optimization creates each formatter once, as a file-level value, and reuses it. This follows the practice of avoiding unnecessary object creation, since building a SimpleDateFormat is costly and here the result was always the same. The text shown to the user does not change.
+ 
+```kotlin
+private val pastDateFormat = SimpleDateFormat("MMM d · h:mm a", Locale.US)
+private val upcomingDateFormat = SimpleDateFormat("MMM d", Locale.US)
+private val dayKeyFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+ 
+private fun planDateText(plan: Plan): String {
+    val dateTime = plan.dateTime ?: return plan.date
+    val format = if (plan.status == PlanStatus.PAST) pastDateFormat else upcomingDateFormat
+    return format.format(dateTime)
+}
+ 
+private fun rainChanceFor(plan: Plan, forecast: Map<String, Int>): Int? {
+    if (plan.status != PlanStatus.CONFIRMED) return null
+    val dateTime = plan.dateTime ?: return null
+    return forecast[dayKeyFormat.format(dateTime)]
+}
+```
+
+After the change, the same script created no SimpleDateFormat in any of the three runs.
+ 
+<table align="center">
+  <tr>
+    <td align="center">
+<img width="400" alt="medicion-B-1-script" src="https://github.com/user-attachments/assets/eadeed78-2feb-4505-9936-d4eef20893f6" />
+      <br><em>Figure 27. After, run 1: 0 allocations</em>
+    </td>
+    <td align="center">
+<img width="400" alt="medicion-B-2-script" src="https://github.com/user-attachments/assets/2f097c74-8ed8-45ba-bcd8-2b8296f7a022" />
+      <br><em>Figure 28. After, run 2: 0 allocations</em>
+    </td>
+    <td align="center">
+<img width="400" alt="medicion-B-3-script" src="https://github.com/user-attachments/assets/00380917-287a-4eae-bcb6-5df6ca79649b" />
+      <br><em>Figure 29. After, run 3: 0 allocations</em>
+    </td>
+  </tr>
+</table>
+
+
+| Run | Before | After |
+|---|---|---|
+| 1 | 56 | 0 |
+| 2 | 43 | 0 |
+| 3 | 53 | 0 |
+| Median | **53** | **0** |
+ 
+The result is clearly outside the range of the "before" runs. It reaches 0 because the only other place that creates a formatter for plans is PlanRepository, which runs when the plans are loaded, and the script never reloads them. Sharing a SimpleDateFormat is only safe when it is used from one thread. Here the three formatters are private to the file and are only used while the screen is composed, on the main thread. A shared formatter also keeps the time zone the phone had when the app started, so a time zone change shows up after the app restarts.
  
 #### 3.5 Opening the expense form - Valentina
  
