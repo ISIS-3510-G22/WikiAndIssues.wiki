@@ -354,11 +354,11 @@ The micro-optimization replaces the `ListView` with a `CustomScrollView` and a `
   </tr>
 </table>
 <p align="center">
-  <img width="432" height="301" alt="image" src="https://github.com/user-attachments/assets/87b0a750-d17d-405e-b9a4-514e9195cb10" />
+  <img width=80% alt="image" src="https://github.com/user-attachments/assets/87b0a750-d17d-405e-b9a4-514e9195cb10" />
   <br><em>Figure 38. After, opening Explore (frame 213, Build 13.7 ms)</em>
 </p>
 <p align="center">
-  <img width="432" height="340" alt="image" src="https://github.com/user-attachments/assets/24afa9d9-983d-4bf5-9e07-9783424c25f8" />
+  <img width=80% alt="image" src="https://github.com/user-attachments/assets/24afa9d9-983d-4bf5-9e07-9783424c25f8" />
   <br><em>Figure 39. After, Memory with 7 live ActivityCard instances</em>
 </p>
 
@@ -628,15 +628,15 @@ The view also handles the following states: loading, offline without saved data,
 <table align="center">
   <tr>
     <td align="center">
-      <img width="250" alt="balances_list" src="images/balances_list.png" />
+      <img width="1080" height="2400" alt="balances_list" src="https://github.com/user-attachments/assets/77f0e697-f660-48c5-8407-fc82589153be" />
       <br><em>Figure 49. Balances list</em>
     </td>
     <td align="center">
-      <img width="250" alt="balances_filter" src="images/balances_filter.png" />
+      <img width="1080" height="2400" alt="balances_filter" src="https://github.com/user-attachments/assets/99bcb224-da16-4319-b813-21250556a162" />
       <br><em>Figure 50. Balances filtered by "You owe"</em>
     </td>
     <td align="center">
-      <img width="250" alt="balances_friend_detail" src="images/balances_friend_detail.png" />
+      <img width="1080" height="2400" alt="balances_friend_detail" src="https://github.com/user-attachments/assets/99894d27-0270-4caf-9505-9e5779853326" />
       <br><em>Figure 51. Friend detail</em>
     </td>
   </tr>
@@ -644,17 +644,17 @@ The view also handles the following states: loading, offline without saved data,
 <table align="center">
   <tr>
     <td align="center">
-      <img width="250" alt="balances_offline" src="images/balances_offline.png" />
+      <img width="1080" height="2400" alt="balances_offline" src="https://github.com/user-attachments/assets/27e47ffb-8bf0-423f-82ed-150e50d61778" />
       <br><em>Figure 52. Balances offline</em>
     </td>
     <td align="center">
-      <img width="250" alt="balances_empty_new_account" src="images/balances_empty_new_account.png" />
-      <br><em>Figure 53. New account, all settled up</em>
+      <img width="1080" height="2400" alt="balances_paying" src="https://github.com/user-attachments/assets/ceefe58c-101e-437d-8a4b-60dcb16ff1ea" />
+      <br><em>Figure 53. Paying a friend from balances</em>
     </td>
   </tr>
 </table>
 
-The balances module combines four main strategies: for multithreading, myBalances runs in Isolate.run to calculate balancesCents and then simplifyDebts only for the plans that changed (the heaviest pure calculation in the app, since it grows with the number of plans times the number of expenses), while the ViewModel loads the result with .then and .catchError so the screen is never blocked, the repository uses async/await and Future.wait to read the expenses and settlements of all plans in parallel, and it listens for reconnections to reload on its own; for local storage, it uses three new SQLite tables in database version 12 (balance_plans, balances, and balance_saved, shown in the diagram below) instead of a file because the net amount per friend comes from GROUP BY user_id HAVING SUM(cents) != 0 and a friend's detail comes from a JOIN with balance_plans, saves the selected filter in the balances_filter preference, and stores the last visit's balances in balances_seen_<uid>.json since it is one per-user document that is always read and written whole and reflects what the user last saw rather than current data; for caching, PlanBalanceCache is a segmented LRU cache (10 probation plus 10 protected) that stores each plan's transfers so balances' single scan through all plans does not evict from the protected segment the plans that Manage splits opens repeatedly, invalidates each entry using a hash of everything that goes into the calculation (since counting expenses or comparing dates does not detect an edit to an amount, payer, or split), is shared with Manage splits, is cleared when the user signs out, and handles avatars via our own CachedNetworkImage with memCacheWidth set to the avatar's size; and for eventual connectivity, the view reads from the network first (Source.server with an 8-second timeout) and then falls back to the saved copy while displaying the time it was saved in a banner, settlements made offline go through the settlements queue and immediately appear as "Waiting to sync", and the view reloads by itself when the connection returns.
+The balances module uses four strategies: for multithreading, myBalances runs balancesCents and simplifyDebts in Isolate.run only for changed plans (the heaviest pure computation, scaling with plans times expenses), the ViewModel uses .then and .catchError to keep the UI responsive, and the repository fetches expenses and settlements across plans in parallel with async/await and Future.wait, auto-reloading on reconnection; for local storage, database version 12 adds balance_plans, balances, and balance_saved in SQLite to support GROUP BY user_id HAVING SUM(cents) != 0 and a JOIN with balance_plans, stores the filter in balances_filter, and saves last-seen balances in balances_seen_<uid>.json since it is read/written whole per user and holds prior rather than current state; for caching, PlanBalanceCache is a segmented LRU (10 probation + 10 protected) storing per-plan transfers so a full balances scan does not evict plans repeatedly opened by Manage splits, invalidates entries via a hash of all calculation inputs (catching amount, payer, or split edits that expense counts or timestamps miss), is shared with Manage splits, clears on sign-out, and sets memCacheWidth to avatar size in our CachedNetworkImage; and for eventual connectivity, the view tries Source.server with an 8-second timeout before falling back to saved data with a saved-time banner, offline settlements enter the settlements queue and immediately show as "Waiting to sync", and the view reloads automatically when connectivity returns.
  
  
 ### Kotlin
@@ -760,6 +760,16 @@ The strategies used in this view are
 | **Rationale** | The question can work as insights that PlanSync could show/sell to other companies which are creating possible activities by telling them what activity tags are 'hot'. For example an escape room companiy could be interested in knowing that during the holidays many people are using activities marked as 'family' or 'christmas' to maybe alter their rooms to make them christmas themed for the family and thus attracting more people to their business. |
 | **Data source** | This BQ combines plans (plan date, activity ID, and date) with activities (tags of each activity) to create a pie chart that shows the distribution of tags for different weeks of the year. |
 | **Where it is shown** | You can see the result in the [flutter analytics LookerStudio board](https://datastudio.google.com/reporting/3b5907d5-73fa-4b0f-ada5-f51c795835b2) |
+
+| Field | Description |
+|---|---|
+| **Business question** | What are the days of the week, month, year that users tend to go out for plans the most? |
+| **Type** | Type 4 (Benefits from data) |
+| **Owner** | Amelia Serrano |
+| **Rationale** | Knowing the peak days helps in two ways. Inside the app, PlanSync can send reminders or suggest plans on the days when users are more likely to go out. Outside the app, businesses such as restaurants or parks can use these days to plan promotions or staff, which connects with the sponsored activity placements revenue model. |
+| **Data source** | The `plans` collection in Firestore is exported with the Stream Firestore to BigQuery extension to `firestore_export.plans_raw_latest`. From it, the view `plan_outings` creates one row per person with an RSVP of going in a plan. The date is converted to Bogotá time. Both public and private plans are included, since only the dates are used and no personal data. The view also has a `status` field with the values Happened and Scheduled. |
+| **Where it is shown** | You can see the result in the [flutter analytics LookerStudio board](https://datastudio.google.com/reporting/3b5907d5-73fa-4b0f-ada5-f51c795835b2) |
+| **Results** | As shown in Figure 54, Tuesday and Saturday are tied as the days when users go out the most (38 outings each), followed by Wednesday (35), while Sunday is the lowest (11). By day of the month, the peak is day 30 (14 outings), followed by days 2, 17 and 21 (11 each). Across the year, the highest point is in mid-October, around October 22, with 7 outings in a single day. |
  
  
 ### Kotlin
