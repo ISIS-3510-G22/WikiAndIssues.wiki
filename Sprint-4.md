@@ -68,9 +68,22 @@ The participants field started with a 1 already written in it. When the user typ
  
 > **TO DO Andrea** add your corrections from the Sprint 3 feedback here.
  
-#### 1.11 Valentina
+#### 1.11 Keyboard covering the sign-up form
  
-> **TO DO Valentina** add your corrections from the Sprint 3 feedback here.
+When creating an account, the keyboard covered the password field and the Create button, which was a feedback that we received from the TA from the apk that was turned in during Sprint 3. The app draws edge to edge, so the keyboard was being drawn on top of the form. We fixed this problem on multiple views, so the Sign up, Edit Profile and Create Activity screens now add the keyboard insets, so the field and the bottom buttons stay above the keyboard.
+
+#### 1.12 Phone number validation
+ 
+Another feedback that we received from the TA was that the phone number was not validated, so the app accepted a 20-digit number. The phone field now only accepts digits, up to a maximum of 10, and an account cannotbe created unless the number has exactly 10 digits. The same rule applies in Edit Profile.
+
+#### 1.13 Adding an activity to a plan offline
+
+Adding an activity to a plan from Activity Detail did not work when the user was offline, so the action is now saved in the offline queue. The plan shows the activity as "Added" using the saved copy of My Plans, and the change is sent to Firebase when the connection returns.
+
+#### 1.14 Plan type filter in Explore
+
+The plan type filter of Explore always returned the same plans.The filter now uses the number of people in the plan, so a "Solo" plan is 1 person, "Couple" is 2 or more and "Group" is 3 or more people. 
+
  
 ## 2. Value proposition justification
  
