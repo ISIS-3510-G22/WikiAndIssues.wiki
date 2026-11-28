@@ -595,8 +595,20 @@ The results of the performance scenario before the micro-optimization are:
   <br><em> Frames of the recording by jank type</em>
 </p>
 
-The analysis of each aspect of the scenario is summarized below.
 Every opening of the form has 5 Firestore reads, which is 25 for the whole scenario. The form only needs to know who is going to the plan, but it uses PlanRepository.getPlan(), which is built for Plan Detail. That function reads the plan and then every activity of the plan, one read per activity, so the number of reads grows with the number of activities. The activity reads can only start after the plan document arrives, because the plan holds the activity ids. Even though the 4 activity reads run in parallel, the user waits for two network calls before the form is ready, which has a duration of 670.24 ms on average. Almost every frame of the recording is flagged, but this mostly comes from the emulator running in a debuggable mode. The loading already runs off the main thread, so it does not block the interface. Overall, the Expense form did much more work than it needed because it read every activity of the plan and rewrote it in Room only to get the list of participants, and the user had to wait for two calls to the server every time that this happened.
+
+<p align="center">
+  <img width="583" alt="getGoingIds" src="https://github.com/user-attachments/assets/803d8bc1-f993-4af5-bedc-3879ebee35a1" />
+  <br><em>getGoingIds in PlanRepository, a single read of the plan document</em>
+</p>
+
+<p align="center">
+  <img width="748" alt="loadParticipants" src="https://github.com/user-attachments/assets/d2291833-025b-4384-98bc-ae378629a310" />
+  <br><em>The expense form uses getGoingIds and falls back to getPlan (Room) when the read fails</em>
+</p>
+
+
+
 We implemented a micro-optimization for this, so we added PlanRepository.getGoingIds(), which gets only the plan document and returns the ids of the invitations with RSVP "going". The form now uses it instead of getPlan(). Now, if the read fails, the form falls back to getPlan(), which finds the plan from Room database, so the eventual connectivity of the form is not affected.
 
 
