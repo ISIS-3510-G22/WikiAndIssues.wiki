@@ -571,22 +571,18 @@ The scenario was recorded with the Android Studio Profiler (Track Memory Consump
  
 Before the change, the script created between 43 and 56 formatters, with a median of 53. The count changes a little between runs because it depends on how many recompositions happen while the list moves.
  
-<table align="center">
-  <tr>
-    <td align="center">
-<img width="400" alt="medicion-A-1-script" src="https://github.com/user-attachments/assets/f298e1c1-9384-404f-a321-873bedb76090" />
-      <br><em>Figure 24. Before, run 1: 56 allocations</em>
-    </td>
-    <td align="center">
-<img width="400" alt="medicion-A-2-script" src="https://github.com/user-attachments/assets/a8c4d82a-2b9a-414b-ba7b-36dd11fe3f1e" />
-      <br><em>Figure 25. Before, run 2: 43 allocations</em>
-    </td>
-    <td align="center">
-<img width="400" alt="medicion-A-3-script" src="https://github.com/user-attachments/assets/1097a923-685a-422d-bcbf-c6661d1b4fc1" />
-      <br><em>Figure 26. Before, run 3: 53 allocations</em>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img width="800" alt="medicion-A-1-script" src="https://github.com/user-attachments/assets/f298e1c1-9384-404f-a321-873bedb76090" />
+  <br><em>Figure 24. Before, run 1: 56 allocations</em>
+</p>
+<p align="center">
+  <img width="800" alt="medicion-A-2-script" src="https://github.com/user-attachments/assets/a8c4d82a-2b9a-414b-ba7b-36dd11fe3f1e" />
+  <br><em>Figure 25. Before, run 2: 43 allocations</em>
+</p>
+<p align="center">
+  <img width="800" alt="medicion-A-3-script" src="https://github.com/user-attachments/assets/1097a923-685a-422d-bcbf-c6661d1b4fc1" />
+  <br><em>Figure 26. Before, run 3: 53 allocations</em>
+</p>
 
 ```kotlin
 private fun planDateText(plan: Plan): String {
@@ -624,23 +620,18 @@ private fun rainChanceFor(plan: Plan, forecast: Map<String, Int>): Int? {
 
 After the change, the same script created no SimpleDateFormat in any of the three runs.
  
-<table align="center">
-  <tr>
-    <td align="center">
-<img width="400" alt="medicion-B-1-script" src="https://github.com/user-attachments/assets/eadeed78-2feb-4505-9936-d4eef20893f6" />
-      <br><em>Figure 27. After, run 1: 0 allocations</em>
-    </td>
-    <td align="center">
-<img width="400" alt="medicion-B-2-script" src="https://github.com/user-attachments/assets/2f097c74-8ed8-45ba-bcd8-2b8296f7a022" />
-      <br><em>Figure 28. After, run 2: 0 allocations</em>
-    </td>
-    <td align="center">
-<img width="400" alt="medicion-B-3-script" src="https://github.com/user-attachments/assets/00380917-287a-4eae-bcb6-5df6ca79649b" />
-      <br><em>Figure 29. After, run 3: 0 allocations</em>
-    </td>
-  </tr>
-</table>
-
+<p align="center">
+  <img width="800" alt="medicion-B-1-script" src="https://github.com/user-attachments/assets/eadeed78-2feb-4505-9936-d4eef20893f6" />
+  <br><em>Figure 27. After, run 1: 0 allocations</em>
+</p>
+<p align="center">
+  <img width="800" alt="medicion-B-2-script" src="https://github.com/user-attachments/assets/2f097c74-8ed8-45ba-bcd8-2b8296f7a022" />
+  <br><em>Figure 28. After, run 2: 0 allocations</em>
+</p>
+<p align="center">
+  <img width="800" alt="medicion-B-3-script" src="https://github.com/user-attachments/assets/00380917-287a-4eae-bcb6-5df6ca79649b" />
+  <br><em>Figure 29. After, run 3: 0 allocations</em>
+</p>
 
 | Run | Before | After |
 |---|---|---|
