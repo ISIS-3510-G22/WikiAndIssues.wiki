@@ -64,9 +64,9 @@ During the Sprint 3 review we noticed that when the user did something without i
  
 The participants field started with a 1 already written in it. When the user typed another number, for example 5, the app added it after the 1 and the field showed 51, so the user had to delete the 1 by hand. Now the field starts empty and shows 1 only as a hint. Whatever the user types replaces it, and if the field is left empty the plan is saved with 1 participant.
  
-#### 1.10 Andrea
+#### 1.10 Dark mode on Login and Plan Detail - Andrea
  
-> **TO DO Andrea** add your corrections from the Sprint 3 feedback here.
+During the Sprint 3 app review, the TA noticed that in dark mode the first screen and the Plan Detail screen showed up in light mode while the other screens were dark. Both screens used fixed light colors that do not change with the phone's theme, the app's dark theme did not define its background and card colors, and the window behind the app had no dark version, so it could flash light when the app opened. Now the dark theme defines its background, card and text colors, Plan Detail and Login use the theme's colors instead of fixed ones, and a dark window was added for dark mode. In light mode both screens look the same as before.
  
 #### 1.11 Keyboard covering the sign-up form
  
