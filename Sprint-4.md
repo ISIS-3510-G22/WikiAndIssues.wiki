@@ -567,7 +567,7 @@ I also replaced the filter of the recommended activities in Create Plan. It used
  
 > **TO DO Andrea** add your performance scenario and micro-optimization here.
  
-#### 3.5 Valentina
+#### 3.5 Opening the expense form - Valentina
  
 This performance scenario analyzed the Expense form, which is opened every time a participant of a past plan wants to add or edit an expense of a past plan. The feature of registering expenses is a key in PlanSync's purpose, so we want the form to be ready for users as fast as possible, even when there is a slow connection.
 
