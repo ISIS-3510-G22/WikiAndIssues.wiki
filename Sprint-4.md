@@ -293,7 +293,7 @@ Each measurement was taken in a single run, so small percentages should be read 
 ##### 3.3.1 Explore: cards built on demand
  
 <p align="center">
-  <img width=100% alt="image" src="https://github.com/user-attachments/assets/b187d409-d7ba-4da8-9a5f-851ff68096de" />
+  <img width="266" height="591" alt="image" src="https://github.com/user-attachments/assets/8869b39d-c428-4998-8a6b-a1b0a81072d0" />
   <br><em>Figure 31. Explore on the phone, with 45 public activities</em>
 </p>
 The steps of this scenario are the following:
