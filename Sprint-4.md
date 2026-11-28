@@ -307,7 +307,7 @@ The steps of this scenario are the following:
 When analyzing the code before the change, I found that all the cards of the page were inside a `ListView(children: [...])` built with two `for` loops. This means that every time Explore opened or a filter changed, the app created every plan and activity card, including the ones far outside the screen.
  
 <p align="center">
-  <img width="432" height="301" alt="image" src="https://github.com/user-attachments/assets/c10a256f-74c2-4614-b842-dda096db2f9f" />
+  <img width=70% alt="image" src="https://github.com/user-attachments/assets/c10a256f-74c2-4614-b842-dda096db2f9f" />
   <br><em>Figure 32. Before, opening Explore (frame 131, Build 12.4 ms)</em>
 </p>
 <p align="center">
