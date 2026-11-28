@@ -605,6 +605,43 @@ erDiagram
 ```
  
 The first table **recap_months** is used to store the information that is shown at the top of the recap view which is mostly plain numbers or a simple string list like the topTags. The second table **recap_places** is used to to store the list of the visited activities and how many times the user went to those activities which is shown in the rest of the recap view. In terms of **caching** we created a new LRU called RecapCache which works similarly to the other LRU's mentioned in Sprint 3 with a map to organize the priority queue. In this case the capacity of the LRU is much smaller as it will save (month, recap) pairs and we believe that within the timeline a 6 month storage in cache of the recap is enough for the user. Finally this view supports EoC in a cache first fallback on network which first checks if there is any information to use in the LRU, then if the Connectivity VM says there is network then it will ask the server for the plans and activities information, other wise it will fallback to the SQLite information which will update when the connection is back with the server's information.
+
+#### 4.3 Balances - Amelia
+ 
+Balances is opened from Profile → "Balances". Before this view, a user could only see their debts plan by plan, so knowing how much they owed a friend in total meant opening every plan. Balances adds up all of the user's plans and shows the net amount with each friend, which is the list of pending payments promised in Sprint 1. At the top, the view shows the totals "You owe" and "You're owed". Below, there is one row per friend whose net amount is not zero, with the chips All, You owe and Owed to you to filter the list. Each row that changed since the user's last visit shows a "+$X since your last visit" label. When the user taps a friend, the view shows the plans that make up that amount, and from there the user can settle each plan or open its Manage splits.
+ 
+The view also handles the following states: loading, offline without saved data, a new account or everything settled ("You're all settled up"), and an empty filter ("Nothing in this filter").
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <img width="250" alt="balances_list" src="images/balances_list.png" />
+      <br><em>Figure 49. Balances list</em>
+    </td>
+    <td align="center">
+      <img width="250" alt="balances_filter" src="images/balances_filter.png" />
+      <br><em>Figure 50. Balances filtered by "You owe"</em>
+    </td>
+    <td align="center">
+      <img width="250" alt="balances_friend_detail" src="images/balances_friend_detail.png" />
+      <br><em>Figure 51. Friend detail</em>
+    </td>
+  </tr>
+</table>
+<table align="center">
+  <tr>
+    <td align="center">
+      <img width="250" alt="balances_offline" src="images/balances_offline.png" />
+      <br><em>Figure 52. Balances offline</em>
+    </td>
+    <td align="center">
+      <img width="250" alt="balances_empty_new_account" src="images/balances_empty_new_account.png" />
+      <br><em>Figure 53. New account, all settled up</em>
+    </td>
+  </tr>
+</table>
+
+The balances module combines four main strategies: for multithreading, myBalances runs in Isolate.run to calculate balancesCents and then simplifyDebts only for the plans that changed (the heaviest pure calculation in the app, since it grows with the number of plans times the number of expenses), while the ViewModel loads the result with .then and .catchError so the screen is never blocked, the repository uses async/await and Future.wait to read the expenses and settlements of all plans in parallel, and it listens for reconnections to reload on its own; for local storage, it uses three new SQLite tables in database version 12 (balance_plans, balances, and balance_saved, shown in the diagram below) instead of a file because the net amount per friend comes from GROUP BY user_id HAVING SUM(cents) != 0 and a friend's detail comes from a JOIN with balance_plans, saves the selected filter in the balances_filter preference, and stores the last visit's balances in balances_seen_<uid>.json since it is one per-user document that is always read and written whole and reflects what the user last saw rather than current data; for caching, PlanBalanceCache is a segmented LRU cache (10 probation plus 10 protected) that stores each plan's transfers so balances' single scan through all plans does not evict from the protected segment the plans that Manage splits opens repeatedly, invalidates each entry using a hash of everything that goes into the calculation (since counting expenses or comparing dates does not detect an edit to an amount, payer, or split), is shared with Manage splits, is cleared when the user signs out, and handles avatars via our own CachedNetworkImage with memCacheWidth set to the avatar's size; and for eventual connectivity, the view reads from the network first (Source.server with an 8-second timeout) and then falls back to the saved copy while displaying the time it was saved in a banner, settlements made offline go through the settlements queue and immediately appear as "Waiting to sync", and the view reloads by itself when the connection returns.
  
  
 ### Kotlin
