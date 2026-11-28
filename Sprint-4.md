@@ -188,7 +188,19 @@ In order to measure if the micro-optimization actually had an effect on decoding
 
 The second performance scenario analyzed the effect of the debouncer added to the user search, in order to verify that the optimization reduces repeated search work while the user types.
 
-Before the optimization, `_onSearchChanged` called `searchUsers` for each text change. With the debouncer, every keystroke cancels and restarts a 300 ms timer, so the search only runs after the user pauses typing. This should reduce repeated search work.
+Before the optimization, `_onSearchChanged` called `searchUsers` for each text change.
+
+<p align="center">
+  <img width="800" alt="search_before" src="https://github.com/user-attachments/assets/e7209163-c99f-4287-ac45-e98409c551bb" />
+  <br><em>Figure 17. searchUsers call, before debouncer</em>
+</p>
+
+With the debouncer, every keystroke cancels and restarts a 300 ms timer, so the search only runs after the user pauses typing. This should reduce repeated search work.
+
+<p align="center">
+  <img width="800" alt="search_after" src="https://github.com/user-attachments/assets/519560bd-25ed-44ba-bd92-56c04325e07a" />
+  <br><em>Figure 18. searchUsers call, using debouncer with 300ms timeout</em>
+</p>
 
 The steps of this scenario are the following:
 
@@ -197,21 +209,50 @@ The steps of this scenario are the following:
 3. Open "Add Friends"
 4. Search a name (the one used for the tests was Marcela) on the search bar.
 
-We ran the same typing sequence on the version before the debouncer and on the version after it, and recorded each run with the Logger, the CPU Profiler, the Performance view and the Memory and Network views of DevTools. A temporary `debugPrint` was added to `searchUsers` to record each call.
+We ran the same typing sequence on the version before the debouncer and on the version after it, and recorded each run with the Logger, the CPU Profiler, the Memory and Network views of DevTools. A temporary `debugPrint` was added to `searchUsers` to record each call.
 
 <p align="center">
-  <img width="800" alt="logger_before" src="" />
-  <br><em>Figure 1. Logger, before the debouncer</em>
+  <img width="800" alt="logger_before" src="https://github.com/user-attachments/assets/cc74f0c2-adb8-476b-a029-6358a4331621" />
+  <br><em>Figure 19. DevTools logging, before debouncer</em>
 </p>
+<p align="center">
+  <img width="800" alt="logger_after" src="https://github.com/user-attachments/assets/5cf1276e-0df7-46c5-8b22-cd298918f993" />
+  <br><em>Figure 20. DevTools logging, after debouncer</em>
+</p>
+<p align="center">
+  <img width="800" alt="cpu_before" src="https://github.com/user-attachments/assets/a22b02ae-68fe-4e40-949c-25d9720cbc73" />
+  <br><em>Figure 21. DevTools CPU Profiler call tree, before debouncer</em>
+</p>
+<p align="center">
+  <img width="800" alt="cpu_before" src="https://github.com/user-attachments/assets/0bc46036-ed16-4a0b-8e4e-8746dc5bac19" />
+  <br><em>Figure 22. DevTools CPU Profiler call tree, after debouncer</em>
+</p>
+<p align="center">
+  <img width="800" alt="cpu_before" src="https://github.com/user-attachments/assets/318262f4-77cc-40de-a7a6-bb8bbda92f16" />
+  <br><em>Figure 23. DevTools CPU Flame Chart, before debouncer</em>
+</p>
+<p align="center">
+  <img width="800" alt="cpu_after" src="https://github.com/user-attachments/assets/a8145139-8917-4079-bb1a-aeee2091600d" />
+  <br><em>Figure 24. DevTools CPU Flame Chart, after debouncer</em>
+</p>
+<p align="center">
+  <img width="800" alt="memory_before" src="https://github.com/user-attachments/assets/02bebcc5-f2dd-4a1c-804e-ccfe4fa994f7" />
+  <br><em>Figure 25. DevTools Memory, before debouncer</em>
+</p>
+<p align="center">
+  <img width="800" alt="memory_after" src="https://github.com/user-attachments/assets/50d6d38d-8921-42dd-8673-66651aab8dff" />
+  <br><em>Figure 26. DevTools Memory, after debouncer</em>
+</p>
+
 
 The analysis of each aspect of the scenario is summarized in the following table.
 
 | Aspect | Analysis |
 | ------ | -------- |
-| Search calls (Logger) | The Logger is the most direct evidence, since it shows a message every time `searchUsers` is called. In **Figure XXXX** the log shows the query growing from "m" through "marcela", with "mar" appearing twice, which shows that multiple searches were fired while typing. In **Figure XXXXX** the log only shows "marcela", the final query, which is consistent with the search waiting until typing stops. There are 7 calls before and 1 after, an 86% reduction. The expected result is observed: fewer calls for the same typing sequence. |
-| CPU | The CPU Profiler is not a direct counter of search calls. As seen in Figure XXX and Figure XXXX the capture duration went from 162.0 ms to 89.4 ms and the CPU samples from 422 to 215, which is about 45% less recorded duration and 49% fewer samples. In both captures _drawFrame dominates the CPU with a similar share (96.77 ms, 59.72% before and 54.50 ms, 60.93% after). _dispatchPlatformMessage fell from 7.30 ms (4.50%) to 5.41 ms (6.05%), but this entry covers platform message handling broadly and is not search-only. _RawReceivePort._handleMessage increased from 4.99 ms (3.08%) to 7.90 ms (8.84%), which is not evidence of extra isolate work, since the timer callback is handled through the event loop and this row also includes other messages. This suggests less activity during the capture, but since the after capture is shorter and we only have one run per version, I treat it as supporting evidence and not as a definitive 45% CPU reduction. |
-| Memory | As seen in Figures 7 and 8 both versions show one garbage collection, and the Dart/Flutter allocation readings stay in a similar range (roughly 16 to 20 MB), so these captures do not establish a meaningful memory change. The RSS readings differ (about 473 MB before and 402 to 404 MB after), but this can be explained by different app or system baselines and does not prove that the debouncer reduced memory use. |
-| Network | Figures 9 and 10 show one network read in each version, since the friend list was already cached. There is no observed network read reduction in this test, so the measured benefit of the debouncer here is fewer search invocations, not fewer reads. |
+| Search calls (Logger) | The Logger is the most direct evidence, since it shows a message every time `searchUsers` is called. In **Figure 19** the log shows the query growing from "m" through "marcela" which shows that multiple searches were fired while typing. In **Figure 20** the log only shows "marcela", the final query, which is consistent with the search waiting until typing stops. There are 7 calls before and 1 after, an 86% reduction. The expected result is observed: fewer calls for the same typing sequence. |
+| CPU | The CPU Profiler is not a direct counter of search calls. As seen in Figure 23 and Figure 24 the capture duration went from 162.0 ms to 89.4 ms and the CPU samples from 422 to 215, which is about 45% less recorded duration and 49% fewer samples. In both captures, as well as in Figures 21 and 22, _drawFrame dominates the CPU with a similar share (96.77 ms, 59.72% before and 54.50 ms, 60.93% after). _dispatchPlatformMessage fell from 7.30 ms (4.50%) to 5.41 ms (6.05%), but this entry covers platform message handling broadly and is not search-only. _RawReceivePort._handleMessage increased from 4.99 ms (3.08%) to 7.90 ms (8.84%), which is not evidence of extra isolate work, since the timer callback is handled through the event loop and this row also includes other messages. This suggests less activity during the capture, still I treat it as supporting evidence and not as a definitive 45% CPU reduction. |
+| Memory | As seen in Figures 25 and 26 both versions show one garbage collection, and the Dart/Flutter allocation readings stay in a similar range (roughly 16 to 20 MB), so these captures do not establish a meaningful memory change. The RSS readings differ (about 473 MB before and 403 MB after), but this can be explained by different app or system baselines and does not prove that the debouncer reduced memory use. |
+| Network | For both before and after the debouncer, since the friend list was already cached. There is no observed network read reduction in this test, so the measured benefit of the debouncer here is fewer search invocations, not fewer reads. |
 
 Overall, the conclusion is that the debouncer reduces repeated searchUsers work while a person types. The Logger is the best evidence of this effect, and the CPU Profiler provides secondary evidence of lower activity during the after capture. On the other hand, the Performance, Memory and Network results show no demonstrated improvement in jank, memory or network reads, so the optimization is mostly credited with reducing the number of search invocations.
 
@@ -345,13 +386,6 @@ Opened from Group detail. Shows outings together, the latest outing data, and a 
 #### 4.2 My recap - Tomas
  
  The My recap view is a way for a user of PlanSync to see their monthly recap of their use of the application. As seen in the picture below the recap consists of things such as: How many plans the user went to, an estimate of what was expended during the month, activites done, among others. We believe this feature aligns with the value proposition of PlanSync as it is a way to show users in a quick and simple manner information that will likely help them decide future plans, activities, budgets, etc.
-
-
-<p align="center">
-  <img width="300" alt="Screenshot 2026-11-27 at 3 37 20 PM" src="https://github.com/user-attachments/assets/b03d1a76-e14b-4054-af81-80227bd65a6d" />
-  <br><em>My recap view</em>
-</p>
-
  
 This feature is quite simple in the sense that it uses the already existing repositories of activities and plans as the input for the data. The recap itself is a function which is executed on a **separate Isolate** from the main one of the app. This was done this way to allow for the recap to take as much time as needed without blocking the application, moreover since a recap for a very active user could be harder on the app than a user with little activity the separate isolate allows for a multithreading strategy that makes the feature seamless for both users alike. In terms of **local storage** we used the already existing SQLite connection to create two new tables which are documented below
  
