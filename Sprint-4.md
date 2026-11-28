@@ -209,11 +209,12 @@ The analysis of each aspect of the scenario is summarized in the following table
 | Aspect | Analysis |
 | ------ | -------- |
 | Search calls (Logger) | The Logger is the most direct evidence, since it shows a message every time `searchUsers` is called. In **Figure XXXX** the log shows the query growing from "m" through "marcela", with "mar" appearing twice, which shows that multiple searches were fired while typing. In **Figure XXXXX** the log only shows "marcela", the final query, which is consistent with the search waiting until typing stops. There are 7 calls before and 1 after, an 86% reduction. The expected result is observed: fewer calls for the same typing sequence. |
-| CPU | T |
-| Performance |  |
-| Memory |  |
-| Network |  |
- 
+| CPU | The CPU Profiler is not a direct counter of search calls. As seen in Figure XXX and Figure XXXX the capture duration went from 162.0 ms to 89.4 ms and the CPU samples from 422 to 215, which is about 45% less recorded duration and 49% fewer samples. In both captures _drawFrame dominates the CPU with a similar share (96.77 ms, 59.72% before and 54.50 ms, 60.93% after). _dispatchPlatformMessage fell from 7.30 ms (4.50%) to 5.41 ms (6.05%), but this entry covers platform message handling broadly and is not search-only. _RawReceivePort._handleMessage increased from 4.99 ms (3.08%) to 7.90 ms (8.84%), which is not evidence of extra isolate work, since the timer callback is handled through the event loop and this row also includes other messages. This suggests less activity during the capture, but since the after capture is shorter and we only have one run per version, I treat it as supporting evidence and not as a definitive 45% CPU reduction. |
+| Memory | As seen in Figures 7 and 8 both versions show one garbage collection, and the Dart/Flutter allocation readings stay in a similar range (roughly 16 to 20 MB), so these captures do not establish a meaningful memory change. The RSS readings differ (about 473 MB before and 402 to 404 MB after), but this can be explained by different app or system baselines and does not prove that the debouncer reduced memory use. |
+| Network | Figures 9 and 10 show one network read in each version, since the friend list was already cached. There is no observed network read reduction in this test, so the measured benefit of the debouncer here is fewer search invocations, not fewer reads. |
+
+Overall, the conclusion is that the debouncer reduces repeated searchUsers work while a person types. The Logger is the best evidence of this effect, and the CPU Profiler provides secondary evidence of lower activity during the after capture. On the other hand, the Performance, Memory and Network results show no demonstrated improvement in jank, memory or network reads, so the optimization is mostly credited with reducing the number of search invocations.
+
  
 ### Kotlin
  
