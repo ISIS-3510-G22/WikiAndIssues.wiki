@@ -31,6 +31,28 @@ During the demo with the TA he identified that the login view allowed a user to 
 #### 1.7 Tag creation character limit
  
 The TA identified during the demo that the tags had a very long limit on their creation but noted that it makes sense to have a smaller one. We changed the limit to 20 characters to solve this issue.
+
+### 1.8 Near you map without connection
+
+Without a connection, the "Near you" map of Explore took up to 15 seconds to open and sometimes ended on the "We need your location" message, even though the saved plans and activities were already available. This happened because the map waited for a new high-accuracy GPS fix with a 15 second limit, and without a network Android cannot use network location to speed it up. Now, when there is no connection, the map uses the last known location of the phone. When there is a connection, the new GPS fix has a 4 second limit, and if it does not arrive (for example, on Wi-Fi without internet) the map falls back to the last known location. I also fixed the dispose of the map controller. `LocationService` only gained optional parameters, so the Nearby friends alert is not affected. As a result, the map now opens offline in less than 5 seconds.
+
+### 1.9 Explore filters - Amelia
+
+While reviewing the Explore filters, I found several problems that made the results confusing or empty. The following table summarizes each problem and its correction.
+
+| Problem | Correction |
+|---|---|
+| Choosing any "When" option or a rating emptied the Activities list. | Activities ignore the date filters, since they do not have a date, and a note explains it to the user. |
+| "4+" and "3+" almost always returned 0 plans, because Explore only shows upcoming plans and those do not have reviews yet. | The rating filter was removed. |
+| "This week" and "This month" failed when the month changed. | They were replaced by rolling ranges: 7 days, 30 days and Later. |
+| The coral button next to the search bar did nothing, and there was no way to clear the filters. | It is now a "Clear filters" button, which also clears the search. |
+| "No activities match your filters" also appeared when there were no activities at all. | There are now different messages for "nothing matches the filters" and "there is nothing yet". |
+| Offline, with only past plans saved, the page said "No public plans". | It now shows its own offline message. |
+| The search text was not trimmed, and the hint only mentioned "plans or tags". | The text is trimmed and the hint also mentions activities. |
+| The price ranges had no explanation, and plans without prices counted as Free. | A price legend was added, and those plans no longer count as Free. |
+
+The average review rating filter was listed as part of the Explore page in previous sprints. It was removed because, as explained above, it could not return results on a page that only lists upcoming plans.
+
  
 ### Kotlin
  
@@ -52,7 +74,7 @@ The participants field started with a 1 already written in it. When the user typ
  
 ## 2. Value proposition justification
  
-PlanSync's value proposition is to give friend groups one share place to plan outings, coordinate activities, and split expenses, while preserving group history. The implemented features support that proposition in various ways. As for planning and coordinations, users can create and edit plans, invite friends, manage groups, and RSVP. The Explore page and it's map help users find public plans and activities, while friend recommendations and personalized activity recommendations can make it easier to decide who to invite and what to do. Itinerary and expense manage is handled as well. Activities are attached to planes, and the route map lets participants view and reorder stops. Participants can record expenses, choose how to split them, se who owes who, and mark debts as paid. This consolidates logistics and expenses in one singular flow. Users can also revisit past plans, reviews, and expenses. Group outing history and attendance rankings preserve a group's history, while monthly recaps summarize a user's activity and spending. The app also provides reliability and reduced friction through offline storage, caches, and queued writes that help plans and expense actions remain accessible when connectivity is poor. These features support the promise of keeping information together and reducing the need to make plans from separate conversations and apps.
+PlanSync's value proposition is to give friend groups one share place to plan outings, coordinate activities, and split expenses, while preserving group history. The implemented features support that proposition in various ways. As for planning and coordinations, users can create and edit plans, invite friends, manage groups, and RSVP. The Explore page and it's map help users find public plans and activities, while friend recommendations and personalized activity recommendations can make it easier to decide who to invite and what to do. Itinerary and expense manage is handled as well. Activities are attached to planes, and the route map lets participants view and reorder stops. Participants can record expenses, choose how to split them, se who owes who, mark debts as paid, and now the view Balances shows the net amount the user owes or is owed by each friend across all their plans, and lets them settle it plan by plan. This consolidates logistics and expenses in one singular flow. Users can also revisit past plans, reviews, and expenses. Group outing history and attendance rankings preserve a group's history, while monthly recaps summarize a user's activity and spending. The app also provides reliability and reduced friction through offline storage, caches, and queued writes that help plans and expense actions remain accessible when connectivity is poor. These features support the promise of keeping information together and reducing the need to make plans from separate conversations and apps.
  
 The Explore feed and recommendation features provide a strong foundation for the proposed revenue model: sponsored activity placements. PlanSync can recommend relevant activities and plans, rather than show random promotions, while keeping the ads/sponsors feeling natural within the context of the app.
  
@@ -67,7 +89,7 @@ The following are performance scenarios measured on the two applications which w
  
 ### Flutter
  
-Flutter's scenarios in all cases were recorded using the Flutter's DevTools in both profile and debug mode to analyse various performance metrics. The specifications of the device used are:
+Flutter's scenarios in all cases were recorded using the Flutter's DevTools in both profile and debug mode to analyse various performance metrics. The specifications of the device used in all escenarios are:
  
 Operating System | Android 11
 -- | --
