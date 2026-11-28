@@ -820,13 +820,11 @@ The view validates the email before sending (it cannot be blank and it must have
 <table align="center">
   <tr>
     <td align="center">
-<img width="250" height="595" alt="reset_pass_1" src="https://github.com/user-attachments/assets/7527c75b-fdf7-49d9-9691-816801eda863" />
-
+      <img width="250" height="595" alt="reset_pass_1" src="https://github.com/user-attachments/assets/7527c75b-fdf7-49d9-9691-816801eda863" />
       <br><em>Figure 30. Forgot Password</em>
     </td>
     <td align="center">
-<img width="250" height="595" alt="reset_pass_2" src="https://github.com/user-attachments/assets/eb537153-e634-4a5c-9849-115355de0915" />
-
+      <img width="250" height="595" alt="reset_pass_2" src="https://github.com/user-attachments/assets/eb537153-e634-4a5c-9849-115355de0915" />
       <br><em>Figure 31. Request sent, cooldown shown</em>
     </td>
   </tr>
