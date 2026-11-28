@@ -811,9 +811,36 @@ The strategies used in this view are
 | Multithreading | When the view opens, the drafts are read from Room and the insight is fetched at the same time with two `async` calls on `Dispatchers.IO`. The drafts are then mapped to the list items on `Dispatchers.Default` and the state is updated on `Dispatchers.Main`. |
 | Eventual connectivity | The drafts work fully offline because they are local. The insight is read from the server with an 8 second timeout, and if it fails it is read from the local file. If there is no saved insight either, the card is hidden instead of showing an error. An offline banner tells the user they are seeing saved data. |
  
-#### 4.4 Andrea
+#### 4.4 Forgot Password - Andrea
  
-> **TO DO Andrea** add your new view here.
+Before this sprint the "FORGOT PASSWORD?" button of Login did nothing, so a user who forgot their password had no way to get back into their account, which means they could not use any of the features of PlanSync. Forgot Password is opened from that button. The user writes their email and taps "Send link", and Firebase Authentication sends them an email with a link to choose a new password. The screen has the same layout as Sign Up, with a round back button and a centered title at the top, and a Cancel button and a coral "Send link" button at the bottom, and it handles the keyboard so the buttons stay visible while the user types.
+ 
+The view validates the email before sending (it cannot be blank and it must have a valid format) and turns the possible errors (invalid email, no network, too many requests) into clear messages. The success message does not say whether the account exists, so the screen cannot be used to find out which emails have an account. Login is not a destination of the navigation graph, so this screen is opened from MainActivity with a flag, in the same way as Sign Up.
+
+<table align="center">
+  <tr>
+    <td align="center">
+<img width="250" height="595" alt="reset_pass_1" src="https://github.com/user-attachments/assets/7527c75b-fdf7-49d9-9691-816801eda863" />
+
+      <br><em>Figure 30. Forgot Password</em>
+    </td>
+    <td align="center">
+<img width="250" height="595" alt="reset_pass_2" src="https://github.com/user-attachments/assets/eb537153-e634-4a5c-9849-115355de0915" />
+
+      <br><em>Figure 31. Request sent, cooldown shown</em>
+    </td>
+  </tr>
+</table>
+
+The strategies used in this view are
+ 
+| Strategy | How it is used |
+|---|---|
+| Eventual connectivity | If the user asks for the link without internet, the request is saved in a local file and the screen explains that it will be sent when the connection comes back. When NetworkMonitor reports that the phone is online again, or when the screen is opened with a saved request, the saved email is sent. If the sending fails, the request stays saved for the next reconnection. The link is only sent while the app is open. |
+| Local storage | The pending request is stored in the text file pending_password_reset.txt through LocalStorageProvider. It holds a single email, because nobody is logged in on this screen and a new request replaces the old one. The time of the last sent link is stored with DataStore Preferences (store password_reset_prefs, key last_reset_sent_at). |
+| Multithreading | The 60 second wait between links is counted by a coroutine on Dispatchers.Default that recalculates the seconds left every second, and the file work runs on Dispatchers.IO inside LocalStorageProvider. The call to Firebase is wrapped in a suspending function so it does not block the main thread, and the state of the screen is updated from the ViewModel. |
+ 
+After a link is really sent (online, or from the saved request), the time is saved in DataStore and for the next 60 seconds the button shows "Wait Ns" and is disabled. Because the wait is calculated from the saved time and not from a timer, the countdown continues if the user closes and reopens the app. Saving a request offline or a failed sending does not start the wait. The wait is stored per device and it does not store the email.
  
 #### 4.5 My Debts - Valentina
  
