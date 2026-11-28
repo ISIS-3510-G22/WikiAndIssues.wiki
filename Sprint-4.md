@@ -307,23 +307,23 @@ The steps of this scenario are the following:
 When analyzing the code before the change, I found that all the cards of the page were inside a `ListView(children: [...])` built with two `for` loops. This means that every time Explore opened or a filter changed, the app created every plan and activity card, including the ones far outside the screen.
  
 <p align="center">
-  <img width=90% alt="image" src="https://github.com/user-attachments/assets/c10a256f-74c2-4614-b842-dda096db2f9f" />
+  <img width=80% alt="image" src="https://github.com/user-attachments/assets/c10a256f-74c2-4614-b842-dda096db2f9f" />
   <br><em>Figure 32. Before, opening Explore (frame 131, Build 12.4 ms)</em>
 </p>
 <p align="center">
-  <img width="432" height="199" alt="image" src="https://github.com/user-attachments/assets/401133bd-db9a-4f3a-8360-474fc233fdcb" />
+  <img width=80% alt="image" src="https://github.com/user-attachments/assets/401133bd-db9a-4f3a-8360-474fc233fdcb" />
   <br><em>Figure 33. Before, applying filters (frame 463, Build 14.5 ms)</em>
 </p>
 <p align="center">
-  <img width="432" height="303" alt="image" src="https://github.com/user-attachments/assets/aebdec11-df46-4c7c-8111-1b86444c0966" />
+  <img width=80% alt="image" src="https://github.com/user-attachments/assets/aebdec11-df46-4c7c-8111-1b86444c0966" />
   <br><em>Figure 34. Before, CPU Flame Chart of the whole flow (718.2 ms)</em>
 </p>
 <p align="center">
-  <img width="432" height="302" alt="image" src="https://github.com/user-attachments/assets/928db196-d7b4-41aa-98cd-9434f7b7f64d" />
+  <img width=80% alt="image" src="https://github.com/user-attachments/assets/928db196-d7b4-41aa-98cd-9434f7b7f64d" />
   <br><em>Figure 35. Before, CPU Call Tree (_drawFrame 427.45 ms)</em>
 </p>
 <p align="center">
-  <img width="432" height="287" alt="image" src="https://github.com/user-attachments/assets/53692632-e62c-4825-8366-4995523ad1a2" />
+  <img width=80% alt="image" src="https://github.com/user-attachments/assets/53692632-e62c-4825-8366-4995523ad1a2" />
   <br><em>Figure 36. Before, Memory with 46 live ActivityCard instances</em>
 </p>
 The micro-optimization replaces the `ListView` with a `CustomScrollView` and a `SliverList.builder`, so each card is built only when it is about to appear on screen. This follows the first recommendation of the Performance bugs class: avoid creating unnecessary objects.
@@ -331,11 +331,11 @@ The micro-optimization replaces the `ListView` with a `CustomScrollView` and a `
 <table align="center">
   <tr>
     <td align="center">
-      <img width="432" height="531" alt="image" src="https://github.com/user-attachments/assets/0f2d111a-cc97-48d8-a81e-f1d6d8c20a75" />
+      <img width=80% alt="image" src="https://github.com/user-attachments/assets/0f2d111a-cc97-48d8-a81e-f1d6d8c20a75" />
       <br><em>Figure 37. Git diff of the Explore page (part 1)</em>
     </td>
     <td align="center">
-      <img width="432" height="407" alt="image" src="https://github.com/user-attachments/assets/31dec9ba-3fe6-4ea9-8efe-3a92c25468ab" />
+      <img width=80% alt="image" src="https://github.com/user-attachments/assets/31dec9ba-3fe6-4ea9-8efe-3a92c25468ab" />
       <br><em>Figure 37. Git diff of the Explore page (part 2)</em>
     </td>
   </tr>
@@ -348,6 +348,7 @@ The micro-optimization replaces the `ListView` with a `CustomScrollView` and a `
   <img width="432" height="340" alt="image" src="https://github.com/user-attachments/assets/24afa9d9-983d-4bf5-9e07-9783424c25f8" />
   <br><em>Figure 39. After, Memory with 7 live ActivityCard instances</em>
 </p>
+
 | Metric | Before | After |
 |---|---|---|
 | Live ActivityCard instances (Explore just opened, after GC) | 46 | **7 (−85%)** |
@@ -378,19 +379,19 @@ The route cache was warmed up before recording, so the requests to Geoapify did 
 - `stopPoints` created a new list on every call.
 - The panels with shadows were repainted together with the map.
 <p align="center">
-  <img width="432" height="343" alt="image" src="https://github.com/user-attachments/assets/2afa141e-de20-4c01-ab17-b900719f3624" />
+  <img width=80% alt="image" src="https://github.com/user-attachments/assets/2afa141e-de20-4c01-ab17-b900719f3624" />
   <br><em>Figure 40. Before, opening the route (frame 667, Build 20.1 ms)</em>
 </p>
 <p align="center">
-  <img width="432" height="339" alt="image" src="https://github.com/user-attachments/assets/8131ef94-bd20-4a17-8dc1-0689787f30b9" />
+  <img width=80% alt="image" src="https://github.com/user-attachments/assets/8131ef94-bd20-4a17-8dc1-0689787f30b9" />
   <br><em>Figure 41. Before, changing the travel mode (frame 776, Build 6.6 ms)</em>
 </p>
 <p align="center">
-  <img width="432" height="343" alt="image" src="https://github.com/user-attachments/assets/fd72a069-07bb-4de1-8a71-a167a5e85487" />
+  <img width=80% alt="image" src="https://github.com/user-attachments/assets/fd72a069-07bb-4de1-8a71-a167a5e85487" />
   <br><em>Figure 42. Before, CPU Flame Chart (338.0 ms)</em>
 </p>
 <p align="center">
-  <img width="432" height="341" alt="image" src="https://github.com/user-attachments/assets/6100921f-e7eb-4db2-a2d4-c942ed20fecd" />
+  <img width=80% alt="image" src="https://github.com/user-attachments/assets/6100921f-e7eb-4db2-a2d4-c942ed20fecd" />
   <br><em>Figure 43. Before, CPU Call Tree (_drawFrame 157.93 ms)</em>
 </p>
 The micro-optimization has four parts, all based on the first recommendation of the Performance bugs class and on the "fewer rebuilds" practice for Flutter:
@@ -401,21 +402,22 @@ The micro-optimization has four parts, all based on the first recommendation of 
 - The initial camera fit is calculated only once.
 
 <p align="center">
-  <img width="432" height="302" alt="image" src="https://github.com/user-attachments/assets/b8310703-024b-43f2-9887-d06610a6955f" />
+  <img width=80% alt="image" src="https://github.com/user-attachments/assets/b8310703-024b-43f2-9887-d06610a6955f" />
   <br><em>Figure 45. After, opening the route (frame 342, Build 16.8 ms)</em>
 </p>
 <p align="center">
-  <img width="432" height="301" alt="image" src="https://github.com/user-attachments/assets/66754b8d-7cad-4a45-a194-0590825471f2" />
+  <img width=80% alt="image" src="https://github.com/user-attachments/assets/66754b8d-7cad-4a45-a194-0590825471f2" />
   <br><em>Figure 46. After, changing the travel mode (frame 370, Build 4.7 ms)</em>
 </p>
 <p align="center">
-  <img width="432" height="338" alt="image" src="https://github.com/user-attachments/assets/de719c74-1023-4e08-9c4e-5ba0e362d00e" />
+  <img width=80% alt="image" src="https://github.com/user-attachments/assets/de719c74-1023-4e08-9c4e-5ba0e362d00e" />
   <br><em>Figure 47. After, CPU Flame Chart (308.7 ms)</em>
 </p>
 <p align="center">
-  <img width="432" height="337" alt="image" src="https://github.com/user-attachments/assets/e4a0d2ee-fe1c-43a4-89b7-b3087f7562e5" />
+  <img width=80% alt="image" src="https://github.com/user-attachments/assets/e4a0d2ee-fe1c-43a4-89b7-b3087f7562e5" />
   <br><em>Figure 48. After, CPU Call Tree (_drawFrame 131.04 ms)</em>
 </p>
+
 | Metric | Before | After | Change |
 |---|---|---|---|
 | Maximum UI time per mode change (average of 3) | 9.8 ms | 5.9 ms | −40% |
