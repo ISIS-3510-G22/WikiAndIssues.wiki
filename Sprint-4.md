@@ -386,6 +386,14 @@ Opened from Group detail. Shows outings together, the latest outing data, and a 
 #### 4.2 My recap - Tomas
  
  The My recap view is a way for a user of PlanSync to see their monthly recap of their use of the application. As seen in the picture below the recap consists of things such as: How many plans the user went to, an estimate of what was expended during the month, activites done, among others. We believe this feature aligns with the value proposition of PlanSync as it is a way to show users in a quick and simple manner information that will likely help them decide future plans, activities, budgets, etc.
+
+
+
+<p align="center">
+  <img width="346" alt="Screenshot 2026-11-27 at 9 45 29 PM" src="https://github.com/user-attachments/assets/6ee8e872-f7a7-427e-a6a7-f3dc75c984b5" />
+  <br><em>Recap view</em>
+</p>
+
  
 This feature is quite simple in the sense that it uses the already existing repositories of activities and plans as the input for the data. The recap itself is a function which is executed on a **separate Isolate** from the main one of the app. This was done this way to allow for the recap to take as much time as needed without blocking the application, moreover since a recap for a very active user could be harder on the app than a user with little activity the separate isolate allows for a multithreading strategy that makes the feature seamless for both users alike. In terms of **local storage** we used the already existing SQLite connection to create two new tables which are documented below
  
