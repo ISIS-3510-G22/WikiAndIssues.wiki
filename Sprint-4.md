@@ -32,11 +32,11 @@ During the demo with the TA he identified that the login view allowed a user to 
  
 The TA identified during the demo that the tags had a very long limit on their creation but noted that it makes sense to have a smaller one. We changed the limit to 20 characters to solve this issue.
 
-### 1.8 Near you map without connection
+#### 1.8 Near you map without connection
 
 Without a connection, the "Near you" map of Explore took up to 15 seconds to open and sometimes ended on the "We need your location" message, even though the saved plans and activities were already available. This happened because the map waited for a new high-accuracy GPS fix with a 15 second limit, and without a network Android cannot use network location to speed it up. Now, when there is no connection, the map uses the last known location of the phone. When there is a connection, the new GPS fix has a 4 second limit, and if it does not arrive (for example, on Wi-Fi without internet) the map falls back to the last known location. I also fixed the dispose of the map controller. `LocationService` only gained optional parameters, so the Nearby friends alert is not affected. As a result, the map now opens offline in less than 5 seconds.
 
-### 1.9 Explore filters - Amelia
+#### 1.9 Explore filters - Amelia
 
 While reviewing the Explore filters, I found several problems that made the results confusing or empty. The following table summarizes each problem and its correction.
 
